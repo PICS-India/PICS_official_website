@@ -1,12 +1,12 @@
 import { Link } from 'react-router-dom';
 
-/**
- * Reusable button. Renders:
- *  - a router <Link> when `to` is given
- *  - an <a> when `href` is given
- *  - a <button> otherwise
- * Variants: primary (blue) | red | outline | outline-red | light
- */
+   
+                            
+                                        
+                                 
+                          
+                                                                         
+   
 function Button({
   children,
   variant = 'primary',

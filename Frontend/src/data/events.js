@@ -1,6 +1,7 @@
-// Events shown on the home page and the /events page.
-// `category` drives the tabs: 'upcoming' | 'ongoing' | 'completed'.
-// `statusTone` picks the badge colour: 'green' | 'amber'.
+                                                      
+                                                                    
+                                                          
+                                                                        
 
 export const events = [
   {
@@ -9,6 +10,7 @@ export const events = [
     category: 'upcoming',
     statusLabel: 'Registration open',
     statusTone: 'green',
+    accent: 'blue',
     dateLabel: '11–17 Nov 2026',
     duration: '7 days',
     mode: 'Online',
@@ -23,6 +25,7 @@ export const events = [
     category: 'upcoming',
     statusLabel: 'Dates to be announced',
     statusTone: 'amber',
+    accent: 'navy',
     dateLabel: 'Dates TBA',
     duration: '14 days',
     mode: '',

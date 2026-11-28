@@ -1,29 +1,28 @@
-# PICS
+# PICS – Frontend
 
-Frontend for the PICS (Policy Impact Challenge Series) website, by The Indian Netizens.
-Built with React, React Router and Vite.
+Frontend implementation of the **Policy Impact Challenge Series (PICS)** website by The Indian Netizens.
 
-## Getting started
+## Implemented Features
 
-```bash
-cd frontend
-npm install
-npm run dev      # http://localhost:5173
-npm run build    # production build in dist/
-```
+- Responsive navigation bar and footer.
+- Animated hero section.
+- About PICS and programme information.
+- Statistics and benefits sections.
+- Events listing with category filters.
+- Individual event detail pages.
+- Latest updates section.
+- Interactive FAQ section.
+- Registration call-to-action.
+- Responsive layouts, hover effects and animations.
 
-## Where to edit things
+## Project Structure
 
-| What | File |
-| --- | --- |
-| Registration / LinkedIn / email links | `src/config/site.js` |
-| Home page copy (hero, stats, programme, FAQ, updates) | `src/data/home.js` |
-| Events (home tabs, /events, event details) | `src/data/events.js` |
-| Colours, fonts, spacing | `src/styles/global.css` (`:root` tokens) |
-| Home page sections | `src/sections/` |
-
-## Before launch
-
-- Set `registrationUrl`, `linkedinUrl` and `contactEmail` in `src/config/site.js`.
-- Replace the placeholder update card in `src/data/home.js`.
-- Check the cohort dates and the "Registration open" status in `src/data/events.js` and `src/data/home.js`.
+- `components/` – Reusable UI elements such as Navbar, Footer, Buttons and Event Cards.
+- `sections/` – Main homepage sections.
+- `pages/` – Homepage, Events and Event Details pages.
+- `routes/` – Page navigation and routing.
+- `data/` – Homepage and event content.
+- `config/` – Website and organisation configuration.
+- `styles/` – Global styling, responsiveness and animations.
+- `assets/` – Imported images and other assets.
+- `public/` – Static files.

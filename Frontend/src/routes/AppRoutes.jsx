@@ -5,7 +5,7 @@ import Events from '../pages/Events.jsx';
 import EventDetails from '../pages/EventDetails.jsx';
 import Button from '../components/Button.jsx';
 
-/* Scrolls to a #hash target (e.g. /#about) or to the top on page change. */
+                                                                            
 function ScrollManager() {
   const { pathname, hash } = useLocation();
 

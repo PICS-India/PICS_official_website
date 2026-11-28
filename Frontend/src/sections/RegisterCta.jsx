@@ -10,7 +10,7 @@ function RegisterCta() {
           <h2 id="register-heading">{registerCta.title}</h2>
           <p>{registerCta.text}</p>
         </div>
-        <Button variant="light" {...registerLinkProps()}>{registerCta.cta}</Button>
+        <Button variant="amber" {...registerLinkProps()}>{registerCta.cta}</Button>
       </div>
     </section>
   );

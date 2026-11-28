@@ -11,7 +11,7 @@ function Footer() {
       <div className="container">
         <div className="footer__grid">
           <div>
-            <Logo className="logo--light" />
+            <Logo variant="footer" />
             <p className="footer__about">
               {SITE.fullName}. An initiative of {SITE.organisation}, GPPRC.
             </p>

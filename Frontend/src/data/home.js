@@ -1,4 +1,4 @@
-// Copy for the home page sections. Edit text here, not in the components.
+                                                                          
 
 export const heroSlides = [
   { id: 'think', lines: ['Think', 'Deep.'], bg: '#0A57E5', glowA: '#5B8EF0', glowB: '#0B1F4D', text: '#fff' },
@@ -12,8 +12,21 @@ export const heroTagline = 'Think Deep. Act Smart. Shape Policy. Build Bharat.';
 export const about = {
   tag: 'About PICS',
   title: 'Learning policy beyond the classroom.',
-  intro:
-    'PICS is the flagship capacity-building initiative of The Indian Netizens, developed under its Governance & Public Policy Research Centre (GPPRC). It combines self-learning, practical activities, research and collaboration around real policy challenges.',
+                                                                              
+  paragraphs: [
+    [
+      'PICS is the flagship capacity-building initiative of ',
+      { mark: 'The Indian Netizens' },
+      ', developed under its Governance & Public Policy Research Centre (',
+      { mark: 'GPPRC' },
+      ').',
+    ],
+    [
+      'It combines self-learning, practical activities, research and collaboration around ',
+      { mark: 'real policy challenges' },
+      '.',
+    ],
+  ],
   stats: [
     { value: '350+', label: 'individuals trained across three cohorts', tone: 'blue' },
     { value: '7', label: 'days in PICS I – Insight', tone: 'red' },
@@ -28,6 +41,7 @@ export const programme = {
     {
       tone: 'blue',
       tag: 'Level 1 · 7 days',
+      flipStat: '7 days',
       title: 'PICS I – Insight',
       text: 'Seven themes and tasks for beginners to understand public policy, governance systems and contemporary issues. Earn a GPPRC Certificate of Completion.',
       cta: 'View cohort',
@@ -36,6 +50,7 @@ export const programme = {
     {
       tone: 'red',
       tag: 'Level 2 · 14 days',
+      flipStat: '14 days',
       title: 'PICS II – Inquiry',
       text: 'A deeper, research-oriented exploration of governance issues for PICS I graduates, building informed perspectives.',
       cta: 'Learn more',
@@ -47,14 +62,14 @@ export const programme = {
 export const whyJoin = {
   title: 'Why join PICS?',
   items: [
-    { title: 'Beginner-friendly', text: 'Open to teachers, engineers, doctors, entrepreneurs, students and leaders alike.' },
-    { title: 'Practical tasks', text: 'Policy-oriented activities that turn ideas into real-world solutions.' },
-    { title: 'Community and certificate', text: 'Collaborate with like-minded people and earn a policy-focused certificate.' },
+    { icon: 'person', tone: 'blue', title: 'Beginner-friendly', text: 'Open to teachers, engineers, doctors, entrepreneurs, students and leaders alike.' },
+    { icon: 'checklist', tone: 'red', title: 'Practical tasks', text: 'Policy-oriented activities that turn ideas into real-world solutions.' },
+    { icon: 'award', tone: 'green', title: 'Community and certificate', text: 'Collaborate with like-minded people and earn a policy-focused certificate.' },
   ],
 };
 
-// NOTE: the third item is a placeholder carried over from the design. Replace it
-// (or delete it) before launch.
+                                                                                 
+                                
 export const updates = {
   title: 'Latest updates',
   items: [
@@ -82,5 +97,9 @@ export const registerCta = {
 
 export const heroContent = {
   tag: 'Fourth Cohort · 11–17 November 2026',
+  title: 'Start your policy journey.',
+  emphasis: 'policy',                         
+  primaryCta: 'Explore Programmes',
+  secondaryCta: 'Learn About PICS',
   lead: 'The Policy Impact Challenge Series by The Indian Netizens helps young Indians understand governance, think critically and build real solutions. No policy background needed.',
 };

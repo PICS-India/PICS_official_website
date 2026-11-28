@@ -5,9 +5,6 @@ import AppRoutes from './routes/AppRoutes.jsx';
 function App() {
   return (
     <div className="app">
-      <a className="skip-link" href="#main-content">
-        Skip to main content
-      </a>
       <Navbar />
       <main id="main-content" className="app__main">
         <AppRoutes />
