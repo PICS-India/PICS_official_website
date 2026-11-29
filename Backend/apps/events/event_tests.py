@@ -10,7 +10,6 @@ class EventModelTests(TestCase):
 
     def setUp(self):
         now = timezone.now()
-
         start = now + timedelta(days=10)
 
         self.event = Event.objects.create(
@@ -27,40 +26,62 @@ class EventModelTests(TestCase):
             registration_fee=0,
         )
 
+    # Test 1: Event creation
     def test_event_creation(self):
         self.assertEqual(
             self.event.title,
             "PICS Technical Fest"
         )
 
+    # Test 2: Event slug creation
     def test_event_slug_creation(self):
         self.assertTrue(self.event.slug)
 
+    # Test 3: Database table name
     def test_event_database_table(self):
         self.assertEqual(
             self.event._meta.db_table,
             "pics_events"
         )
 
+    # Test 4: Default event status
     def test_event_status_default(self):
         self.assertEqual(
             self.event.status,
             "upcoming"
         )
 
-    def test_event_capacity_default_or_value(self):
+    # Test 5: Event capacity
+    def test_event_capacity(self):
         self.assertEqual(
             self.event.capacity,
             100
         )
 
+    # Test 6: Event registration fee
+    def test_event_registration_fee(self):
+        self.assertEqual(
+            self.event.registration_fee,
+            0
+        )
+
+    # Test 7: Event date validation
     def test_event_dates(self):
         self.assertLess(
             self.event.start_date,
             self.event.end_date
         )
 
+    # Test 8: Event string representation
+    def test_event_string_representation(self):
+        self.assertEqual(
+            str(self.event),
+            "PICS Technical Fest"
+        )
+
+    # Test 9: Unique slug generation
     def test_event_slug_is_unique(self):
+
         another_event = Event.objects.create(
             title="PICS Technical Fest",
             category="Technical",
