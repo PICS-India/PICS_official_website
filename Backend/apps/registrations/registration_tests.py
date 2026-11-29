@@ -10,11 +10,12 @@ from .registration_models import Registration
 class RegistrationTests(TestCase):
 
     def setUp(self):
-
         self.participant = Participant.objects.create(
             full_name="Test User",
             email="test@example.com",
-            phone="9876543210"
+            phone="9876543210",
+            college_name="DY Patil International University",
+            department="Computer Science",
         )
 
         now = timezone.now()
@@ -33,35 +34,17 @@ class RegistrationTests(TestCase):
         )
 
     def test_registration_creation(self):
-
         registration = Registration.objects.create(
             participant=self.participant,
             event=self.event
         )
-
-        self.assertEqual(
-            registration.status,
-            "pending"
-        )
-
-        self.assertEqual(
-            registration.payment_status,
-            "pending"
-        )
+        self.assertEqual(registration.status, "pending")
+        self.assertEqual(registration.payment_status, "pending")
 
     def test_registration_relation(self):
-
         registration = Registration.objects.create(
             participant=self.participant,
             event=self.event
         )
-
-        self.assertEqual(
-            registration.participant,
-            self.participant
-        )
-
-        self.assertEqual(
-            registration.event,
-            self.event
-        )
+        self.assertEqual(registration.participant, self.participant)
+        self.assertEqual(registration.event, self.event)
