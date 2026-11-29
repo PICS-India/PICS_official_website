@@ -8,9 +8,7 @@ class EventsConfig(AppConfig):
 
     def import_models(self):
         self.models = self.apps.all_models[self.label]
-        self.models_module = import_module(
-            f"{self.name}.event_models"
-        )
+        self.models_module = import_module(f"{self.name}.event_models")
 
     def ready(self):
         import_module(f"{self.name}.event_admin")
