@@ -1,0 +1,22 @@
+---
+
+## 2. `backend/apps/registrations/README.md`
+
+```markdown
+# Registrations App (`apps.registrations`)
+
+Links `Participant` records to `Event` records and tracks enrollment and payment statuses.
+
+## Folder Structure
+
+```text
+apps/registrations/
+├── __init__.py
+├── registration_config.py        # Custom AppConfig registering registration_models & registration_admin
+├── registration_models.py        # Registration database model (table: pics_registrations)
+├── registration_admin.py         # Django Admin panel with participant & event search
+├── registration_serializers.py   # DRF ModelSerializer preventing duplicate event registrations
+├── registration_views.py          # RegistrationViewSet (Public create, Admin manage)
+├── registration_urls.py          # DRF DefaultRouter URL definitions
+├── registration_tests.py         # Unit tests for Registration creation and relations
+└── README.md
