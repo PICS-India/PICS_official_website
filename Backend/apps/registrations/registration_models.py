@@ -18,13 +18,13 @@ class Registration(models.Model):
     ]
 
     participant = models.ForeignKey(
-        "pics_participants.Participant",
+        "participants.Participant",
         on_delete=models.CASCADE,
         related_name="registrations"
     )
 
     event = models.ForeignKey(
-        "pics_events.Event",
+        "events.Event",
         on_delete=models.CASCADE,
         related_name="registrations"
     )
@@ -48,7 +48,6 @@ class Registration(models.Model):
     )
 
     created_at = models.DateTimeField(auto_now_add=True)
-
     updated_at = models.DateTimeField(auto_now=True)
 
     def __str__(self):
@@ -57,7 +56,6 @@ class Registration(models.Model):
     class Meta:
         db_table = "pics_registrations"
         ordering = ["-created_at"]
-
         constraints = [
             models.UniqueConstraint(
                 fields=["participant", "event"],
