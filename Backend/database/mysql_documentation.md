@@ -1,67 +1,26 @@
-# PICS Official Website - MySQL Database
+# PICS Official Website — MySQL Database Documentation
 
-## 1. Database Information
+## 1. Database Configuration
 
-Database Name: pics_database
-Database Type: MySQL
-Character Set: utf8mb4
-Collation: utf8mb4_unicode_ci
+* **Database Name:** `pics_database`
+* **Engine:** MySQL (`django.db.backends.mysql`)
+* **Character Set:** `utf8mb4`
+* **Collation:** `utf8mb4_unicode_ci`
+* **Time Zone:** `Asia/Kolkata` (`+05:30`)
 
-## 2. Database Modules
+## 2. Active Database Tables
 
-The database supports the following modules:
+Django migrations automatically create and manage the following application tables inside `pics_database`:
 
-1. Events
-2. Participants
-3. Registrations
-4. Accounts
-5. Payments
+1. **`pics_events`** (`apps.events`) — Stores event details, schedules, venues, capacities, and fees.
+2. **`pics_participants`** (`apps.participants`) — Stores participant profiles, academic details, and verification status.
+3. **`pics_registrations`** (`apps.registrations`) — Links participants to events with a unique constraint on `(participant_id, event_id)`.
+4. **Django System Tables** — `auth_user`, `django_migrations`, `django_session`, `django_admin_log`, etc.
 
-## 3. Database Creation
+*(Future modules: `accounts` and `payments` will be added in upcoming milestones.)*
 
-Open MySQL Workbench or MySQL Command Line.
+## 3. Initial Database Setup
 
-Run:
-
-SOURCE path/to/mysql_schema.sql;
-
-Or execute the SQL statements manually.
-
-## 4. Django Database Integration
-
-Django connects to MySQL using the database
-configuration in config/pics_settings.py.
-
-Database credentials are stored in the .env file.
-
-## 5. Database Tables
-
-Django migrations will create the tables
-based on the application models.
-
-## 6. Migration Commands
-
-Run these commands from the backend folder:
-
-python manage.py makemigrations
-python manage.py migrate
-
-## 7. Database Connection Test
-
-Run:
-
-python manage.py shell
-
-Then:
-
-from database.mysql_connection import check_database_connection
-
-check_database_connection()
-
-## 8. Security
-
-- Never upload .env to GitHub.
-- Never store plain-text passwords.
-- Never store card numbers or CVV.
-- Store payment gateway transaction references.
-- Use Django migrations to manage database tables.
+1. Open MySQL Workbench or the MySQL Command Line Client:
+   ```sql
+   SOURCE backend/database/mysql_schema.sql;
