@@ -1,32 +1,20 @@
 from rest_framework import viewsets
-from rest_framework.permissions import BasePermission, IsAdminUser
-
+from rest_framework.permissions import AllowAny, IsAdminUser
 from .event_models import Event
 from .event_serializers import EventSerializer
 
 
-class EventManagementPermission(BasePermission):
-
-    def has_permission(self, request, view):
-        if request.method in ("GET", "HEAD", "OPTIONS"):
-            return True
-
-        return bool(
-            request.user
-            and request.user.is_authenticated
-            and request.user.is_staff
-        )
-
-
 class EventViewSet(viewsets.ModelViewSet):
-
     queryset = Event.objects.all()
     serializer_class = EventSerializer
-    permission_classes = [EventManagementPermission]
-
-    lookup_field = "slug"
-
-    filterset_fields = ["category", "status", "mode"]
-    search_fields = ["title", "description", "category", "venue"]
+    filterset_fields = ["category", "mode", "status"]
+    search_fields = ["title", "description", "venue"]
     ordering_fields = ["start_date", "created_at", "registration_fee"]
-    ordering = ["start_date"]
+    ordering = ["-start_date"]
+
+    def get_permissions(self):
+        if self.action in ["list", "retrieve"]:
+            permission_classes = [AllowAny]
+        else:
+            permission_classes = [IsAdminUser]
+        return [permission() for permission in permission_classes]
