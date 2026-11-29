@@ -1,3 +1,4 @@
+
 from django.test import TestCase
 from django.utils import timezone
 from datetime import timedelta
@@ -8,7 +9,9 @@ from .event_models import Event
 class EventModelTests(TestCase):
 
     def setUp(self):
-        start = timezone.now() + timedelta(days=10)
+        now = timezone.now()
+
+        start = now + timedelta(days=10)
 
         self.event = Event.objects.create(
             title="PICS Technical Fest",
@@ -18,6 +21,8 @@ class EventModelTests(TestCase):
             mode="offline",
             start_date=start,
             end_date=start + timedelta(hours=5),
+            registration_start=now,
+            registration_end=now + timedelta(days=5),
             capacity=100,
             registration_fee=0,
         )
@@ -41,4 +46,31 @@ class EventModelTests(TestCase):
         self.assertEqual(
             self.event.status,
             "upcoming"
+        )
+
+    def test_event_capacity_default_or_value(self):
+        self.assertEqual(
+            self.event.capacity,
+            100
+        )
+
+    def test_event_dates(self):
+        self.assertLess(
+            self.event.start_date,
+            self.event.end_date
+        )
+
+    def test_event_slug_is_unique(self):
+        another_event = Event.objects.create(
+            title="PICS Technical Fest",
+            category="Technical",
+            start_date=self.event.start_date,
+            end_date=self.event.end_date,
+            registration_start=self.event.registration_start,
+            registration_end=self.event.registration_end,
+        )
+
+        self.assertNotEqual(
+            self.event.slug,
+            another_event.slug
         )
