@@ -2038,6 +2038,245 @@ body.is-programs {
   z-index: 65;
 }
 
+/* Checkout & Registration Modal */
+#co-ov {
+  position: fixed;
+  inset: 0;
+  background: rgba(11, 31, 77, .55);
+  z-index: 100;
+}
+
+.co-modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(640px, calc(100% - 24px));
+  max-height: calc(100vh - 32px);
+  background: #fff;
+  border-radius: 12px;
+  z-index: 110;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 22px 60px rgba(11, 31, 77, .3);
+  color: #0B1F4D;
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+.co-modal[hidden],
+#co-ov[hidden] {
+  display: none !important;
+}
+
+.co-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 18px 22px;
+  background: #0B1F4D;
+  color: #fff;
+}
+
+.co-head h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.co-sub {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: #D5DCEC;
+}
+
+#co-close {
+  background: rgba(255, 255, 255, .14);
+  color: #fff;
+  border: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  font-size: 16px;
+  cursor: pointer;
+  flex: none;
+}
+
+#co-close:hover {
+  background: rgba(255, 255, 255, .28);
+}
+
+.co-body {
+  padding: 20px 22px 24px;
+  overflow-y: auto;
+}
+
+.co-summary {
+  background: #F4F6FB;
+  border: 1px solid #D7DDEA;
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin-bottom: 18px;
+  font-size: 13px;
+}
+
+.co-sum-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 3px 0;
+}
+
+.co-sum-tot {
+  border-top: 1px dashed #CBD3E3;
+  margin-top: 6px;
+  padding-top: 8px;
+  font-weight: 700;
+  font-size: 15px;
+  color: #0B1F4D;
+}
+
+.co-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.co-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #0B1F4D;
+}
+
+.co-full {
+  grid-column: 1 / -1;
+}
+
+.co-field input,
+.co-field select {
+  width: 100%;
+  min-height: 42px;
+  padding: 8px 12px;
+  border: 1.5px solid #CBD3E3;
+  border-radius: 6px;
+  font: inherit;
+  font-weight: 400;
+  color: #0B1F4D;
+  background: #fff;
+}
+
+.co-field input:focus-visible,
+.co-field select:focus-visible {
+  outline: 2px solid #0A57E5;
+  outline-offset: 1px;
+  border-color: #0A57E5;
+}
+
+.co-err {
+  margin-top: 14px;
+  padding: 10px 14px;
+  border-radius: 6px;
+  background: #FDE8E8;
+  border: 1px solid #F0B3B5;
+  color: #B00D12;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.co-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 18px;
+  align-items: center;
+}
+
+.co-cancel {
+  padding: 12px 18px;
+  border: 1px solid #CBD3E3;
+  background: #fff;
+  color: #0B1F4D;
+  font-weight: 600;
+  border-radius: 4px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.co-cancel:hover {
+  background: #F4F6FB;
+}
+
+.co-submit {
+  flex: 1;
+  min-height: 44px;
+}
+
+.co-submit:disabled {
+  opacity: .65;
+  cursor: wait;
+}
+
+.co-done {
+  padding: 6px 0;
+}
+
+.co-done-box {
+  background: #E3F3E3;
+  border: 1px solid #9FD19F;
+  border-radius: 10px;
+  padding: 18px;
+  color: #0B1F4D;
+}
+
+.co-done-box h3 {
+  margin: 0 0 8px;
+  color: #006600;
+  font-size: 19px;
+}
+
+.co-ref {
+  display: inline-block;
+  padding: 4px 10px;
+  background: #fff;
+  border: 1px solid #9FD19F;
+  border-radius: 4px;
+  font-weight: 800;
+  letter-spacing: .05em;
+  margin-bottom: 10px;
+}
+
+.co-done-list {
+  margin: 10px 0 12px;
+  padding-left: 18px;
+  font-size: 13px;
+}
+
+.co-done-note {
+  margin: 10px 0 14px;
+  font-size: 13px;
+  color: #3A4A6B;
+}
+
+@media (max-width: 600px) {
+  .co-modal {
+    width: calc(100% - 16px);
+    max-height: calc(100vh - 16px);
+  }
+  .co-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .co-actions {
+    flex-direction: column-reverse;
+  }
+  .co-cancel,
+  .co-submit {
+    width: 100%;
+  }
+}
+
 #view-programs .drawer {
   position: fixed;
   top: 0;

@@ -13,7 +13,23 @@
 (function () {
   "use strict";
 
-  /* ===== 1. SHARED TOAST ===== */
+  /* ===== 1. SHARED HELPERS & TOAST ===== */
+  var HAS_SERVER = location.protocol === "http:" || location.protocol === "https:";
+  var API_BASE = HAS_SERVER ? "" : "";
+
+  function getCookie(name) {
+    var m = document.cookie.match(new RegExp("(?:^|; )" + name.replace(/([.*+?^${}()|[\]\\])/g, "\\$1") + "=([^;]*)"));
+    return m ? decodeURIComponent(m[1]) : "";
+  }
+
+  function apiHeaders(includeJson) {
+    var h = { "Accept": "application/json" };
+    if (includeJson) h["Content-Type"] = "application/json";
+    var csrf = getCookie("csrftoken");
+    if (csrf) h["X-CSRFToken"] = csrf;
+    return h;
+  }
+
   function toast(msg) {
     var el = document.getElementById("toast");
     if (!el) return;
@@ -332,19 +348,39 @@
     });
   })();
 
-  /* ===== 5. CERTIFICATE VERIFICATION DEMO ===== */
+  /* ===== 5. CERTIFICATE VERIFICATION (LIVE API + OFFLINE FALLBACK) ===== */
   (function initCertVerify() {
     var DEMO = {
       "PICS-DEMO-0001": {
-        name: "[Participant name]",
+        valid: true,
+        status: "valid",
+        certificate_id: "PICS-DEMO-0001",
+        name: "Demo Participant",
         programme: "PICS I – Insight",
-        cohort: "Fourth Cohort"
+        cohort: "Fourth Cohort",
+        issued_by: "GPPRC, The Indian Netizens"
       }
     };
 
     function lookup(id) {
-      // Replace with fetch("/api/certificates/" + encodeURIComponent(id)) for production
-      return Promise.resolve(DEMO[id] || null);
+      if (!HAS_SERVER) {
+        return Promise.resolve(DEMO[id] || null);
+      }
+      return fetch(API_BASE + "/api/certificates/" + encodeURIComponent(id) + "/", {
+        headers: apiHeaders(false)
+      })
+        .then(function (res) {
+          if (res.status === 404) return null;
+          if (!res.ok) throw new Error("Server error (" + res.status + ")");
+          return res.json();
+        })
+        .catch(function (err) {
+          // If backend isn't reachable (e.g. static file server), fall back to demo record
+          if (DEMO[id] && /Failed to fetch|NetworkError|Server error/i.test(String(err))) {
+            return DEMO[id];
+          }
+          throw err;
+        });
     }
 
     function esc(s) {
@@ -366,16 +402,27 @@
       }
 
       out.innerHTML = '<div class="cv-no cv-checking">Checking…</div>';
-      lookup(id).then(function (r) {
-        out.innerHTML = r
-          ? '<div class="cv-ok"><strong>&#10003; Certificate verified</strong><dl>' +
-            '<dt>Certificate ID</dt><dd>' + esc(id) + '</dd>' +
+      lookup(id)
+        .then(function (r) {
+          if (!r) {
+            out.innerHTML = '<div class="cv-no"><strong>No certificate found</strong>We couldn’t find a certificate with the ID “' + esc(id) + '”. Check the ID and try again.</div>';
+            return;
+          }
+          if (r.valid === false || r.status === "revoked") {
+            out.innerHTML = '<div class="cv-no"><strong>Certificate revoked</strong>The certificate “' + esc(r.certificate_id || id) + '” has been revoked and is no longer valid.</div>';
+            return;
+          }
+          out.innerHTML = '<div class="cv-ok"><strong>&#10003; Certificate verified</strong><dl>' +
+            '<dt>Certificate ID</dt><dd>' + esc(r.certificate_id || id) + '</dd>' +
             '<dt>Participant</dt><dd>' + esc(r.name) + '</dd>' +
             '<dt>Programme</dt><dd>' + esc(r.programme) + '</dd>' +
             '<dt>Cohort</dt><dd>' + esc(r.cohort) + '</dd>' +
-            '<dt>Issued by</dt><dd>GPPRC, The Indian Netizens</dd></dl></div>'
-          : '<div class="cv-no"><strong>No certificate found</strong>We couldn’t find a certificate with the ID “' + esc(id) + '”. Check the ID and try again.</div>';
-      });
+            (r.issued_date ? '<dt>Issued on</dt><dd>' + esc(r.issued_date) + '</dd>' : '') +
+            '<dt>Issued by</dt><dd>' + esc(r.issued_by || "GPPRC, The Indian Netizens") + '</dd></dl></div>';
+        })
+        .catch(function () {
+          out.innerHTML = '<div class="cv-no"><strong>Verification unavailable</strong>Could not reach the verification server. Please try again shortly.</div>';
+        });
     });
   })();
 
@@ -459,8 +506,9 @@
     ];
     var PRICES = [0, 100, 200, 300, 400, 500];
     var PAGE = 12;
-    /* Set to false before going live so real registration deadlines apply. */
-    var TEST_OPEN_ALL = true;
+    /* Fallback mode keeps sample programs open when viewed directly via file:// without Django. */
+    var FALLBACK_OPEN_ALL = true;
+    var usingLiveApi = false;
     var CART_KEY = "pics-cart";
     var WISH_KEY = "pics-wish";
 
@@ -477,15 +525,89 @@
     var maxSeats = function (p) { return Math.min(p.seatsLeft != null ? p.seatsLeft : 10, 10); };
     var wait = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
     var reduceMotion = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var imgFallback = { delim: IMGS[0], sir: IMGS[1], cip: IMGS[2], women: IMGS[3] };
+
+    function esc(s) {
+      return String(s).replace(/[&<>"']/g, function (c) {
+        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+      });
+    }
 
     function regState(p) {
-      if (TEST_OPEN_ALL) return { k: "open", t: "Registration open" };
+      if (usingLiveApi) {
+        if (p.seatsLeft === 0) return { k: "closed", t: "Sold out" };
+        if (!p.isOpen) return { k: "closed", t: "Registration closed" };
+        var endLive = day(p.deadline);
+        if (new Date().toDateString() === endLive.toDateString()) {
+          return { k: "last", t: "Last day to register" };
+        }
+        return { k: "open", t: "Register by " + shortDate(p.deadline) };
+      }
+      if (FALLBACK_OPEN_ALL) return { k: "open", t: "Registration open" };
       var end = day(p.deadline);
       end.setHours(23, 59, 59);
       var now = new Date();
       if (now > end) return { k: "closed", t: "Registration closed" };
       if (now.toDateString() === day(p.deadline).toDateString()) return { k: "last", t: "Last day to register" };
       return { k: "open", t: "Register by " + shortDate(p.deadline) };
+    }
+
+    function mapApiEvent(ev, idx) {
+      var code = ev.code || String(ev.id);
+      return {
+        id: code,
+        event_id: ev.id,
+        type: ev.type || ev.category || "Bootcamp",
+        level: ev.level || "Beginner",
+        title: ev.title,
+        img: ev.img || imgFallback[code] || IMGS[idx % IMGS.length],
+        mode: ev.mode || "Online",
+        date: ev.date || "2026-12-10",
+        time: ev.time || "5:00 PM",
+        deadline: ev.deadline || ev.date || "2026-12-08",
+        days: ev.days || 1,
+        mrp: Math.round(parseFloat(ev.mrp) || 0),
+        off: parseInt(ev.off != null ? ev.off : ev.discount_percent, 10) || 0,
+        group: ev.group || null,
+        rating: ev.rating != null ? parseFloat(ev.rating) : null,
+        ratingCount: ev.rating_count || 0,
+        seatsLeft: ev.seats_left != null ? ev.seats_left : null,
+        bestseller: Boolean(ev.bestseller),
+        pop: ev.pop != null ? ev.pop : (ev.popularity || 0),
+        added: ev.added || "2026-12-01",
+        partner: ev.partner || "",
+        isOpen: ev.is_registration_open !== false,
+        url: ev.external_url || "#"
+      };
+    }
+
+    function loadLiveEvents() {
+      if (!HAS_SERVER) return;
+      fetch(API_BASE + "/api/events/", { headers: apiHeaders(false) })
+        .then(function (res) {
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          return res.json();
+        })
+        .then(function (data) {
+          var list = Array.isArray(data) ? data : (data.results || []);
+          if (!list.length) return;
+          PROGRAMS = list.map(mapApiEvent);
+          usingLiveApi = true;
+          // Prune cart entries that no longer exist or sold out
+          Object.keys(cart).forEach(function (cid) {
+            var p = byId(cid);
+            if (!p || regState(p).k === "closed") delete cart[cid];
+            else cart[cid] = Math.max(1, Math.min(maxSeats(p), cart[cid]));
+          });
+          saveCart();
+          renderBadge();
+          draw();
+          var note = document.getElementById("catalog-note");
+          if (note) note.textContent = "Live programs loaded from the PICS backend API (/api/events/).";
+        })
+        .catch(function () {
+          // Keep fallback sample PROGRAMS quietly if API is unavailable
+        });
     }
 
     var wish = new Set();
@@ -784,6 +906,171 @@
         .then(function () { w.remove(); });
     }
 
+    /* ===== CHECKOUT MODAL ===== */
+    var coOv = document.getElementById("co-ov");
+    var coModal = document.getElementById("co-modal");
+    var coForm = document.getElementById("co-form");
+    var coSummary = document.getElementById("co-summary");
+    var coErr = document.getElementById("co-err");
+    var coDone = document.getElementById("co-done");
+    var coSubmit = document.getElementById("co-submit");
+
+    function openCheckoutModal() {
+      var L = lines();
+      var T = totals();
+      if (!L.length || !coModal) return;
+      closeCart();
+      coErr.hidden = true;
+      coErr.textContent = "";
+      coDone.hidden = true;
+      coDone.innerHTML = "";
+      coForm.hidden = false;
+      coSummary.hidden = false;
+      coSubmit.disabled = false;
+      coSubmit.textContent = T.total ? "Confirm (" + rupee(T.total) + ")" : "Confirm free registration";
+
+      coSummary.innerHTML = L.map(function (l) {
+        return '<div class="co-sum-row"><span>' + esc(l.p.title) + ' &times; ' + l.q + '</span><strong>' + (l.total ? rupee(l.total) : "Free") + '</strong></div>';
+      }).join("") +
+        '<div class="co-sum-row co-sum-tot"><span>Total (' + T.count + ' ' + (T.count === 1 ? "seat" : "seats") + ')</span><span>' + (T.total ? rupee(T.total) : "Free") + '</span></div>';
+
+      coOv.hidden = false;
+      coModal.hidden = false;
+      var nameInput = document.getElementById("co-name");
+      if (nameInput) nameInput.focus();
+    }
+
+    function closeCheckoutModal(reopenCart) {
+      if (!coModal) return;
+      coOv.hidden = true;
+      coModal.hidden = true;
+      if (reopenCart && lines().length) openCart();
+    }
+
+    if (coModal) {
+      coOv.addEventListener("click", function () { closeCheckoutModal(false); });
+      document.getElementById("co-close").addEventListener("click", function () { closeCheckoutModal(false); });
+      document.getElementById("co-cancel").addEventListener("click", function () { closeCheckoutModal(true); });
+
+      coForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        coErr.hidden = true;
+        coErr.textContent = "";
+
+        var fullName = (document.getElementById("co-name").value || "").trim();
+        var email = (document.getElementById("co-email").value || "").trim();
+        var phone = (document.getElementById("co-phone").value || "").trim();
+
+        if (fullName.length < 2) {
+          coErr.textContent = "Please enter your full name.";
+          coErr.hidden = false;
+          return;
+        }
+        if (!email || email.indexOf("@") === -1) {
+          coErr.textContent = "Please enter a valid email address.";
+          coErr.hidden = false;
+          return;
+        }
+        var digits = phone.replace(/[^0-9]/g, "");
+        if (digits.length < 10) {
+          coErr.textContent = "Please enter a valid phone number (at least 10 digits).";
+          coErr.hidden = false;
+          return;
+        }
+
+        var itemsPayload = lines().map(function (l) {
+          return l.p.event_id
+            ? { event_id: l.p.event_id, seats: l.q }
+            : { event_code: l.p.id, seats: l.q };
+        });
+
+        var payload = {
+          participant: {
+            full_name: fullName,
+            email: email,
+            phone: phone,
+            academic_year: document.getElementById("co-year").value || "other",
+            college_name: (document.getElementById("co-college").value || "").trim(),
+            department: (document.getElementById("co-dept").value || "").trim(),
+            city: (document.getElementById("co-city").value || "").trim(),
+            state: (document.getElementById("co-state").value || "").trim()
+          },
+          items: itemsPayload
+        };
+
+        if (!HAS_SERVER) {
+          coErr.textContent = "Start the Django backend server (python manage.py runserver) to submit live registrations.";
+          coErr.hidden = false;
+          return;
+        }
+
+        coSubmit.disabled = true;
+        coSubmit.textContent = "Submitting…";
+
+        fetch(API_BASE + "/api/registrations/checkout/", {
+          method: "POST",
+          headers: apiHeaders(true),
+          body: JSON.stringify(payload)
+        })
+          .then(function (res) {
+            return res.json().catch(function () { return {}; }).then(function (data) {
+              if (!res.ok) {
+                var msg = data.detail;
+                if (!msg && data.participant) {
+                  var firstKey = Object.keys(data.participant)[0];
+                  if (firstKey) msg = firstKey + ": " + data.participant[firstKey];
+                }
+                throw new Error(msg || "Registration failed (" + res.status + "). Please check your details.");
+              }
+              return data;
+            });
+          })
+          .then(function (data) {
+            document.dispatchEvent(new CustomEvent("pics:checkout-complete", { detail: data }));
+            cart = {};
+            saveCart();
+            renderBadge();
+            draw();
+            loadLiveEvents();
+
+            coForm.hidden = true;
+            coSummary.hidden = true;
+            coDone.hidden = false;
+            coDone.innerHTML =
+              '<div class="co-done-box">' +
+              '<h3>&#10003; Registration submitted</h3>' +
+              '<div class="co-ref">Order Ref: ' + esc(data.order_ref) + '</div>' +
+              '<p>Thank you, <strong>' + esc(data.participant_name) + '</strong> (' + esc(data.participant_email) + ').</p>' +
+              '<ul class="co-done-list">' +
+              (data.registrations || []).map(function (r) {
+                return '<li>' + esc(r.event_title) + ' &mdash; ' + r.seats + ' ' + (r.seats === 1 ? "seat" : "seats") + ' (' + (r.line_total ? rupee(r.line_total) : "Free") + ', ' + esc(r.status) + ')</li>';
+              }).join("") +
+              '</ul>' +
+              '<p><strong>Total: ' + (data.total_amount ? rupee(data.total_amount) : "Free") + '</strong>' +
+              (data.total_savings ? ' &middot; You saved ' + rupee(data.total_savings) : '') + '</p>' +
+              '<p class="co-done-note">' +
+              (data.payment_required
+                ? 'Payment gateway integration is pending — your seat request is saved as pending payment.'
+                : 'No payment required — your registration is confirmed.') +
+              '</p>' +
+              '<button type="button" class="go" id="co-finish">Done</button>' +
+              '</div>';
+
+            document.getElementById("co-finish").addEventListener("click", function () {
+              closeCheckoutModal(false);
+            });
+            toast("Registration recorded: " + data.order_ref);
+          })
+          .catch(function (err) {
+            coErr.textContent = err.message || "Could not submit registration. Please try again.";
+            coErr.hidden = false;
+            coSubmit.disabled = false;
+            var T = totals();
+            coSubmit.textContent = T.total ? "Confirm (" + rupee(T.total) + ")" : "Confirm free registration";
+          });
+      });
+    }
+
     pv.addEventListener("click", function (e) {
       if (e.target.closest("#cartbtn")) { openCart(); return; }
       if (e.target.id === "ov" || e.target.closest("[data-close]")) { closeCart(); return; }
@@ -833,7 +1120,7 @@
             total: T.total
           }
         }));
-        toast("Checkout isn’t connected yet. Listen for the pics:checkout event.");
+        openCheckoutModal();
       }
     });
 
@@ -845,13 +1132,17 @@
     });
 
     document.addEventListener("keydown", function (e) {
-      var dr = $("#drawer");
-      if (e.key === "Escape" && dr && dr.classList.contains("open")) closeCart();
+      if (e.key === "Escape") {
+        if (coModal && !coModal.hidden) { closeCheckoutModal(false); return; }
+        var dr = $("#drawer");
+        if (dr && dr.classList.contains("open")) closeCart();
+      }
     });
 
     loadCart();
     renderBadge();
     setupPrices();
     draw();
+    loadLiveEvents();
   })();
 })();

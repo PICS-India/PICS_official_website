@@ -429,7 +429,7 @@
       </section>
     </div>
 
-    <p class="note">Sample data: prices, discounts, ratings, seats and modes on this page are placeholders. Edit the <code>PROGRAMS</code> array in <code>script.js</code> to set real values.</p>
+    <p class="note" id="catalog-note">Live data from the PICS backend API (<code>/api/events/</code>). Opens with sample preview data when viewed directly without the server.</p>
 
     <div id="ov" hidden></div>
     <div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Your cart">
@@ -439,6 +439,71 @@
       </div>
       <div class="db" id="dbody"></div>
       <div class="df" id="dfoot"></div>
+    </div>
+
+    <!-- Checkout & Registration Modal -->
+    <div id="co-ov" hidden></div>
+    <div class="co-modal" id="co-modal" role="dialog" aria-modal="true" aria-labelledby="co-title" hidden>
+      <div class="co-head">
+        <div>
+          <h2 id="co-title">Complete Registration</h2>
+          <p class="co-sub">Enter participant details to reserve your seat(s).</p>
+        </div>
+        <button type="button" id="co-close" aria-label="Close registration form">&#10005;</button>
+      </div>
+      <div class="co-body" id="co-body">
+        <div class="co-summary" id="co-summary"></div>
+        <form id="co-form" novalidate>
+          <div class="co-grid">
+            <label class="co-field co-full">
+              <span>Full Name *</span>
+              <input id="co-name" name="full_name" type="text" required autocomplete="name" placeholder="e.g. Aarav Kulkarni">
+            </label>
+            <label class="co-field">
+              <span>Email Address *</span>
+              <input id="co-email" name="email" type="email" required autocomplete="email" placeholder="you@example.com">
+            </label>
+            <label class="co-field">
+              <span>Phone Number *</span>
+              <input id="co-phone" name="phone" type="tel" required autocomplete="tel" placeholder="+91 9876543210">
+            </label>
+            <label class="co-field">
+              <span>Role / Academic Year</span>
+              <select id="co-year" name="academic_year">
+                <option value="other">Select...</option>
+                <option value="first">First Year Student</option>
+                <option value="second">Second Year Student</option>
+                <option value="third">Third Year Student</option>
+                <option value="fourth">Fourth Year Student</option>
+                <option value="working">Working Professional</option>
+                <option value="other">Other</option>
+              </select>
+            </label>
+            <label class="co-field">
+              <span>College / Organisation</span>
+              <input id="co-college" name="college_name" type="text" placeholder="Optional">
+            </label>
+            <label class="co-field">
+              <span>Department / Profession</span>
+              <input id="co-dept" name="department" type="text" placeholder="Optional">
+            </label>
+            <label class="co-field">
+              <span>City</span>
+              <input id="co-city" name="city" type="text" placeholder="Optional">
+            </label>
+            <label class="co-field">
+              <span>State</span>
+              <input id="co-state" name="state" type="text" placeholder="Optional">
+            </label>
+          </div>
+          <div id="co-err" class="co-err" role="alert" hidden></div>
+          <div class="co-actions">
+            <button type="button" class="co-cancel" id="co-cancel">Back to cart</button>
+            <button type="submit" class="go co-submit" id="co-submit">Confirm registration</button>
+          </div>
+        </form>
+        <div id="co-done" class="co-done" hidden></div>
+      </div>
     </div>
   </div>
 
