@@ -12,6 +12,7 @@ class Event(models.Model):
         ("Workshop", "Workshop"),
         ("Bootcamp", "Bootcamp"),
         ("Dialogue", "Dialogue"),
+        ("Cohort", "Cohort"),
     ]
 
     MODE_CHOICES = [

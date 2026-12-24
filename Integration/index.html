@@ -60,13 +60,13 @@
             <ul>
               <li><a class="on" href="#/" data-route="home" data-nav="home" aria-current="page" data-i18n="nav.home">Home</a></li>
               <li><a href="#about" data-nav="about" data-i18n="nav.about">About</a></li>
-              <li><a href="#levels" data-nav="levels" data-i18n="nav.programme">Programme</a></li>
-              <li><a href="#events" data-nav="events" data-i18n="nav.events">Events</a></li>
+              <li><a href="#levels" data-nav="levels" data-i18n="nav.cohorts">Cohort</a></li>
+              <li><a href="#programmes" data-nav="programmes" data-i18n="nav.programmes">Programmes</a></li>
               <li><a href="#updates" data-nav="updates" data-i18n="nav.updates">Updates</a></li>
               <li><a href="#faq" data-nav="faq" data-i18n="nav.faq">FAQ</a></li>
             </ul>
           </nav>
-          <a class="rg" href="#register" data-i18n="nav.register">Register</a>
+          <a class="rg" href="#/cohorts" data-route="cohorts" data-i18n="nav.register">Register</a>
         </div>
       </div>
 
@@ -147,12 +147,12 @@
                   <span class="tag" data-i18n="l1.tag">Level 1 · 7 days</span>
                   <h3 data-i18n="l1.title">PICS I – Insight</h3>
                   <p data-i18n="l1.desc">Seven themes and tasks for beginners to understand public policy, governance systems and contemporary issues. Earn a GPPRC Certificate of Completion.</p>
-                  <a class="btn o" href="#/programs" data-route="programs" data-i18n="l1.cta">View cohort</a>
+                  <a class="btn o" href="#/cohorts" data-route="cohorts" data-i18n="l1.cta">View cohort</a>
                 </div>
                 <div class="fb" style="--bk:#0A57E5" aria-hidden="true">
                   <strong data-i18n="l1.days">7 days</strong>
                   <span class="fb-sub" data-i18n="l1.title">PICS I – Insight</span>
-                  <a class="btn btn-flip" href="#/programs" data-route="programs" data-i18n="l1.backCta">View cohort &amp; register</a>
+                  <a class="btn btn-flip" href="#/cohorts" data-route="cohorts" data-i18n="l1.backCta">View cohort &amp; register</a>
                 </div>
               </div>
             </div>
@@ -162,12 +162,12 @@
                   <span class="tag tag-red" data-i18n="l2.tag">Level 2 · 14 days</span>
                   <h3 data-i18n="l2.title">PICS II – Inquiry</h3>
                   <p data-i18n="l2.desc">A deeper, research-oriented exploration of governance issues for PICS I graduates, building informed perspectives.</p>
-                  <a class="btn o" href="#/programs" data-route="programs" style="--b:#E61117;color:#B00D12!important" data-i18n="l2.cta">Learn more</a>
+                  <a class="btn o" href="#/cohorts" data-route="cohorts" style="--b:#E61117;color:#B00D12!important" data-i18n="l2.cta">Learn more</a>
                 </div>
                 <div class="fb" style="--bk:#C80F14" aria-hidden="true">
                   <strong data-i18n="l2.days">14 days</strong>
                   <span class="fb-sub" data-i18n="l2.title">PICS II – Inquiry</span>
-                  <a class="btn btn-flip" href="#/programs" data-route="programs" data-i18n="l2.backCta">Learn more &amp; register</a>
+                  <a class="btn btn-flip" href="#/cohorts" data-route="cohorts" data-i18n="l2.backCta">Learn more &amp; register</a>
                 </div>
               </div>
             </div>
@@ -235,30 +235,108 @@
         </div>
       </section>
 
-      <!-- Events -->
-      <section class="sec" id="events">
+      <!-- Programmes -->
+      <section class="sec" id="programmes">
         <div class="w">
-          <h2 data-i18n="ev.title">Events</h2>
-          <div class="tabs" role="tablist" aria-label="Filter events">
+          <h2 data-i18n="hp.title">Programmes</h2>
+          <div class="tabs" role="tablist" aria-label="Filter programmes">
             <span role="tab" tabindex="0" data-evtab="all" aria-selected="false" data-i18n="ev.tabAll">All</span>
             <span role="tab" tabindex="0" class="on" data-evtab="upcoming" aria-selected="true" data-i18n="ev.tabUpcoming">Upcoming</span>
             <span role="tab" tabindex="0" data-evtab="ongoing" aria-selected="false" data-i18n="ev.tabOngoing">Ongoing</span>
             <span role="tab" tabindex="0" data-evtab="completed" aria-selected="false" data-i18n="ev.tabCompleted">Completed</span>
           </div>
-          <div class="grid g2">
-            <article class="card ev" data-evstatus="upcoming">
-              <span class="st" style="background:#008001" data-i18n="ev.c1status">Registration open</span>
-              <h3 data-i18n="ev.c1title">PICS I – Insight · Fourth Cohort</h3>
-              <div class="meta"><span data-i18n="ev.c1date">11–17 Nov 2026</span><span data-i18n="ev.c1dur">7 days</span><span data-i18n="ev.c1mode">Online</span></div>
-              <p class="m-0" data-i18n="ev.c1desc">A seven-day public policy challenge for beginners.</p>
-              <a class="btn" href="#/programs" data-route="programs" data-i18n="ev.c1cta">Register</a>
+          <div class="grid g4 hp-grid">
+            <article class="card ev hp-card" data-evstatus="upcoming">
+              <div class="hp-ph">
+                <img data-hp-img="delim" src="media/events/banners/delim.jpg" alt="Certificate Masterclass on Electoral Delimitation in India" loading="lazy">
+                <span class="hp-badge" data-i18n="hp.best">Bestseller</span>
+              </div>
+              <div class="hp-body">
+                <h3 data-i18n="hp.p1title">Certificate Masterclass on Electoral Delimitation in India</h3>
+                <div class="hp-meta">
+                  <span data-i18n="hp.p1date">10 Dec 2026, 5:00 PM</span>
+                  <span data-i18n="hp.online">Online</span>
+                  <span data-i18n="hp.day1">1 day</span>
+                </div>
+                <div class="hp-rate">
+                  <span class="hp-pill">4.2 &#9733;</span>
+                  <span>(128)</span>
+                </div>
+                <div class="hp-price">
+                  <span class="hp-fin">&#8377;299</span>
+                  <span class="hp-mrp">&#8377;499</span>
+                  <span class="hp-off" data-i18n="hp.p1off">40% off</span>
+                </div>
+                <div class="hp-grp" data-i18n="hp.p1grp">Group of 5: extra &#8377;50 off</div>
+                <a class="btn" href="#/programs" data-route="programs" data-i18n="hp.cta">Register</a>
+              </div>
             </article>
-            <article class="card ev" data-evstatus="upcoming">
-              <span class="st" style="background:#8A5A00" data-i18n="ev.c2status">Dates to be announced</span>
-              <h3 data-i18n="ev.c2title">PICS II – Inquiry</h3>
-              <div class="meta"><span data-i18n="ev.c2date">[Dates TBA]</span><span data-i18n="ev.c2dur">14 days</span></div>
-              <p class="m-0" data-i18n="ev.c2desc">Second stage for PICS I graduates.</p>
-              <a class="btn o" href="#register" data-toast-key="toast.notify" data-toast="We’ll notify you when PICS II – Inquiry dates open." data-i18n="ev.c2cta">Get notified</a>
+            <article class="card ev hp-card" data-evstatus="upcoming">
+              <div class="hp-ph">
+                <img data-hp-img="sir" src="media/events/banners/sir.jpg" alt="Masterclass on Special Intensive Revision (SIR): Electoral Rolls and Demographic Implications" loading="lazy">
+              </div>
+              <div class="hp-body">
+                <h3 data-i18n="hp.p2title">Masterclass on Special Intensive Revision (SIR): Electoral Rolls and Demographic Implications</h3>
+                <div class="hp-meta">
+                  <span data-i18n="hp.p2date">11 Dec 2026, 5:00 PM</span>
+                  <span data-i18n="hp.online">Online</span>
+                  <span data-i18n="hp.day1">1 day</span>
+                </div>
+                <div class="hp-rate">
+                  <span class="hp-pill">4.0 &#9733;</span>
+                  <span>(86)</span>
+                </div>
+                <div class="hp-price">
+                  <span class="hp-fin">&#8377;299</span>
+                  <span class="hp-mrp">&#8377;499</span>
+                  <span class="hp-off" data-i18n="hp.p2off">40% off</span>
+                </div>
+                <a class="btn" href="#/programs" data-route="programs" data-i18n="hp.cta">Register</a>
+              </div>
+            </article>
+            <article class="card ev hp-card" data-evstatus="upcoming">
+              <div class="hp-ph">
+                <img data-hp-img="cip" src="media/events/banners/cip.jpg" alt="Certificate Masterclass on Contemporary Indian Politics" loading="lazy">
+                <span class="hp-badge hp-badge-warn" data-i18n="hp.fewSeats">Few seats left</span>
+              </div>
+              <div class="hp-body">
+                <h3 data-i18n="hp.p3title">Certificate Masterclass on Contemporary Indian Politics</h3>
+                <div class="hp-meta">
+                  <span data-i18n="hp.p3date">12 Dec 2026, 5:00 PM</span>
+                  <span data-i18n="hp.offline">Offline</span>
+                  <span data-i18n="hp.day1">1 day</span>
+                </div>
+                <div class="hp-rate">
+                  <span class="hp-pill">4.1 &#9733;</span>
+                  <span>(54)</span>
+                </div>
+                <div class="hp-price">
+                  <span class="hp-fin">&#8377;399</span>
+                  <span class="hp-nodisc" data-i18n="hp.noDisc">No discount</span>
+                </div>
+                <a class="btn" href="#/programs" data-route="programs" data-i18n="hp.cta">Register</a>
+              </div>
+            </article>
+            <article class="card ev hp-card" data-evstatus="upcoming">
+              <div class="hp-ph">
+                <img data-hp-img="women" src="media/events/banners/women.jpg" alt="Certificate Masterclass on Women in Indian Politics: Representation and Leadership" loading="lazy">
+                <span class="hp-partner" data-i18n="hp.p4partner">With HerHype.in</span>
+              </div>
+              <div class="hp-body">
+                <h3 data-i18n="hp.p4title">Certificate Masterclass on Women in Indian Politics: Representation and Leadership</h3>
+                <div class="hp-meta">
+                  <span data-i18n="hp.p4date">13 Dec 2026, 5:00 PM</span>
+                  <span data-i18n="hp.online">Online</span>
+                  <span data-i18n="hp.day1">1 day</span>
+                </div>
+                <div class="hp-rate">
+                  <span class="hp-new" data-i18n="hp.new">New</span>
+                </div>
+                <div class="hp-price">
+                  <span class="hp-fin free" data-i18n="hp.free">Free</span>
+                </div>
+                <a class="btn" href="#/programs" data-route="programs" data-i18n="hp.cta">Register</a>
+              </div>
             </article>
           </div>
         </div>
@@ -320,7 +398,7 @@
             <h2 data-i18n="cta.title">Let curiosity meet action.</h2>
             <p class="m-0" data-i18n="cta.sub">Join the Fourth Cohort, 11–17 November 2026.</p>
           </div>
-          <a class="btn cta-btn" href="#/programs" data-route="programs" data-i18n="cta.btn">Register today</a>
+          <a class="btn cta-btn" href="#/cohorts" data-route="cohorts" data-i18n="cta.btn">Register today</a>
         </div>
       </section>
 
@@ -338,13 +416,13 @@
             <div>
               <h4 data-i18n="ft.explore">Explore</h4>
               <a href="#about" data-i18n="nav.about">About</a>
-              <a href="#levels" data-i18n="nav.programme">Programme</a>
-              <a href="#events" data-i18n="nav.events">Events</a>
+              <a href="#levels" data-i18n="nav.cohorts">Cohort</a>
+              <a href="#programmes" data-i18n="nav.programmes">Programmes</a>
             </div>
             <div>
               <h4 data-i18n="ft.support">Support</h4>
               <a href="#faq" data-i18n="nav.faq">FAQ</a>
-              <a href="#register" data-i18n="nav.register">Register</a>
+              <a href="#/cohorts" data-route="cohorts" data-i18n="nav.register">Register</a>
             </div>
             <div>
               <h4 data-i18n="ft.connect">Connect</h4>
@@ -369,6 +447,7 @@
         <input id="q" type="search" placeholder="Search courses, webinars, workshops" data-i18n-placeholder="pg.search" aria-label="Search programs">
         <span aria-hidden="true">&#128269;</span>
       </label>
+      <a class="top-switch" href="#/cohorts" data-route="cohorts" data-i18n="nav.cohorts">Cohort</a>
       <a class="acct" href="#account" data-toast-key="toast.account" data-toast="Account sign-in isn’t connected in this preview." data-i18n="pg.acct">My Account</a>
       <button type="button" class="cartbtn" id="cartbtn" aria-label="Open cart" aria-expanded="false">
         <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.4 11.2a1 1 0 0 0 1 .8h9.2a1 1 0 0 0 1-.8L20.5 7H6"/></svg>
@@ -428,80 +507,141 @@
     </div>
 
     <p class="note" id="catalog-note" data-i18n="pg.note">Live data from the PICS backend API (/api/events/). Opens with sample preview data when viewed directly without the server.</p>
+  </div>
 
-    <div id="ov" hidden></div>
-    <div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Your cart">
-      <div class="dh">
-        <h2><span data-i18n="cart.title">Your cart</span> <span id="dn"></span></h2>
-        <button type="button" id="dclose" data-close aria-label="Close cart">&#10005;</button>
-      </div>
-      <div class="db" id="dbody"></div>
-      <div class="df" id="dfoot"></div>
+  <!-- ================= VIEW 3: COHORTS CATALOG (PICS I – IV) ================= -->
+  <div id="view-cohorts" class="view-panel catalog-view" hidden>
+    <header class="top">
+      <a class="homebtn" href="#/" data-route="home" aria-label="Back to Home" title="Back to Home">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+      </a>
+      <a class="logo" href="#/" data-route="home" aria-label="Back to PICS Home">PICS</a>
+      <label class="search">
+        <input id="ch-q" type="search" placeholder="Search cohorts (PICS I, II, III, IV)" data-i18n-placeholder="ch.search" aria-label="Search cohorts">
+        <span aria-hidden="true">&#128269;</span>
+      </label>
+      <a class="top-switch" href="#/programs" data-route="programs" data-i18n="pg.programs">Programs</a>
+      <a class="acct" href="#account" data-toast-key="toast.account" data-toast="Account sign-in isn’t connected in this preview." data-i18n="pg.acct">My Account</a>
+      <button type="button" class="cartbtn" id="ch-cartbtn" data-opencart aria-label="Open cart" aria-expanded="false">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.4 11.2a1 1 0 0 0 1 .8h9.2a1 1 0 0 0 1-.8L20.5 7H6"/></svg>
+        <span class="clabel" data-i18n="pg.cart">Cart</span>
+        <span id="ch-cc" class="cc" hidden>0</span>
+      </button>
+    </header>
+
+    <nav class="tabs" id="ch-tabs" aria-label="Cohort levels"></nav>
+
+    <div class="page">
+      <aside id="ch-side" aria-label="Cohort filters">
+        <h2 data-i18n="pg.filters">Filters</h2>
+        <span class="fh" data-i18n="ch.levels">Cohort Levels</span>
+        <div class="tree" id="ch-tree"></div>
+
+        <span class="fh" data-i18n="ch.status">Status</span>
+        <label class="chk"><input type="checkbox" name="ch-status" value="open"> <span data-i18n="ch.stOpen">Registration open</span></label>
+        <label class="chk"><input type="checkbox" name="ch-status" value="tba"> <span data-i18n="ch.stTba">Dates TBA</span></label>
+        <label class="chk"><input type="checkbox" name="ch-status" value="soon"> <span data-i18n="ch.stSoon">Coming soon</span></label>
+
+        <span class="fh" data-i18n="pg.mode">Mode</span>
+        <label class="chk"><input type="checkbox" name="ch-mode" value="Online"> <span data-i18n="pg.online">Online</span></label>
+        <label class="chk"><input type="checkbox" name="ch-mode" value="Offline"> <span data-i18n="pg.offline">Offline</span></label>
+        <label class="chk"><input type="checkbox" name="ch-mode" value="Hybrid"> <span data-i18n="ch.hybrid">Hybrid</span></label>
+
+        <span class="fh" data-i18n="pg.duration">Duration</span>
+        <label class="chk"><input type="checkbox" name="ch-dur" value="7"> <span data-i18n="ch.dur7">7 days</span></label>
+        <label class="chk"><input type="checkbox" name="ch-dur" value="14"> <span data-i18n="ch.dur14">14 days</span></label>
+        <label class="chk"><input type="checkbox" name="ch-dur" value="21"> <span data-i18n="ch.dur21">21+ days</span></label>
+
+        <p class="side-reset"><button type="button" class="link" data-ch-reset data-i18n="pg.clear">Clear all filters</button></p>
+      </aside>
+
+      <section>
+        <button type="button" id="ch-fbtn" aria-expanded="false" aria-controls="ch-side" data-i18n="pg.showFilters">Show filters</button>
+        <main>
+          <div class="crumb" id="ch-crumb"></div>
+          <h1 id="ch-count" aria-live="polite"></h1>
+          <div class="sort" id="ch-sort"></div>
+          <div class="grid ch-grid" id="ch-grid"></div>
+        </main>
+      </section>
     </div>
 
-    <!-- Checkout & Registration Modal -->
-    <div id="co-ov" hidden></div>
-    <div class="co-modal" id="co-modal" role="dialog" aria-modal="true" aria-labelledby="co-title" hidden>
-      <div class="co-head">
-        <div>
-          <h2 id="co-title" data-i18n="co.title">Complete Registration</h2>
-          <p class="co-sub" data-i18n="co.sub">Enter participant details to reserve your seat(s).</p>
+    <p class="note" id="ch-note" data-i18n="ch.note">Explore the complete PICS learning track from PICS I – Insight through PICS IV – Innovation. Live seat availability syncs from the backend API.</p>
+  </div>
+
+  <!-- Shared Cart Drawer & Overlay (works across Programmes & Cohorts) -->
+  <div id="ov" hidden></div>
+  <div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Your cart">
+    <div class="dh">
+      <h2><span data-i18n="cart.title">Your cart</span> <span id="dn"></span></h2>
+      <button type="button" id="dclose" data-close aria-label="Close cart">&#10005;</button>
+    </div>
+    <div class="db" id="dbody"></div>
+    <div class="df" id="dfoot"></div>
+  </div>
+
+  <!-- Shared Checkout & Registration Modal -->
+  <div id="co-ov" hidden></div>
+  <div class="co-modal" id="co-modal" role="dialog" aria-modal="true" aria-labelledby="co-title" hidden>
+    <div class="co-head">
+      <div>
+        <h2 id="co-title" data-i18n="co.title">Complete Registration</h2>
+        <p class="co-sub" data-i18n="co.sub">Enter participant details to reserve your seat(s).</p>
+      </div>
+      <button type="button" id="co-close" aria-label="Close registration form">&#10005;</button>
+    </div>
+    <div class="co-body" id="co-body">
+      <div class="co-summary" id="co-summary"></div>
+      <form id="co-form" novalidate>
+        <div class="co-grid">
+          <label class="co-field co-full">
+            <span data-i18n="co.name">Full Name *</span>
+            <input id="co-name" name="full_name" type="text" required autocomplete="name" placeholder="e.g. Aarav Kulkarni" data-i18n-placeholder="co.namePh">
+          </label>
+          <label class="co-field">
+            <span data-i18n="co.email">Email Address *</span>
+            <input id="co-email" name="email" type="email" required autocomplete="email" placeholder="you@example.com">
+          </label>
+          <label class="co-field">
+            <span data-i18n="co.phone">Phone Number *</span>
+            <input id="co-phone" name="phone" type="tel" required autocomplete="tel" placeholder="+91 9876543210">
+          </label>
+          <label class="co-field">
+            <span data-i18n="co.year">Role / Academic Year</span>
+            <select id="co-year" name="academic_year">
+              <option value="other" data-i18n="co.ySelect">Select...</option>
+              <option value="first" data-i18n="co.y1">First Year Student</option>
+              <option value="second" data-i18n="co.y2">Second Year Student</option>
+              <option value="third" data-i18n="co.y3">Third Year Student</option>
+              <option value="fourth" data-i18n="co.y4">Fourth Year Student</option>
+              <option value="working" data-i18n="co.yWork">Working Professional</option>
+              <option value="other" data-i18n="co.yOther">Other</option>
+            </select>
+          </label>
+          <label class="co-field">
+            <span data-i18n="co.college">College / Organisation</span>
+            <input id="co-college" name="college_name" type="text" placeholder="Optional" data-i18n-placeholder="co.opt">
+          </label>
+          <label class="co-field">
+            <span data-i18n="co.dept">Department / Profession</span>
+            <input id="co-dept" name="department" type="text" placeholder="Optional" data-i18n-placeholder="co.opt">
+          </label>
+          <label class="co-field">
+            <span data-i18n="co.city">City</span>
+            <input id="co-city" name="city" type="text" placeholder="Optional" data-i18n-placeholder="co.opt">
+          </label>
+          <label class="co-field">
+            <span data-i18n="co.state">State</span>
+            <input id="co-state" name="state" type="text" placeholder="Optional" data-i18n-placeholder="co.opt">
+          </label>
         </div>
-        <button type="button" id="co-close" aria-label="Close registration form">&#10005;</button>
-      </div>
-      <div class="co-body" id="co-body">
-        <div class="co-summary" id="co-summary"></div>
-        <form id="co-form" novalidate>
-          <div class="co-grid">
-            <label class="co-field co-full">
-              <span data-i18n="co.name">Full Name *</span>
-              <input id="co-name" name="full_name" type="text" required autocomplete="name" placeholder="e.g. Aarav Kulkarni" data-i18n-placeholder="co.namePh">
-            </label>
-            <label class="co-field">
-              <span data-i18n="co.email">Email Address *</span>
-              <input id="co-email" name="email" type="email" required autocomplete="email" placeholder="you@example.com">
-            </label>
-            <label class="co-field">
-              <span data-i18n="co.phone">Phone Number *</span>
-              <input id="co-phone" name="phone" type="tel" required autocomplete="tel" placeholder="+91 9876543210">
-            </label>
-            <label class="co-field">
-              <span data-i18n="co.year">Role / Academic Year</span>
-              <select id="co-year" name="academic_year">
-                <option value="other" data-i18n="co.ySelect">Select...</option>
-                <option value="first" data-i18n="co.y1">First Year Student</option>
-                <option value="second" data-i18n="co.y2">Second Year Student</option>
-                <option value="third" data-i18n="co.y3">Third Year Student</option>
-                <option value="fourth" data-i18n="co.y4">Fourth Year Student</option>
-                <option value="working" data-i18n="co.yWork">Working Professional</option>
-                <option value="other" data-i18n="co.yOther">Other</option>
-              </select>
-            </label>
-            <label class="co-field">
-              <span data-i18n="co.college">College / Organisation</span>
-              <input id="co-college" name="college_name" type="text" placeholder="Optional" data-i18n-placeholder="co.opt">
-            </label>
-            <label class="co-field">
-              <span data-i18n="co.dept">Department / Profession</span>
-              <input id="co-dept" name="department" type="text" placeholder="Optional" data-i18n-placeholder="co.opt">
-            </label>
-            <label class="co-field">
-              <span data-i18n="co.city">City</span>
-              <input id="co-city" name="city" type="text" placeholder="Optional" data-i18n-placeholder="co.opt">
-            </label>
-            <label class="co-field">
-              <span data-i18n="co.state">State</span>
-              <input id="co-state" name="state" type="text" placeholder="Optional" data-i18n-placeholder="co.opt">
-            </label>
-          </div>
-          <div id="co-err" class="co-err" role="alert" hidden></div>
-          <div class="co-actions">
-            <button type="button" class="co-cancel" id="co-cancel" data-i18n="co.cancel">Back to cart</button>
-            <button type="submit" class="go co-submit" id="co-submit" data-i18n="co.submit">Confirm registration</button>
-          </div>
-        </form>
-        <div id="co-done" class="co-done" hidden></div>
-      </div>
+        <div id="co-err" class="co-err" role="alert" hidden></div>
+        <div class="co-actions">
+          <button type="button" class="co-cancel" id="co-cancel" data-i18n="co.cancel">Back to cart</button>
+          <button type="submit" class="go co-submit" id="co-submit" data-i18n="co.submit">Confirm registration</button>
+        </div>
+      </form>
+      <div id="co-done" class="co-done" hidden></div>
     </div>
   </div>
 

@@ -22,6 +22,7 @@
     en: {
       "doc.home": "PICS Home | Policy Impact Challenge Series",
       "doc.programs": "Programs | PICS Political Awareness Bootcamp",
+      "doc.cohorts": "Cohorts (PICS I – IV) | Policy Impact Challenge Series",
       "skip": "Skip to main content",
       "logo.tagline": "LEARN. ANALYZE. IMPACT.",
       "mh.name": "Policy Impact Challenge Series",
@@ -33,7 +34,8 @@
       "nav.home": "Home",
       "nav.about": "About",
       "nav.programme": "Programme",
-      "nav.events": "Events",
+      "nav.programmes": "Programmes",
+      "nav.cohorts": "Cohort",
       "nav.updates": "Updates",
       "nav.faq": "FAQ",
       "nav.register": "Register",
@@ -108,12 +110,12 @@
       "why.c2d": "Policy-oriented activities that turn ideas into real-world solutions.",
       "why.c3t": "Community and certificate",
       "why.c3d": "Collaborate with like-minded people and earn a policy-focused certificate.",
-      "ev.title": "Events",
+      "ev.title": "Cohorts",
       "ev.tabAll": "All",
       "ev.tabUpcoming": "Upcoming",
       "ev.tabOngoing": "Ongoing",
       "ev.tabCompleted": "Completed",
-      "ev.empty": "No events in this category right now. Check Upcoming for open cohorts.",
+      "ev.empty": "No cohorts in this category right now. Check Upcoming for open cohorts.",
       "ev.c1status": "Registration open",
       "ev.c1title": "PICS I – Insight · Fourth Cohort",
       "ev.c1date": "11–17 Nov 2026",
@@ -126,7 +128,48 @@
       "ev.c2date": "[Dates TBA]",
       "ev.c2dur": "14 days",
       "ev.c2desc": "Second stage for PICS I graduates.",
-      "ev.c2cta": "Get notified",
+      "ev.c2cta": "View all cohorts",
+      "hp.title": "Programmes",
+      "hp.empty": "No programmes in this category right now. Check Upcoming for open programmes.",
+      "hp.cta": "Register",
+      "hp.best": "Bestseller",
+      "hp.fewSeats": "Few seats left",
+      "hp.new": "New",
+      "hp.free": "Free",
+      "hp.noDisc": "No discount",
+      "hp.online": "Online",
+      "hp.offline": "Offline",
+      "hp.day1": "1 day",
+      "hp.p1title": "Certificate Masterclass on Electoral Delimitation in India",
+      "hp.p1date": "10 Dec 2026, 5:00 PM",
+      "hp.p1off": "40% off",
+      "hp.p1grp": "Group of 5: extra ₹50 off",
+      "hp.p2title": "Masterclass on Special Intensive Revision (SIR): Electoral Rolls and Demographic Implications",
+      "hp.p2date": "11 Dec 2026, 5:00 PM",
+      "hp.p2off": "40% off",
+      "hp.p3title": "Certificate Masterclass on Contemporary Indian Politics",
+      "hp.p3date": "12 Dec 2026, 5:00 PM",
+      "hp.p4title": "Certificate Masterclass on Women in Indian Politics: Representation and Leadership",
+      "hp.p4date": "13 Dec 2026, 5:00 PM",
+      "hp.p4partner": "With HerHype.in",
+      "ch.search": "Search cohorts (PICS I, II, III, IV)",
+      "ch.levels": "Cohort Levels",
+      "ch.status": "Status",
+      "ch.stOpen": "Registration open",
+      "ch.stTba": "Dates TBA",
+      "ch.stSoon": "Coming soon",
+      "ch.hybrid": "Hybrid",
+      "ch.dur7": "7 days",
+      "ch.dur14": "14 days",
+      "ch.dur21": "21+ days",
+      "ch.note": "Explore the complete PICS learning track from PICS I – Insight through PICS IV – Innovation. Live seat availability syncs from the backend API.",
+      "ch.openNow": "Open now",
+      "ch.allCohorts": "All cohorts",
+      "ch.noCohorts": "No cohorts found",
+      "ch.noMatch": "No cohorts match these filters.",
+      "ch.notify": "Notify me",
+      "ch.notifyToast": "We’ll notify you when registrations open for this cohort.",
+      "ch.sortOrder": "Track Order",
       "upd.title": "Latest updates",
       "upd.c1tag": "Announcement",
       "upd.c1t": "Fourth Cohort is here",
@@ -250,6 +293,7 @@
     hi: {
       "doc.home": "पिक्स होम | पॉलिसी इम्पैक्ट चैलेंज सीरीज़",
       "doc.programs": "कार्यक्रम | पिक्स पॉलिटिकल अवेयरनेस बूटकैंप",
+      "doc.cohorts": "कोहोर्ट (PICS I – IV) | पॉलिसी इम्पैक्ट चैलेंज सीरीज़",
       "skip": "मुख्य सामग्री पर जाएँ",
       "logo.tagline": "सीखें। विश्लेषण करें। प्रभाव डालें।",
       "mh.name": "पॉलिसी इम्पैक्ट चैलेंज सीरीज़",
@@ -261,7 +305,8 @@
       "nav.home": "होम",
       "nav.about": "परिचय",
       "nav.programme": "कार्यक्रम",
-      "nav.events": "आयोजन",
+      "nav.programmes": "कार्यक्रम",
+      "nav.cohorts": "कोहोर्ट",
       "nav.updates": "अपडेट्स",
       "nav.faq": "प्रश्नोत्तरी",
       "nav.register": "पंजीकरण करें",
@@ -336,12 +381,12 @@
       "why.c2d": "नीति-उन्मुख गतिविधियाँ जो विचारों को वास्तविक समाधानों में बदलती हैं।",
       "why.c3t": "समुदाय और प्रमाणपत्र",
       "why.c3d": "समान सोच वाले लोगों के साथ जुड़ें और नीति-केंद्रित प्रमाणपत्र अर्जित करें।",
-      "ev.title": "आयोजन",
+      "ev.title": "कोहोर्ट",
       "ev.tabAll": "सभी",
       "ev.tabUpcoming": "आगामी",
       "ev.tabOngoing": "जारी",
       "ev.tabCompleted": "पूर्ण",
-      "ev.empty": "इस श्रेणी में अभी कोई आयोजन नहीं है। खुले कोहोर्ट के लिए आगामी देखें।",
+      "ev.empty": "इस श्रेणी में अभी कोई कोहोर्ट नहीं है। खुले कोहोर्ट के लिए आगामी देखें।",
       "ev.c1status": "पंजीकरण खुला है",
       "ev.c1title": "PICS I – इनसाइट · चतुर्थ कोहोर्ट",
       "ev.c1date": "11–17 नवंबर 2026",
@@ -354,7 +399,48 @@
       "ev.c2date": "[तिथियाँ शीघ्र घोषित]",
       "ev.c2dur": "14 दिन",
       "ev.c2desc": "PICS I स्नातकों के लिए दूसरा चरण।",
-      "ev.c2cta": "सूचना पाएँ",
+      "ev.c2cta": "सभी कोहोर्ट देखें",
+      "hp.title": "कार्यक्रम",
+      "hp.empty": "इस श्रेणी में अभी कोई कार्यक्रम नहीं है। खुले कार्यक्रमों के लिए आगामी देखें।",
+      "hp.cta": "पंजीकरण करें",
+      "hp.best": "सर्वाधिक लोकप्रिय",
+      "hp.fewSeats": "कुछ ही सीटें शेष",
+      "hp.new": "नया",
+      "hp.free": "निःशुल्क",
+      "hp.noDisc": "कोई छूट नहीं",
+      "hp.online": "ऑनलाइन",
+      "hp.offline": "ऑफ़लाइन",
+      "hp.day1": "1 दिन",
+      "hp.p1title": "भारत में चुनावी परिसीमन पर प्रमाणपत्र मास्टरक्लास",
+      "hp.p1date": "10 दिसंबर 2026, शाम 5:00 बजे",
+      "hp.p1off": "40% छूट",
+      "hp.p1grp": "5 के समूह पर: अतिरिक्त ₹50 छूट",
+      "hp.p2title": "विशेष गहन पुनरीक्षण (SIR) पर मास्टरक्लास: मतदाता सूची और जनसांख्यिकीय प्रभाव",
+      "hp.p2date": "11 दिसंबर 2026, शाम 5:00 बजे",
+      "hp.p2off": "40% छूट",
+      "hp.p3title": "समकालीन भारतीय राजनीति पर प्रमाणपत्र मास्टरक्लास",
+      "hp.p3date": "12 दिसंबर 2026, शाम 5:00 बजे",
+      "hp.p4title": "भारतीय राजनीति में महिलाएँ: प्रतिनिधित्व और नेतृत्व पर प्रमाणपत्र मास्टरक्लास",
+      "hp.p4date": "13 दिसंबर 2026, शाम 5:00 बजे",
+      "hp.p4partner": "HerHype.in के साथ",
+      "ch.search": "कोहोर्ट खोजें (PICS I, II, III, IV)",
+      "ch.levels": "कोहोर्ट स्तर",
+      "ch.status": "स्थिति",
+      "ch.stOpen": "पंजीकरण खुला है",
+      "ch.stTba": "तिथियाँ शीघ्र घोषित",
+      "ch.stSoon": "जल्द आ रहा है",
+      "ch.hybrid": "हाइब्रिड",
+      "ch.dur7": "7 दिन",
+      "ch.dur14": "14 दिन",
+      "ch.dur21": "21+ दिन",
+      "ch.note": "PICS I – इनसाइट से PICS IV – इनोवेशन तक संपूर्ण PICS सीखने की श्रृंखला देखें। सीट उपलब्धता बैकएंड API से सिंक होती है।",
+      "ch.openNow": "अभी खुले हैं",
+      "ch.allCohorts": "सभी कोहोर्ट",
+      "ch.noCohorts": "कोई कोहोर्ट नहीं मिला",
+      "ch.noMatch": "इन फ़िल्टर से कोई कोहोर्ट मेल नहीं खाता।",
+      "ch.notify": "सूचना पाएँ",
+      "ch.notifyToast": "इस कोहोर्ट का पंजीकरण खुलने पर हम आपको सूचित करेंगे।",
+      "ch.sortOrder": "ट्रैक क्रम",
       "upd.title": "ताज़ा अपडेट्स",
       "upd.c1tag": "घोषणा",
       "upd.c1t": "चतुर्थ कोहोर्ट आ गया है",
@@ -485,7 +571,17 @@
     delim: "भारत में चुनावी परिसीमन पर प्रमाणपत्र मास्टरक्लास",
     sir: "विशेष गहन पुनरीक्षण (SIR) पर मास्टरक्लास: मतदाता सूची और जनसांख्यिकीय प्रभाव",
     cip: "समकालीन भारतीय राजनीति पर प्रमाणपत्र मास्टरक्लास",
-    women: "भारतीय राजनीति में महिलाएँ: प्रतिनिधित्व और नेतृत्व पर प्रमाणपत्र मास्टरक्लास"
+    women: "भारतीय राजनीति में महिलाएँ: प्रतिनिधित्व और नेतृत्व पर प्रमाणपत्र मास्टरक्लास",
+    "pics-i": "PICS I – इनसाइट · चतुर्थ कोहोर्ट",
+    "pics-ii": "PICS II – इंक्वायरी",
+    "pics-iii": "PICS III – इम्पैक्ट",
+    "pics-iv": "PICS IV – इनोवेशन"
+  };
+  var HI_CH_DESC = {
+    "pics-i": "शुरुआती प्रतिभागियों के लिए लोक नीति, शासन प्रणालियों और समसामयिक मुद्दों को समझने के लिए सात विषय और कार्य। GPPRC समापन प्रमाणपत्र प्राप्त करें।",
+    "pics-ii": "PICS I स्नातकों के लिए शासन के मुद्दों का गहन, शोध-आधारित अध्ययन, जो सूचित दृष्टिकोण विकसित करता है।",
+    "pics-iii": "शोध अंतर्दृष्टि को व्यावहारिक शासन प्रस्तावों में बदलने वाला व्यावहारिक नीति प्रोजेक्ट और सहकर्मी सहयोग ट्रैक।",
+    "pics-iv": "वास्तविक लोक नीति समाधानों को डिज़ाइन, पायलट और प्रस्तुत करने के लिए पूर्व छात्रों का मार्गदर्शन करने वाला नेतृत्व कोहोर्ट।"
   };
 
   var currentLang = "en";
@@ -505,7 +601,8 @@
 
     document.documentElement.lang = currentLang;
     var isProg = document.body.classList.contains("is-programs");
-    document.title = t(isProg ? "doc.programs" : "doc.home");
+    var isCoh = document.body.classList.contains("is-cohorts");
+    document.title = t(isCoh ? "doc.cohorts" : isProg ? "doc.programs" : "doc.home");
 
     document.querySelectorAll("[data-i18n]").forEach(function (el) {
       el.textContent = t(el.getAttribute("data-i18n"));
@@ -530,11 +627,14 @@
     var stage = document.querySelector("#view-home .stage");
     if (stage) stage.setAttribute("aria-label", t("hero.cap"));
 
-    var evEmpty = document.querySelector("#view-home #events .ev-empty");
-    if (evEmpty) evEmpty.textContent = t("ev.empty");
+    var evEmpty = document.querySelector("#view-home #programmes .ev-empty");
+    if (evEmpty) evEmpty.textContent = t("hp.empty");
 
     if (typeof window.__picsRefreshPrograms === "function") {
       window.__picsRefreshPrograms();
+    }
+    if (typeof window.__picsRefreshCohorts === "function") {
+      window.__picsRefreshCohorts();
     }
     if (typeof window.__picsHeroBuild === "function") {
       setTimeout(window.__picsHeroBuild, 40);
@@ -568,10 +668,11 @@
   }
   window.picsToast = toast;
 
-  /* ===== 2. UNIFIED HASH ROUTING (Home <-> Programs) ===== */
+  /* ===== 2. UNIFIED HASH ROUTING (Home <-> Programs <-> Cohorts) ===== */
   (function initRouter() {
     var homeEl = document.getElementById("view-home");
     var progEl = document.getElementById("view-programs");
+    var cohEl = document.getElementById("view-cohorts");
     var heroRebuildTimer = null;
 
     function closeMobileMenu() {
@@ -612,7 +713,7 @@
       { id: "levels", nav: "levels" },
       { id: "verify", nav: "levels" },
       { id: "why", nav: "levels" },
-      { id: "events", nav: "events" },
+      { id: "programmes", nav: "programmes" },
       { id: "updates", nav: "updates" },
       { id: "faq", nav: "faq" }
     ];
@@ -652,15 +753,19 @@
 
     function setActiveView(view, scrollTargetId) {
       var isProg = (view === "programs");
-      homeEl.hidden = isProg;
+      var isCoh = (view === "cohorts");
+      var isHome = !isProg && !isCoh;
+      homeEl.hidden = !isHome;
       progEl.hidden = !isProg;
-      document.body.classList.toggle("is-programs", isProg);
-      document.title = t(isProg ? "doc.programs" : "doc.home");
+      if (cohEl) cohEl.hidden = !isCoh;
+      document.body.classList.toggle("is-programs", isProg || isCoh);
+      document.body.classList.toggle("is-cohorts", isCoh);
+      document.title = t(isCoh ? "doc.cohorts" : isProg ? "doc.programs" : "doc.home");
 
       closeMobileMenu();
-      if (!isProg) closeCartIfOpen();
+      if (isHome) closeCartIfOpen();
 
-      if (isProg) {
+      if (!isHome) {
         window.scrollTo({ top: 0, behavior: "auto" });
       } else if (scrollTargetId) {
         setNavActive(scrollTargetId);
@@ -675,7 +780,7 @@
         window.scrollTo({ top: 0, behavior: "auto" });
       }
 
-      if (!isProg && typeof window.__picsHeroBuild === "function") {
+      if (isHome && typeof window.__picsHeroBuild === "function") {
         clearTimeout(heroRebuildTimer);
         heroRebuildTimer = setTimeout(window.__picsHeroBuild, 60);
       }
@@ -683,16 +788,22 @@
 
     function handleHash() {
       var h = location.hash || "#/";
-      if (h === "#/programs" || h === "#programs") {
+      if (h === "#/cohorts" || h === "#cohort-page") {
+        setActiveView("cohorts");
+      } else if (h === "#/programs" || h === "#programs") {
         setActiveView("programs");
       } else if (h === "#/" || h === "#" || h === "" || h === "#home") {
         setActiveView("home");
+      } else if (h === "#events" || h === "#cohorts" || h === "#programmes") {
+        setActiveView("home", "programmes");
       } else if (h.charAt(0) === "#") {
         var target = document.getElementById(h.slice(1));
         if (target && homeEl.contains(target)) {
           setActiveView("home", h.slice(1));
         } else if (target && progEl.contains(target)) {
           setActiveView("programs");
+        } else if (target && cohEl && cohEl.contains(target)) {
+          setActiveView("cohorts");
         }
       }
     }
@@ -705,7 +816,7 @@
         t.classList.toggle("on", on);
         t.setAttribute("aria-selected", String(on));
       });
-      var evGrid = homeEl.querySelector("#events .grid");
+      var evGrid = homeEl.querySelector("#programmes .grid");
       var cards = evGrid.querySelectorAll(".ev");
       var visible = 0;
       cards.forEach(function (c) {
@@ -718,7 +829,7 @@
         if (!empty) {
           empty = document.createElement("div");
           empty.className = "ev-empty";
-          empty.textContent = t("ev.empty");
+          empty.textContent = t("hp.empty");
           evGrid.appendChild(empty);
         }
       } else if (empty) {
@@ -731,7 +842,7 @@
       if (routeLink) {
         e.preventDefault();
         var r = routeLink.getAttribute("data-route");
-        var targetHash = (r === "programs") ? "#/programs" : "#/";
+        var targetHash = (r === "programs") ? "#/programs" : (r === "cohorts") ? "#/cohorts" : "#/";
         if (location.hash !== targetHash) {
           location.hash = targetHash;
         } else {
@@ -1064,9 +1175,138 @@
     var WISH_KEY = "pics-wish";
 
     var pv = document.getElementById("view-programs");
+    var cv = document.getElementById("view-cohorts");
     if (!pv) return;
-    var $ = function (s) { return pv.querySelector(s); };
+    var $ = function (s) { return document.querySelector(s); };
     var $$ = function (s) { return Array.prototype.slice.call(pv.querySelectorAll(s)); };
+
+    /* Cohorts catalog data (PICS I – PICS IV) — updated from API when available */
+    var COHORTS = [
+      {
+        id: "pics-i",
+        roman: "PICS I",
+        subtitle: "Insight · Level 1",
+        level: "PICS I",
+        type: "Cohort",
+        title: "PICS I – Insight · Fourth Cohort",
+        description: "Seven themes and tasks for beginners to understand public policy, governance systems and contemporary issues. Earn a GPPRC Certificate of Completion.",
+        mode: "Online",
+        date: "2026-11-11",
+        time: "6:00 PM",
+        deadline: "2026-11-10",
+        days: 7,
+        mrp: 0,
+        off: 0,
+        rating: 4.8,
+        ratingCount: 350,
+        seatsLeft: 150,
+        bestseller: true,
+        pop: 100,
+        order: 1,
+        bg: "#0A57E5",
+        chStatus: "open",
+        isOpen: true,
+        partner: "GPPRC · Level 1",
+        added: "2026-10-01",
+        img: IMGS[0],
+        url: "#"
+      },
+      {
+        id: "pics-ii",
+        roman: "PICS II",
+        subtitle: "Inquiry · Level 2",
+        level: "PICS II",
+        type: "Cohort",
+        title: "PICS II – Inquiry",
+        description: "A deeper, research-oriented exploration of governance issues for PICS I graduates, building informed perspectives.",
+        mode: "Online",
+        date: "2027-01-10",
+        time: "6:00 PM",
+        deadline: "2027-01-08",
+        days: 14,
+        mrp: 0,
+        off: 0,
+        rating: 4.7,
+        ratingCount: 112,
+        seatsLeft: 100,
+        bestseller: false,
+        pop: 85,
+        order: 2,
+        bg: "#C80F14",
+        chStatus: "tba",
+        isOpen: false,
+        partner: "GPPRC · Level 2",
+        added: "2026-10-15",
+        img: IMGS[1],
+        url: "#"
+      },
+      {
+        id: "pics-iii",
+        roman: "PICS III",
+        subtitle: "Impact · Level 3",
+        level: "PICS III",
+        type: "Cohort",
+        title: "PICS III – Impact",
+        description: "Applied policy project and peer collaboration track turning research insights into actionable governance proposals.",
+        mode: "Hybrid",
+        date: "2027-03-05",
+        time: "6:00 PM",
+        deadline: "2027-03-03",
+        days: 21,
+        mrp: 0,
+        off: 0,
+        rating: null,
+        ratingCount: 0,
+        seatsLeft: 60,
+        bestseller: false,
+        pop: 65,
+        order: 3,
+        bg: "#C47A00",
+        chStatus: "soon",
+        isOpen: false,
+        partner: "GPPRC · Level 3",
+        added: "2026-11-01",
+        img: IMGS[2],
+        url: "#"
+      },
+      {
+        id: "pics-iv",
+        roman: "PICS IV",
+        subtitle: "Innovation · Level 4",
+        level: "PICS IV",
+        type: "Cohort",
+        title: "PICS IV – Innovation",
+        description: "Capstone leadership and civic-innovation cohort mentoring alumni to design, pilot and present real-world public policy solutions.",
+        mode: "Hybrid",
+        date: "2027-05-10",
+        time: "6:00 PM",
+        deadline: "2027-05-08",
+        days: 28,
+        mrp: 0,
+        off: 0,
+        rating: null,
+        ratingCount: 0,
+        seatsLeft: 40,
+        bestseller: false,
+        pop: 50,
+        order: 4,
+        bg: "#008001",
+        chStatus: "soon",
+        isOpen: false,
+        partner: "GPPRC · Level 4",
+        added: "2026-11-15",
+        img: IMGS[3],
+        url: "#"
+      }
+    ];
+    var CH_LEVELS = ["PICS I", "PICS II", "PICS III", "PICS IV"];
+    var CH_META = {
+      "pics-i": { roman: "PICS I", subtitle: "Insight · Level 1", order: 1, bg: "#0A57E5", chStatus: "open", days: 7 },
+      "pics-ii": { roman: "PICS II", subtitle: "Inquiry · Level 2", order: 2, bg: "#C80F14", chStatus: "tba", days: 14 },
+      "pics-iii": { roman: "PICS III", subtitle: "Impact · Level 3", order: 3, bg: "#C47A00", chStatus: "soon", days: 21 },
+      "pics-iv": { roman: "PICS IV", subtitle: "Innovation · Level 4", order: 4, bg: "#008001", chStatus: "soon", days: 28 }
+    };
+    var chState = { level: "", tab: "", q: "", statuses: [], modes: [], durs: [], sort: "order" };
 
     var finalPrice = function (p) { return Math.max(0, Math.round(p.mrp * (1 - p.off / 100))); };
     var day = function (s) { var parts = s.split("-").map(Number); return new Date(parts[0], parts[1] - 1, parts[2]); };
@@ -1078,11 +1318,26 @@
     var pLevel = function (lvl) { return currentLang === "hi" ? (HI_LEVELS[lvl] || lvl) : lvl; };
     var pMode = function (mode) { return currentLang === "hi" ? (HI_MODES[mode] || mode) : mode; };
     var rupee = function (n) { return "₹" + n.toLocaleString("en-IN"); };
-    var byId = function (id) { return PROGRAMS.find(function (p) { return p.id === id; }); };
+    var byId = function (id) {
+      return PROGRAMS.find(function (p) { return p.id === id; }) ||
+        COHORTS.find(function (c) { return c.id === id; });
+    };
     var maxSeats = function (p) { return Math.min(p.seatsLeft != null ? p.seatsLeft : 10, 10); };
     var wait = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
     var reduceMotion = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
     var imgFallback = { delim: IMGS[0], sir: IMGS[1], cip: IMGS[2], women: IMGS[3] };
+    document.querySelectorAll("[data-hp-img]").forEach(function (imgEl) {
+      var code = imgEl.getAttribute("data-hp-img");
+      var fb = imgFallback[code];
+      if (!fb) return;
+      if (!HAS_SERVER) {
+        imgEl.src = fb;
+      } else {
+        imgEl.addEventListener("error", function () {
+          if (imgEl.src !== fb) imgEl.src = fb;
+        }, { once: true });
+      }
+    });
 
     function esc(s) {
       return String(s).replace(/[&<>"']/g, function (c) {
@@ -1148,7 +1403,29 @@
         .then(function (data) {
           var list = Array.isArray(data) ? data : (data.results || []);
           if (!list.length) return;
-          PROGRAMS = list.map(mapApiEvent);
+          var progList = list.filter(function (ev) { return (ev.category || ev.type) !== "Cohort"; });
+          var cohList = list.filter(function (ev) { return (ev.category || ev.type) === "Cohort"; });
+          if (progList.length) {
+            PROGRAMS = progList.map(mapApiEvent);
+          }
+          if (cohList.length) {
+            cohList.forEach(function (ev, idx) {
+              var mapped = mapApiEvent(ev, idx);
+              var meta = CH_META[mapped.id];
+              var existingIdx = COHORTS.findIndex(function (c) { return c.id === mapped.id; });
+              var merged = Object.assign({}, existingIdx >= 0 ? COHORTS[existingIdx] : {}, mapped, {
+                roman: meta ? meta.roman : mapped.level,
+                subtitle: meta ? meta.subtitle : mapped.level,
+                order: meta ? meta.order : (idx + 1),
+                bg: meta ? meta.bg : "#0A57E5",
+                days: meta ? meta.days : mapped.days,
+                description: ev.description || (existingIdx >= 0 ? COHORTS[existingIdx].description : ""),
+                chStatus: mapped.isOpen && mapped.id === "pics-i" ? "open" : (meta ? meta.chStatus : (mapped.isOpen ? "open" : "tba"))
+              });
+              if (existingIdx >= 0) COHORTS[existingIdx] = merged;
+              else COHORTS.push(merged);
+            });
+          }
           usingLiveApi = true;
           // Prune cart entries that no longer exist or sold out
           Object.keys(cart).forEach(function (cid) {
@@ -1159,6 +1436,7 @@
           saveCart();
           renderBadge();
           draw();
+          drawCohorts();
           var note = document.getElementById("catalog-note");
           if (note) note.textContent = t("pg.noteLive");
         })
@@ -1347,9 +1625,12 @@
 
     function renderBadge() {
       var n = totals().count;
-      var b = $("#cc");
-      b.textContent = n;
-      b.hidden = !n;
+      ["cc", "ch-cc"].forEach(function (id) {
+        var b = document.getElementById(id);
+        if (!b) return;
+        b.textContent = n;
+        b.hidden = !n;
+      });
     }
 
     function renderCart() {
@@ -1398,6 +1679,7 @@
       renderCart();
       renderBadge();
       draw();
+      drawCohorts();
     }
 
     function openCart() {
@@ -1405,15 +1687,141 @@
       renderCart();
       $("#ov").hidden = false;
       $("#drawer").classList.add("open");
-      $("#cartbtn").setAttribute("aria-expanded", "true");
+      ["cartbtn", "ch-cartbtn"].forEach(function (id) {
+        var btn = document.getElementById(id);
+        if (btn) btn.setAttribute("aria-expanded", "true");
+      });
       $("#dclose").focus();
     }
 
     function closeCart() {
       $("#ov").hidden = true;
       $("#drawer").classList.remove("open");
-      $("#cartbtn").setAttribute("aria-expanded", "false");
+      ["cartbtn", "ch-cartbtn"].forEach(function (id) {
+        var btn = document.getElementById(id);
+        if (btn) btn.setAttribute("aria-expanded", "false");
+      });
       if (lastFocus) lastFocus.focus();
+    }
+
+    /* ===== COHORTS CATALOG RENDER & FILTERS (PICS I – IV) ===== */
+    function cohortResults() {
+      var list = COHORTS.filter(function (c) {
+        if (chState.tab === "open") {
+          if (c.chStatus !== "open") return false;
+        } else if (chState.tab && c.level !== chState.tab) {
+          return false;
+        }
+        if (chState.level && c.level !== chState.level) return false;
+        if (chState.q) {
+          var hay = (c.title + " " + c.level + " " + (c.description || "")).toLowerCase();
+          if (hay.indexOf(chState.q) === -1) return false;
+        }
+        if (chState.statuses.length && chState.statuses.indexOf(c.chStatus) === -1) return false;
+        if (chState.modes.length && chState.modes.indexOf(c.mode) === -1) return false;
+        if (chState.durs.length && !chState.durs.some(function (d) {
+          if (d === "7") return c.days <= 7;
+          if (d === "14") return c.days > 7 && c.days <= 14;
+          return c.days >= 21;
+        })) return false;
+        return true;
+      });
+      var comparators = {
+        order: function (a, b) { return a.order - b.order; },
+        pop: function (a, b) { return b.pop - a.pop; },
+        dur: function (a, b) { return a.days - b.days; }
+      };
+      list.sort(comparators[chState.sort] || comparators.order);
+      return list;
+    }
+
+    function cohortCardHTML(c) {
+      var title = pTitle(c);
+      var desc = (currentLang === "hi" && HI_CH_DESC[c.id]) ? HI_CH_DESC[c.id] : (c.description || "");
+      var badgeCls = c.chStatus === "open" ? "b-best" : c.chStatus === "tba" ? "b-tba" : "b-soon";
+      var badgeTxt = c.chStatus === "open" ? t("ch.stOpen") : c.chStatus === "tba" ? t("ch.stTba") : t("ch.stSoon");
+      var dateLine = c.chStatus === "open"
+        ? (currentLang === "hi" ? "11–17 नवंबर 2026" : "11–17 Nov 2026")
+        : t("ch.stTba");
+      var durTxt = c.days + " " + (currentLang === "hi" ? "दिन" : "days");
+      var rating = c.rating
+        ? '<span class="pill">' + c.rating.toFixed(1) + ' &#9733;</span><span>(' + c.ratingCount + ')</span>'
+        : '<span>' + esc(t("pg.new")) + '</span>';
+      var actionBtn = c.chStatus === "open"
+        ? (cart[c.id]
+          ? '<button type="button" class="add in" data-opencart>&#10003; ' + esc(t("pg.inCart")) + '</button>'
+          : '<button type="button" class="add" data-ch-add="' + c.id + '">' + esc(t("ev.c1cta")) + '</button>')
+        : '<button type="button" class="add notify" data-ch-notify="' + c.id + '">' + esc(t("ch.notify")) + '</button>';
+
+      return '<div class="card" data-card="' + c.id + '">' +
+        '<div class="ph">' +
+        '<div class="ch-banner" style="--ch-bg:' + c.bg + '">' +
+        '<span class="ch-lvl">' + esc(c.partner || c.level) + '</span>' +
+        '<span class="ch-roman">' + esc(c.roman) + '</span>' +
+        '<span class="ch-sub">' + esc(c.subtitle) + '</span>' +
+        '</div>' +
+        '<span class="badge ' + badgeCls + '">' + esc(badgeTxt) + '</span>' +
+        '</div>' +
+        '<h3>' + esc(title) + '</h3>' +
+        '<p class="ch-desc">' + esc(desc) + '</p>' +
+        '<div class="meta">' + esc(dateLine) + ' &middot; ' + esc(durTxt) + ' &middot; ' + esc(pMode(c.mode)) + '</div>' +
+        '<div class="rate">' + rating + '</div>' +
+        '<div class="price"><span class="fin free">' + (c.mrp > 0 ? rupee(finalPrice(c)) : esc(t("pg.free"))) + '</span></div>' +
+        actionBtn +
+        '</div>';
+    }
+
+    function drawCohorts() {
+      if (!cv) return;
+      var tabs = [["", t("pg.all")]].concat(CH_LEVELS.map(function (lv) { return [lv, lv]; }), [["open", t("ch.openNow")]]);
+      document.getElementById("ch-tabs").innerHTML = tabs.map(function (pair) {
+        return '<button type="button" data-ch-tab="' + pair[0] + '" aria-pressed="' + (chState.tab === pair[0]) + '">' + esc(pair[1]) + '</button>';
+      }).join("");
+
+      document.getElementById("ch-tree").innerHTML =
+        '<button type="button" data-ch-level="" aria-pressed="' + (!chState.level) + '">' + esc(t("ch.allCohorts")) + '</button>' +
+        CH_LEVELS.map(function (lv) {
+          return '<button type="button" class="sub" data-ch-level="' + lv + '" aria-pressed="' + (chState.level === lv) + '">' + esc(lv) + '</button>';
+        }).join("");
+
+      var chSorts = [
+        ["order", t("ch.sortOrder")],
+        ["pop", currentLang === "hi" ? HI_SORTS.pop : "Popularity"],
+        ["dur", currentLang === "hi" ? "अवधि" : "Duration"]
+      ];
+      document.getElementById("ch-sort").innerHTML = '<b>' + esc(t("pg.sortBy")) + '</b>' + chSorts.map(function (pair) {
+        return '<button type="button" data-ch-sort="' + pair[0] + '" aria-pressed="' + (chState.sort === pair[0]) + '">' + esc(pair[1]) + '</button>';
+      }).join("");
+
+      document.getElementById("ch-crumb").innerHTML =
+        '<a href="#/" data-route="home">' + esc(t("nav.home")) + '</a> &rsaquo; ' + esc(t("ev.title")) +
+        (chState.level ? " &rsaquo; " + esc(chState.level) : "");
+
+      var r = cohortResults();
+      document.getElementById("ch-count").textContent = r.length
+        ? (currentLang === "hi" ? r.length + " में से " + r.length + " कोहोर्ट दिख रहे हैं" : "Showing " + r.length + " of " + COHORTS.length + " cohorts")
+        : t("ch.noCohorts");
+      document.getElementById("ch-grid").innerHTML = r.length
+        ? r.map(cohortCardHTML).join("")
+        : '<div class="empty">' + esc(t("ch.noMatch")) + '<br><button type="button" class="link" data-ch-reset>' + esc(t("pg.clear")) + '</button></div>';
+
+      var fbtn = document.getElementById("ch-fbtn");
+      if (fbtn) fbtn.textContent = document.getElementById("ch-side").classList.contains("open") ? t("pg.hideFilters") : t("pg.showFilters");
+    }
+
+    function syncCohortFilters() {
+      var side = document.getElementById("ch-side");
+      chState.statuses = Array.prototype.slice.call(side.querySelectorAll("[name=ch-status]:checked")).map(function (i) { return i.value; });
+      chState.modes = Array.prototype.slice.call(side.querySelectorAll("[name=ch-mode]:checked")).map(function (i) { return i.value; });
+      chState.durs = Array.prototype.slice.call(side.querySelectorAll("[name=ch-dur]:checked")).map(function (i) { return i.value; });
+      drawCohorts();
+    }
+
+    function resetCohortFilters() {
+      chState = { level: "", tab: "", q: "", statuses: [], modes: [], durs: [], sort: "order" };
+      document.getElementById("ch-q").value = "";
+      Array.prototype.slice.call(document.querySelectorAll("#ch-side input")).forEach(function (i) { i.checked = false; });
+      drawCohorts();
     }
 
     function addToCart(id) {
@@ -1654,10 +2062,66 @@
       });
     }
 
-    pv.addEventListener("click", function (e) {
-      if (e.target.closest("#cartbtn")) { openCart(); return; }
-      if (e.target.id === "ov" || e.target.closest("[data-close]")) { closeCart(); return; }
+    document.addEventListener("click", function (e) {
+      if (e.target.closest("#cartbtn") || e.target.closest("#ch-cartbtn")) { openCart(); return; }
+      if (e.target.id === "ov" || e.target.closest("#drawer [data-close]")) { closeCart(); return; }
 
+      var db = e.target.closest("#drawer button");
+      if (db) {
+        var dd = db.dataset;
+        if (dd.inc && cart[dd.inc] < maxSeats(byId(dd.inc))) { cart[dd.inc]++; cartChanged(); return; }
+        if (dd.dec && cart[dd.dec] > 1) { cart[dd.dec]--; cartChanged(); return; }
+        if (dd.rm) { delete cart[dd.rm]; cartChanged(); return; }
+        if ("checkout" in dd) {
+          var T = totals();
+          document.dispatchEvent(new CustomEvent("pics:checkout", {
+            detail: {
+              items: lines().map(function (l) { return { id: l.p.id, seats: l.q, lineTotal: l.total }; }),
+              total: T.total
+            }
+          }));
+          openCheckoutModal();
+          return;
+        }
+      }
+    });
+
+    if (cv) {
+      cv.addEventListener("click", function (e) {
+        var b = e.target.closest("button");
+        if (!b) return;
+        var d = b.dataset;
+        if ("chAdd" in d) {
+          var cid = d.chAdd;
+          if (!cart[cid]) {
+            cart[cid] = 1;
+            cartChanged();
+            toast(t("cart.added"));
+          } else {
+            openCart();
+          }
+          return;
+        }
+        if ("opencart" in d) { openCart(); return; }
+        if ("chNotify" in d) { toast(t("ch.notifyToast")); return; }
+        if ("chTab" in d) { chState.tab = d.chTab; chState.level = (d.chTab && d.chTab !== "open") ? d.chTab : ""; drawCohorts(); return; }
+        if ("chLevel" in d) { chState.level = d.chLevel; chState.tab = d.chLevel; drawCohorts(); return; }
+        if ("chSort" in d) { chState.sort = d.chSort; drawCohorts(); return; }
+        if ("chReset" in d) { resetCohortFilters(); return; }
+        if (b.id === "ch-fbtn") {
+          var sideOpen = document.getElementById("ch-side").classList.toggle("open");
+          b.setAttribute("aria-expanded", String(sideOpen));
+          b.textContent = sideOpen ? t("pg.hideFilters") : t("pg.showFilters");
+        }
+      });
+      document.getElementById("ch-side").addEventListener("change", syncCohortFilters);
+      document.getElementById("ch-q").addEventListener("input", function (e) {
+        chState.q = e.target.value.trim().toLowerCase();
+        drawCohorts();
+      });
+    }
+
+    pv.addEventListener("click", function (e) {
       var cardLink = e.target.closest(".card > a");
       if (cardLink && cardLink.getAttribute("href") === "#") {
         e.preventDefault();
@@ -1690,20 +2154,6 @@
         var isOpen = $("#side").classList.toggle("open");
         b.setAttribute("aria-expanded", String(isOpen));
         b.textContent = isOpen ? t("pg.hideFilters") : t("pg.showFilters");
-        return;
-      }
-      if (d.inc && cart[d.inc] < maxSeats(byId(d.inc))) { cart[d.inc]++; cartChanged(); return; }
-      if (d.dec && cart[d.dec] > 1) { cart[d.dec]--; cartChanged(); return; }
-      if (d.rm) { delete cart[d.rm]; cartChanged(); return; }
-      if ("checkout" in d) {
-        var T = totals();
-        document.dispatchEvent(new CustomEvent("pics:checkout", {
-          detail: {
-            items: lines().map(function (l) { return { id: l.p.id, seats: l.q, lineTotal: l.total }; }),
-            total: T.total
-          }
-        }));
-        openCheckoutModal();
       }
     });
 
@@ -1727,11 +2177,15 @@
       draw();
       renderCart();
     };
+    window.__picsRefreshCohorts = function () {
+      drawCohorts();
+    };
 
     loadCart();
     renderBadge();
     setupPrices();
     draw();
+    drawCohorts();
     applyLanguage(currentLang, false);
     loadLiveEvents();
   })();

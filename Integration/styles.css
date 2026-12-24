@@ -99,7 +99,7 @@ body.is-programs {
 }
 
 #view-home,
-#view-programs {
+:is(#view-programs, #view-cohorts) {
   min-height: 100vh;
   width: 100%;
   max-width: 100%;
@@ -107,7 +107,7 @@ body.is-programs {
 }
 
 #view-home img,
-#view-programs img {
+:is(#view-programs, #view-cohorts) img {
   max-width: 100%;
 }
 
@@ -1345,6 +1345,187 @@ body.is-programs {
   font-weight: 500;
 }
 
+/* Homepage Programmes 4-Card Grid */
+#view-home .hp-grid {
+  gap: 20px;
+}
+
+#view-home .hp-card {
+  padding: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+#view-home .hp-card::before {
+  content: none;
+  display: none;
+}
+
+#view-home .hp-ph {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  background: #EEF2FA;
+  overflow: hidden;
+}
+
+#view-home .hp-ph img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform .35s ease;
+}
+
+#view-home .hp-card:hover .hp-ph img {
+  transform: scale(1.03);
+}
+
+#view-home .hp-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: #0A57E5;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  letter-spacing: .2px;
+  box-shadow: 0 2px 8px rgba(11, 31, 77, .25);
+}
+
+#view-home .hp-badge-warn {
+  background: #B45309;
+  color: #fff;
+}
+
+#view-home .hp-partner {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  background: rgba(11, 31, 77, .9);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+#view-home .hp-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px 18px 20px;
+  flex: 1;
+}
+
+#view-home .hp-card h3 {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.38;
+  color: #0B1F4D;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+#view-home .hp-meta {
+  font-size: 12.5px;
+  color: #3A4A6B;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+}
+
+#view-home .hp-meta span:not(:last-child)::after {
+  content: '·';
+  margin-left: 8px;
+  color: #8A96B0;
+}
+
+#view-home .hp-rate {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  color: #4A5878;
+}
+
+#view-home .hp-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  background: #008001;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 6px;
+}
+
+#view-home .hp-new {
+  display: inline-flex;
+  align-items: center;
+  background: #E8F0FE;
+  color: #0A57E5;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+
+#view-home .hp-price {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+#view-home .hp-fin {
+  font-size: 18px;
+  font-weight: 800;
+  color: #0B1F4D;
+}
+
+#view-home .hp-fin.free {
+  color: #008001;
+}
+
+#view-home .hp-mrp {
+  font-size: 13px;
+  color: #6B7792;
+  text-decoration: line-through;
+}
+
+#view-home .hp-off {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #008001;
+}
+
+#view-home .hp-nodisc {
+  font-size: 12px;
+  color: #5A6785;
+}
+
+#view-home .hp-grp {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #0A57E5;
+}
+
+#view-home .hp-card .btn {
+  margin-top: auto;
+  width: 100%;
+  justify-content: center;
+  text-align: center;
+  padding: 11px 18px;
+  font-size: 14px;
+}
+
 /* Updates Accent Borders */
 #view-home #updates .card {
   border-top: 4px solid #0A57E5;
@@ -1505,9 +1686,9 @@ body.is-programs {
 }
 
 /* =========================================================
-   VIEW 2: PROGRAMS CATALOG & CART (#view-programs)
+   VIEW 2: PROGRAMS CATALOG & CART (:is(#view-programs, #view-cohorts))
    ========================================================= */
-#view-programs {
+:is(#view-programs, #view-cohorts) {
   --navy: #0B1F4D;
   --blue: #0A57E5;
   --red: #C8141B;
@@ -1525,40 +1706,40 @@ body.is-programs {
   font: 400 14px/1.45 'Plus Jakarta Sans', 'Noto Sans Devanagari', 'Nirmala UI', 'Kohinoor Devanagari', system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
 
-#view-programs *,
-#view-programs *::before,
-#view-programs *::after {
+:is(#view-programs, #view-cohorts) *,
+:is(#view-programs, #view-cohorts) *::before,
+:is(#view-programs, #view-cohorts) *::after {
   box-sizing: border-box;
 }
 
-#view-programs a {
+:is(#view-programs, #view-cohorts) a {
   color: inherit;
   text-decoration: none;
 }
 
-#view-programs button,
-#view-programs select,
-#view-programs input {
+:is(#view-programs, #view-cohorts) button,
+:is(#view-programs, #view-cohorts) select,
+:is(#view-programs, #view-cohorts) input {
   font: inherit;
   color: inherit;
 }
 
-#view-programs :focus-visible {
+:is(#view-programs, #view-cohorts) :focus-visible {
   outline: 2px solid var(--blue);
   outline-offset: 2px;
 }
 
-#view-programs h1,
-#view-programs h2,
-#view-programs h3,
-#view-programs p,
-#view-programs .t {
+:is(#view-programs, #view-cohorts) h1,
+:is(#view-programs, #view-cohorts) h2,
+:is(#view-programs, #view-cohorts) h3,
+:is(#view-programs, #view-cohorts) p,
+:is(#view-programs, #view-cohorts) .t {
   overflow-wrap: break-word;
   word-wrap: break-word;
 }
 
 /* Sticky Top Header */
-#view-programs .top {
+:is(#view-programs, #view-cohorts) .top {
   position: sticky;
   top: 0;
   z-index: 20;
@@ -1571,7 +1752,7 @@ body.is-programs {
   box-shadow: 0 2px 10px rgba(11, 31, 77, .14);
 }
 
-#view-programs .homebtn {
+:is(#view-programs, #view-cohorts) .homebtn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1586,24 +1767,24 @@ body.is-programs {
   margin-right: -8px;
 }
 
-#view-programs .homebtn:hover {
+:is(#view-programs, #view-cohorts) .homebtn:hover {
   background: rgba(255, 255, 255, .24);
   transform: translateX(-2px);
 }
 
-#view-programs .homebtn:focus-visible {
+:is(#view-programs, #view-cohorts) .homebtn:focus-visible {
   outline: 2px solid #FEA500;
   outline-offset: 2px;
 }
 
-#view-programs .logo {
+:is(#view-programs, #view-cohorts) .logo {
   font-size: 22px;
   font-weight: 800;
   letter-spacing: -.02em;
   flex: none;
 }
 
-#view-programs .search {
+:is(#view-programs, #view-cohorts) .search {
   flex: 1;
   max-width: 620px;
   display: flex;
@@ -1613,7 +1794,7 @@ body.is-programs {
   min-width: 0;
 }
 
-#view-programs .search input {
+:is(#view-programs, #view-cohorts) .search input {
   flex: 1;
   border: 0;
   padding: 11px 12px;
@@ -1622,24 +1803,24 @@ body.is-programs {
   min-width: 0;
 }
 
-#view-programs .search span {
+:is(#view-programs, #view-cohorts) .search span {
   padding: 0 12px;
   color: var(--ink3);
   display: flex;
   align-items: center;
 }
 
-#view-programs .acct {
+:is(#view-programs, #view-cohorts) .acct {
   font-weight: 500;
   white-space: nowrap;
   margin-left: auto;
 }
 
-#view-programs .acct:hover {
+:is(#view-programs, #view-cohorts) .acct:hover {
   text-decoration: underline;
 }
 
-#view-programs .cartbtn {
+:is(#view-programs, #view-cohorts) .cartbtn {
   position: relative;
   display: flex;
   align-items: center;
@@ -1653,7 +1834,7 @@ body.is-programs {
   flex: none;
 }
 
-#view-programs .cc {
+:is(#view-programs, #view-cohorts) .cc {
   position: absolute;
   top: -4px;
   left: 14px;
@@ -1671,7 +1852,7 @@ body.is-programs {
 }
 
 /* Program Type Tabs */
-#view-programs .tabs {
+:is(#view-programs, #view-cohorts) .tabs {
   background: #fff;
   border-bottom: 1px solid var(--line);
   display: flex;
@@ -1682,7 +1863,7 @@ body.is-programs {
   scrollbar-width: thin;
 }
 
-#view-programs .tabs button {
+:is(#view-programs, #view-cohorts) .tabs button {
   background: none;
   border: 0;
   border-bottom: 3px solid transparent;
@@ -1694,21 +1875,21 @@ body.is-programs {
   transition: color .15s, border-color .15s;
 }
 
-#view-programs .tabs button:hover {
+:is(#view-programs, #view-cohorts) .tabs button:hover {
   color: var(--blue);
 }
 
-#view-programs .tabs button[aria-pressed="true"] {
+:is(#view-programs, #view-cohorts) .tabs button[aria-pressed="true"] {
   border-color: var(--blue);
   color: var(--blue);
 }
 
-#view-programs .tabs .offer {
+:is(#view-programs, #view-cohorts) .tabs .offer {
   color: var(--red);
 }
 
 /* Catalog Layout */
-#view-programs .page {
+:is(#view-programs, #view-cohorts) .page {
   display: grid;
   grid-template-columns: 260px minmax(0, 1fr);
   max-width: 1400px;
@@ -1717,31 +1898,31 @@ body.is-programs {
   padding: 0 12px;
 }
 
-#view-programs aside,
-#view-programs main {
+:is(#view-programs, #view-cohorts) aside,
+:is(#view-programs, #view-cohorts) main {
   background: #fff;
   border-radius: 4px;
 }
 
-#view-programs aside {
+:is(#view-programs, #view-cohorts) aside {
   padding: 16px 20px 24px;
   align-self: start;
 }
 
-#view-programs main {
+:is(#view-programs, #view-cohorts) main {
   padding: 16px 20px 28px;
   min-height: 60vh;
   min-width: 0;
 }
 
 /* Filters Sidebar */
-#view-programs aside h2 {
+:is(#view-programs, #view-cohorts) aside h2 {
   font-size: 20px;
   font-weight: 600;
   margin: 0 0 4px;
 }
 
-#view-programs .fh {
+:is(#view-programs, #view-cohorts) .fh {
   font-size: 12px;
   font-weight: 700;
   letter-spacing: .05em;
@@ -1750,7 +1931,7 @@ body.is-programs {
   display: block;
 }
 
-#view-programs .tree button {
+:is(#view-programs, #view-cohorts) .tree button {
   display: block;
   background: none;
   border: 0;
@@ -1761,20 +1942,20 @@ body.is-programs {
   width: 100%;
 }
 
-#view-programs .tree button:hover {
+:is(#view-programs, #view-cohorts) .tree button:hover {
   color: var(--blue);
 }
 
-#view-programs .tree button[aria-pressed="true"] {
+:is(#view-programs, #view-cohorts) .tree button[aria-pressed="true"] {
   color: var(--blue);
   font-weight: 700;
 }
 
-#view-programs .tree .sub {
+:is(#view-programs, #view-cohorts) .tree .sub {
   padding-left: 16px;
 }
 
-#view-programs .chk {
+:is(#view-programs, #view-cohorts) .chk {
   display: flex;
   gap: 8px;
   align-items: center;
@@ -1783,20 +1964,20 @@ body.is-programs {
   cursor: pointer;
 }
 
-#view-programs .chk input {
+:is(#view-programs, #view-cohorts) .chk input {
   width: 15px;
   height: 15px;
   margin: 0;
   flex: none;
 }
 
-#view-programs .range {
+:is(#view-programs, #view-cohorts) .range {
   display: flex;
   align-items: center;
   gap: 8px;
 }
 
-#view-programs .range select {
+:is(#view-programs, #view-cohorts) .range select {
   flex: 1;
   min-width: 0;
   padding: 7px 4px;
@@ -1805,11 +1986,11 @@ body.is-programs {
   border-radius: 3px;
 }
 
-#view-programs .side-reset {
+:is(#view-programs, #view-cohorts) .side-reset {
   margin: 22px 0 0;
 }
 
-#view-programs .link {
+:is(#view-programs, #view-cohorts) .link {
   background: none;
   border: 0;
   color: var(--blue);
@@ -1818,36 +1999,36 @@ body.is-programs {
   font-weight: 600;
 }
 
-#view-programs .link:hover {
+:is(#view-programs, #view-cohorts) .link:hover {
   text-decoration: underline;
 }
 
-#view-programs #fbtn {
+:is(#view-programs, #view-cohorts) #fbtn {
   display: none;
 }
 
 /* Results Header & Sort Bar */
-#view-programs .crumb {
+:is(#view-programs, #view-cohorts) .crumb {
   color: var(--ink3);
   font-size: 12px;
 }
 
-#view-programs .crumb a {
+:is(#view-programs, #view-cohorts) .crumb a {
   color: var(--blue);
   font-weight: 600;
 }
 
-#view-programs .crumb a:hover {
+:is(#view-programs, #view-cohorts) .crumb a:hover {
   text-decoration: underline;
 }
 
-#view-programs h1 {
+:is(#view-programs, #view-cohorts) h1 {
   font-size: 18px;
   font-weight: 600;
   margin: 6px 0 12px;
 }
 
-#view-programs .sort {
+:is(#view-programs, #view-cohorts) .sort {
   display: flex;
   gap: 22px;
   flex-wrap: wrap;
@@ -1855,12 +2036,12 @@ body.is-programs {
   margin-bottom: 20px;
 }
 
-#view-programs .sort b {
+:is(#view-programs, #view-cohorts) .sort b {
   font-weight: 600;
   padding-bottom: 8px;
 }
 
-#view-programs .sort button {
+:is(#view-programs, #view-cohorts) .sort button {
   background: none;
   border: 0;
   border-bottom: 2px solid transparent;
@@ -1869,20 +2050,20 @@ body.is-programs {
   color: var(--ink);
 }
 
-#view-programs .sort button[aria-pressed="true"] {
+:is(#view-programs, #view-cohorts) .sort button[aria-pressed="true"] {
   color: var(--blue);
   border-color: var(--blue);
   font-weight: 600;
 }
 
 /* Program Cards Grid */
-#view-programs .grid {
+:is(#view-programs, #view-cohorts) .grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
   gap: 28px 20px;
 }
 
-#view-programs .card {
+:is(#view-programs, #view-cohorts) .card {
   position: relative;
   display: flex;
   flex-direction: column;
@@ -1890,13 +2071,13 @@ body.is-programs {
   min-width: 0;
 }
 
-#view-programs .card > a {
+:is(#view-programs, #view-cohorts) .card > a {
   display: flex;
   flex-direction: column;
   flex: 1;
 }
 
-#view-programs .ph {
+:is(#view-programs, #view-cohorts) .ph {
   position: relative;
   background: #EEF2F8;
   border-radius: 4px;
@@ -1904,7 +2085,7 @@ body.is-programs {
   min-width: 0;
 }
 
-#view-programs .ph img {
+:is(#view-programs, #view-cohorts) .ph img {
   display: block;
   width: 100%;
   aspect-ratio: 4 / 5;
@@ -1912,11 +2093,11 @@ body.is-programs {
   transition: transform .3s ease;
 }
 
-#view-programs .card:hover .ph img {
+:is(#view-programs, #view-cohorts) .card:hover .ph img {
   transform: scale(1.02);
 }
 
-#view-programs .badge {
+:is(#view-programs, #view-cohorts) .badge {
   position: absolute;
   top: 0;
   left: 0;
@@ -1926,11 +2107,11 @@ body.is-programs {
   color: #fff;
 }
 
-#view-programs .b-best { background: var(--green); }
-#view-programs .b-few { background: var(--amber); color: var(--navy); }
-#view-programs .b-closed { background: #5B647A; }
+:is(#view-programs, #view-cohorts) .b-best { background: var(--green); }
+:is(#view-programs, #view-cohorts) .b-few { background: var(--amber); color: var(--navy); }
+:is(#view-programs, #view-cohorts) .b-closed { background: #5B647A; }
 
-#view-programs .partner {
+:is(#view-programs, #view-cohorts) .partner {
   position: absolute;
   left: 0;
   bottom: 0;
@@ -1940,7 +2121,7 @@ body.is-programs {
   padding: 2px 8px;
 }
 
-#view-programs .heart {
+:is(#view-programs, #view-cohorts) .heart {
   position: absolute;
   top: 6px;
   right: 6px;
@@ -1959,11 +2140,11 @@ body.is-programs {
   justify-content: center;
 }
 
-#view-programs .heart[aria-pressed="true"] {
+:is(#view-programs, #view-cohorts) .heart[aria-pressed="true"] {
   color: var(--red);
 }
 
-#view-programs .card h3 {
+:is(#view-programs, #view-cohorts) .card h3 {
   font-size: 14px;
   font-weight: 600;
   margin: 10px 0 4px;
@@ -1974,19 +2155,19 @@ body.is-programs {
   overflow: hidden;
 }
 
-#view-programs .card:hover h3 {
+:is(#view-programs, #view-cohorts) .card:hover h3 {
   color: var(--blue);
 }
 
-#view-programs .meta {
+:is(#view-programs, #view-cohorts) .meta {
   color: var(--ink3);
   font-size: 13px;
 }
 
-#view-programs .meta.warn { color: #9A5B00; }
-#view-programs .meta.shut { color: var(--red); }
+:is(#view-programs, #view-cohorts) .meta.warn { color: #9A5B00; }
+:is(#view-programs, #view-cohorts) .meta.shut { color: var(--red); }
 
-#view-programs .rate {
+:is(#view-programs, #view-cohorts) .rate {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -1994,7 +2175,7 @@ body.is-programs {
   color: var(--ink3);
 }
 
-#view-programs .pill {
+:is(#view-programs, #view-cohorts) .pill {
   background: var(--green);
   color: #fff;
   font-size: 12px;
@@ -2004,7 +2185,7 @@ body.is-programs {
   white-space: nowrap;
 }
 
-#view-programs .price {
+:is(#view-programs, #view-cohorts) .price {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
@@ -2012,33 +2193,33 @@ body.is-programs {
   margin-top: 4px;
 }
 
-#view-programs .fin {
+:is(#view-programs, #view-cohorts) .fin {
   font-size: 18px;
   font-weight: 700;
 }
 
-#view-programs .fin.free { color: var(--green); }
-#view-programs .mrp { color: var(--ink3); text-decoration: line-through; }
+:is(#view-programs, #view-cohorts) .fin.free { color: var(--green); }
+:is(#view-programs, #view-cohorts) .mrp { color: var(--ink3); text-decoration: line-through; }
 
-#view-programs .off,
-#view-programs .grp {
+:is(#view-programs, #view-cohorts) .off,
+:is(#view-programs, #view-cohorts) .grp {
   color: var(--green);
   font-weight: 700;
   font-size: 13px;
 }
 
-#view-programs .grp {
+:is(#view-programs, #view-cohorts) .grp {
   font-weight: 500;
   display: block;
   margin-top: 2px;
 }
 
-#view-programs .nodisc {
+:is(#view-programs, #view-cohorts) .nodisc {
   color: var(--ink3);
   font-size: 13px;
 }
 
-#view-programs .add {
+:is(#view-programs, #view-cohorts) .add {
   width: 100%;
   margin-top: 10px;
   padding: 10px;
@@ -2051,25 +2232,25 @@ body.is-programs {
   transition: background .15s, color .15s;
 }
 
-#view-programs .add:hover {
+:is(#view-programs, #view-cohorts) .add:hover {
   background: var(--blue);
   color: #fff;
 }
 
-#view-programs .add.in {
+:is(#view-programs, #view-cohorts) .add.in {
   background: #E8F7EE;
   border-color: var(--green);
   color: var(--green);
 }
 
-#view-programs .add[disabled] {
+:is(#view-programs, #view-cohorts) .add[disabled] {
   border-color: var(--line);
   color: var(--ink3);
   background: #F1F3F8;
   cursor: not-allowed;
 }
 
-#view-programs .more {
+:is(#view-programs, #view-cohorts) .more {
   display: block;
   margin: 28px auto 0;
   padding: 11px 28px;
@@ -2081,14 +2262,14 @@ body.is-programs {
   border-radius: 3px;
 }
 
-#view-programs .empty {
+:is(#view-programs, #view-cohorts) .empty {
   grid-column: 1 / -1;
   text-align: center;
   padding: 48px 0;
   color: var(--ink2);
 }
 
-#view-programs .note {
+:is(#view-programs, #view-cohorts) .note {
   max-width: 1400px;
   margin: 0 auto 24px;
   padding: 0 20px;
@@ -2097,7 +2278,7 @@ body.is-programs {
 }
 
 /* Cart Drawer & Overlay */
-#view-programs #ov {
+#ov {
   position: fixed;
   inset: 0;
   background: rgba(11, 31, 77, .45);
@@ -2343,7 +2524,7 @@ body.is-programs {
   }
 }
 
-#view-programs .drawer {
+.drawer {
   position: fixed;
   top: 0;
   right: 0;
@@ -2359,13 +2540,13 @@ body.is-programs {
   box-shadow: -6px 0 28px rgba(11, 31, 77, .18);
 }
 
-#view-programs .drawer.open {
+.drawer.open {
   transform: none;
   visibility: visible;
   transition: transform .3s ease;
 }
 
-#view-programs .dh {
+.dh {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -2373,19 +2554,19 @@ body.is-programs {
   border-bottom: 1px solid var(--line);
 }
 
-#view-programs .dh h2 {
+.dh h2 {
   margin: 0;
   font-size: 18px;
   font-weight: 600;
 }
 
-#view-programs .dh h2 span {
+.dh h2 span {
   color: var(--ink3);
   font-size: 14px;
   font-weight: 400;
 }
 
-#view-programs .dh button {
+.dh button {
   background: none;
   border: 0;
   font-size: 18px;
@@ -2393,19 +2574,19 @@ body.is-programs {
   padding: 4px 8px;
 }
 
-#view-programs .db {
+.db {
   flex: 1;
   overflow-y: auto;
   padding: 8px 20px;
 }
 
-#view-programs .cl {
+.cl {
   list-style: none;
   margin: 0;
   padding: 0;
 }
 
-#view-programs .ci {
+.ci {
   display: flex;
   gap: 12px;
   padding: 14px 0;
@@ -2414,7 +2595,7 @@ body.is-programs {
   position: relative;
 }
 
-#view-programs .ci img {
+.ci img {
   width: 64px;
   height: 80px;
   object-fit: cover;
@@ -2422,7 +2603,7 @@ body.is-programs {
   border-radius: 3px;
 }
 
-#view-programs .cinfo {
+.cinfo {
   flex: 1;
   min-width: 0;
   display: flex;
@@ -2430,32 +2611,32 @@ body.is-programs {
   gap: 3px;
 }
 
-#view-programs .cinfo b.t {
+.cinfo b.t {
   font-weight: 600;
   line-height: 1.3;
   padding-right: 24px;
 }
 
-#view-programs .cp s {
+.cp s {
   color: var(--ink3);
   margin: 0 6px;
 }
 
-#view-programs .cp i {
+.cp i {
   color: var(--green);
   font-style: normal;
   font-weight: 700;
   font-size: 13px;
 }
 
-#view-programs .qty {
+.qty {
   display: flex;
   align-items: center;
   gap: 8px;
   margin-top: 4px;
 }
 
-#view-programs .qty button {
+.qty button {
   width: 28px;
   height: 28px;
   border: 1px solid var(--line);
@@ -2466,12 +2647,12 @@ body.is-programs {
   border-radius: 2px;
 }
 
-#view-programs .qty button:disabled {
+.qty button:disabled {
   opacity: .4;
   cursor: not-allowed;
 }
 
-#view-programs .rm {
+.rm {
   position: absolute;
   top: 12px;
   right: 0;
@@ -2483,21 +2664,21 @@ body.is-programs {
   padding: 4px;
 }
 
-#view-programs .df {
+.df {
   border-top: 1px solid var(--line);
   padding: 16px 20px calc(16px + env(safe-area-inset-bottom, 0px));
 }
 
-#view-programs .row {
+.drawer .row {
   display: flex;
   justify-content: space-between;
   padding: 3px 0;
   color: var(--ink2);
 }
 
-#view-programs .row.g { color: var(--green); }
+.drawer .row.g { color: var(--green); }
 
-#view-programs .row.tot {
+.drawer .row.tot {
   color: var(--ink);
   font-weight: 700;
   font-size: 17px;
@@ -2506,13 +2687,13 @@ body.is-programs {
   padding-top: 10px;
 }
 
-#view-programs .sv {
+.sv {
   color: var(--green);
   font-weight: 600;
   margin: 6px 0 12px;
 }
 
-#view-programs .go {
+.go {
   width: 100%;
   padding: 13px;
   border: 0;
@@ -2523,13 +2704,13 @@ body.is-programs {
   border-radius: 3px;
 }
 
-#view-programs .cempty {
+.cempty {
   text-align: center;
   padding: 60px 0;
   color: var(--ink2);
 }
 
-#view-programs .cempty svg {
+.cempty svg {
   display: block;
   margin: 0 auto 12px;
 }
@@ -2629,13 +2810,14 @@ body.is-programs {
   #view-home .ab { gap: 32px; }
   #view-home .cv { gap: 32px; }
   #view-home .g3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #view-home .hp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   #view-home .ft .grid { grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 24px; }
   #view-home .nb li a { padding: 15px 14px; font-size: 14px; }
 }
 
 @media (min-width: 861px) and (max-width: 1024px) {
-  #view-programs .page { grid-template-columns: 220px minmax(0, 1fr); gap: 12px; }
-  #view-programs aside { padding: 14px 16px 20px; }
+  :is(#view-programs, #view-cohorts) .page { grid-template-columns: 220px minmax(0, 1fr); gap: 12px; }
+  :is(#view-programs, #view-cohorts) aside { padding: 14px 16px 20px; }
 }
 
 /* Tablet Portrait (<= 900px) */
@@ -2651,21 +2833,21 @@ body.is-programs {
 
 /* Programs Catalog Mobile Switch (<= 860px) */
 @media (max-width: 860px) {
-  #view-programs .clabel,
-  #view-programs .acct { display: none; }
-  #view-programs .top { gap: 12px; padding: 10px 12px; }
-  #view-programs .top .cartbtn { margin-left: auto; }
-  #view-programs .page {
+  .clabel,
+  :is(#view-programs, #view-cohorts) .acct { display: none; }
+  :is(#view-programs, #view-cohorts) .top { gap: 12px; padding: 10px 12px; }
+  :is(#view-programs, #view-cohorts) .top .cartbtn { margin-left: auto; }
+  :is(#view-programs, #view-cohorts) .page {
     grid-template-columns: minmax(0, 1fr);
     width: 100%;
     max-width: 100%;
     padding: 0 12px;
   }
-  #view-programs .page > section,
-  #view-programs main { width: 100%; min-width: 0; max-width: 100%; }
-  #view-programs aside { display: none; width: 100%; max-width: 100%; }
-  #view-programs aside.open { display: block; }
-  #view-programs #fbtn {
+  :is(#view-programs, #view-cohorts) .page > section,
+  :is(#view-programs, #view-cohorts) main { width: 100%; min-width: 0; max-width: 100%; }
+  :is(#view-programs, #view-cohorts) aside { display: none; width: 100%; max-width: 100%; }
+  :is(#view-programs, #view-cohorts) aside.open { display: block; }
+  :is(#view-programs, #view-cohorts) #fbtn {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -2679,21 +2861,21 @@ body.is-programs {
     width: 100%;
     cursor: pointer;
   }
-  #view-programs .grid {
+  :is(#view-programs, #view-cohorts) .grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 22px 12px;
   }
-  #view-programs main { padding: 12px; }
-  #view-programs .sort {
+  :is(#view-programs, #view-cohorts) main { padding: 12px; }
+  :is(#view-programs, #view-cohorts) .sort {
     gap: 12px 18px;
     flex-wrap: nowrap;
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
     padding-bottom: 2px;
   }
-  #view-programs .sort b,
-  #view-programs .sort button { white-space: nowrap; flex: none; }
-  #view-programs .add { min-height: 44px; }
+  :is(#view-programs, #view-cohorts) .sort b,
+  :is(#view-programs, #view-cohorts) .sort button { white-space: nowrap; flex: none; }
+  :is(#view-programs, #view-cohorts) .add { min-height: 44px; }
 }
 
 /* About & Verify Single-Column Split (<= 800px) */
@@ -2790,6 +2972,7 @@ body.is-programs {
   #view-home .g2,
   #view-home .g3,
   #view-home .g4,
+  #view-home .hp-grid,
   #view-home .ft .grid { grid-template-columns: minmax(0, 1fr); }
 
   #view-home .cv-r input { min-width: 0; width: 100%; }
@@ -2805,28 +2988,28 @@ body.is-programs {
 
 /* Compact Phone Programs Header (<= 560px) */
 @media (max-width: 560px) {
-  #view-programs .top {
+  :is(#view-programs, #view-cohorts) .top {
     flex-wrap: wrap;
     gap: 10px 12px;
     padding: 10px 12px;
   }
-  #view-programs .homebtn {
+  :is(#view-programs, #view-cohorts) .homebtn {
     width: 40px;
     height: 40px;
     margin-right: -4px;
   }
-  #view-programs .search {
+  :is(#view-programs, #view-cohorts) .search {
     order: 3;
     flex: 1 0 100%;
     max-width: none;
   }
-  #view-programs .top .cartbtn {
+  :is(#view-programs, #view-cohorts) .top .cartbtn {
     margin-left: auto;
     min-height: 40px;
   }
-  #view-programs .tabs { padding: 0 10px; }
-  #view-programs .tabs button { padding: 12px; min-height: 44px; }
-  #view-programs .page { padding: 0 8px; margin: 8px auto; }
+  :is(#view-programs, #view-cohorts) .tabs { padding: 0 10px; }
+  :is(#view-programs, #view-cohorts) .tabs button { padding: 12px; min-height: 44px; }
+  :is(#view-programs, #view-cohorts) .page { padding: 0 8px; margin: 8px auto; }
 }
 
 /* Small Phone (<= 480px) */
@@ -2858,7 +3041,7 @@ body.is-programs {
 
 /* Extra Small Phone (<= 360px) */
 @media (max-width: 360px) {
-  #view-programs .grid { grid-template-columns: minmax(0, 1fr); }
+  :is(#view-programs, #view-cohorts) .grid { grid-template-columns: minmax(0, 1fr); }
   #view-home .mh .lg small { font-size: 8.5px; letter-spacing: .14em; }
   #view-home .nb .rg { padding: 9px 14px; font-size: 13px; }
 }
@@ -2890,9 +3073,144 @@ body.is-programs {
   #view-home .rw .w2 { opacity: 1; }
   #view-home .fi,
   #view-home details::details-content,
-  #view-programs .drawer,
-  #view-programs .ph img,
+  .drawer,
+  :is(#view-programs, #view-cohorts) .ph img,
   #toast {
     transition: none;
   }
+}
+
+/* Shared Cart Drawer custom properties & link styling */
+.drawer {
+  --navy: #0B1F4D;
+  --blue: #0A57E5;
+  --red: #C8141B;
+  --green: #0B7A2E;
+  --ink: #0B1F4D;
+  --ink2: #3A4A6B;
+  --ink3: #6B7896;
+  --line: #D7DDEA;
+  color: var(--ink);
+  font: 400 14px/1.45 'Plus Jakarta Sans', 'Noto Sans Devanagari', 'Nirmala UI', 'Kohinoor Devanagari', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+.drawer .link {
+  background: none;
+  border: 0;
+  color: var(--blue);
+  cursor: pointer;
+  padding: 0;
+  font-weight: 600;
+}
+.drawer .link:hover { text-decoration: underline; }
+
+/* Header switcher pill (Programmes <-> Cohort) */
+:is(#view-programs, #view-cohorts) .top-switch {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, .32);
+  background: rgba(255, 255, 255, .1);
+  color: #fff;
+  font-weight: 600;
+  font-size: 13px;
+  margin-left: auto;
+  transition: background .15s, border-color .15s;
+}
+:is(#view-programs, #view-cohorts) .top-switch:hover {
+  background: #FEA500;
+  border-color: #FEA500;
+  color: #0B1F4D;
+}
+:is(#view-programs, #view-cohorts) .top-switch + .acct {
+  margin-left: 0;
+}
+
+/* Cohorts Catalog Banners (PICS I – IV) */
+#view-cohorts .ch-grid {
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+}
+.ch-banner {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 18px;
+  color: #fff;
+  background:
+    radial-gradient(circle, rgba(255, 255, 255, .28) 1.5px, transparent 2px) 0 0 / 15px 15px,
+    var(--ch-bg, #0A57E5);
+  overflow: hidden;
+}
+.ch-banner::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(11, 31, 77, .55), transparent 60%);
+  pointer-events: none;
+}
+.ch-banner .ch-roman {
+  position: relative;
+  z-index: 1;
+  font-size: 40px;
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+.ch-banner .ch-sub {
+  position: relative;
+  z-index: 1;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  opacity: .95;
+  margin-top: 6px;
+}
+.ch-banner .ch-lvl {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 1;
+  background: rgba(255, 255, 255, .92);
+  color: #0B1F4D;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+.ch-desc {
+  margin: 6px 0 8px;
+  color: #3A4A6B;
+  font-size: 13px;
+  line-height: 1.45;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.b-tba { background: #8A5A00; }
+.b-soon { background: #0B1F4D; }
+#view-cohorts .add.notify {
+  border-color: #8A5A00;
+  color: #8A5A00;
+}
+#view-cohorts .add.notify:hover {
+  background: #8A5A00;
+  color: #fff;
+}
+@media (max-width: 860px) {
+  :is(#view-programs, #view-cohorts) .top-switch {
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+  #view-cohorts .ch-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 480px) {
+  .ch-banner .ch-roman { font-size: 32px; }
+  #view-cohorts .ch-grid { grid-template-columns: minmax(0, 1fr); }
 }
