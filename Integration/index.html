@@ -12,7 +12,7 @@
   <!-- ================= VIEW 1: HOMEPAGE ================= -->
   <div id="view-home" class="view-panel">
     <div class="p" data-document-role="page" data-label="Homepage">
-      <a class="sk" href="#main">Skip to main content</a>
+      <a class="sk" href="#main" data-i18n="skip">Skip to main content</a>
 
       <!-- Masthead -->
       <div class="mh">
@@ -20,27 +20,23 @@
           <a class="id" href="#/" data-route="home" aria-label="PICS home">
             <span class="lg" aria-label="PICS">
               <span class="lg-word"><span style="color:#0A57E5">P</span><span style="color:#E61117">I</span><span style="color:#FEA500">C</span><span style="color:#008001">S</span></span>
-              <small>LEARN. ANALYZE. IMPACT.</small>
+              <small data-i18n="logo.tagline">LEARN. ANALYZE. IMPACT.</small>
             </span>
             <span class="id-meta">
-              <span class="nm">Policy Impact Challenge Series</span>
-              <span class="sb">Capacity-building initiative for young Indians</span>
-              <span class="in">An initiative of The Indian Netizens &middot; Governance &amp; Public Policy Research Centre (GPPRC)</span>
+              <span class="nm" data-i18n="mh.name">Policy Impact Challenge Series</span>
+              <span class="sb" data-i18n="mh.sub">Capacity-building initiative for young Indians</span>
+              <span class="in" data-i18n="mh.init">An initiative of The Indian Netizens · Governance &amp; Public Policy Research Centre (GPPRC)</span>
             </span>
           </a>
           <div class="rt">
             <div class="ut">
-              <span class="sz" role="group" aria-label="Text size">
-                <button type="button" data-sz="0.92" aria-label="Decrease text size">A-</button>
-                <button type="button" data-sz="1" aria-label="Normal text size" aria-pressed="true">A</button>
-                <button type="button" data-sz="1.08" aria-label="Increase text size">A+</button>
-              </span>
-              <span class="sep" aria-hidden="true"></span>
-              <span class="lang">
-                <a href="#lang-en" data-lang="en">English</a> | <a href="#lang-hi" data-lang="hi">हिन्दी</a>
+              <span class="lang" role="group" aria-label="Language">
+                <a href="#lang-en" data-lang="en" class="lang-on" aria-current="true">English</a>
+                <span class="lang-sep" aria-hidden="true">|</span>
+                <a href="#lang-hi" data-lang="hi">हिन्दी</a>
               </span>
             </div>
-            <div class="co"><b>Fourth Cohort</b>11&ndash;17 November 2026</div>
+            <div class="co"><b data-i18n="cohort.name">Fourth Cohort</b><span data-i18n="cohort.dates">11–17 November 2026</span></div>
           </div>
         </div>
       </div>
@@ -58,41 +54,41 @@
         <div class="w">
           <button type="button" class="nb-tog" id="nb-tog" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nb-menu">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
-            <span>Menu</span>
+            <span data-i18n="nav.menu">Menu</span>
           </button>
           <nav aria-label="Main" id="nb-menu">
             <ul>
-              <li><a class="on" href="#/" data-route="home" aria-current="page">Home</a></li>
-              <li><a href="#about">About</a></li>
-              <li><a href="#/programs" data-route="programs">Programme</a></li>
-              <li><a href="#events">Events</a></li>
-              <li><a href="#updates">Updates</a></li>
-              <li><a href="#faq">FAQ</a></li>
+              <li><a class="on" href="#/" data-route="home" data-nav="home" aria-current="page" data-i18n="nav.home">Home</a></li>
+              <li><a href="#about" data-nav="about" data-i18n="nav.about">About</a></li>
+              <li><a href="#levels" data-nav="levels" data-i18n="nav.programme">Programme</a></li>
+              <li><a href="#events" data-nav="events" data-i18n="nav.events">Events</a></li>
+              <li><a href="#updates" data-nav="updates" data-i18n="nav.updates">Updates</a></li>
+              <li><a href="#faq" data-nav="faq" data-i18n="nav.faq">FAQ</a></li>
             </ul>
           </nav>
-          <a class="rg" href="#register">Register</a>
+          <a class="rg" href="#register" data-i18n="nav.register">Register</a>
         </div>
       </div>
 
       <!-- Hero Section -->
       <header class="w hero" id="main">
         <div class="hero-copy">
-          <span class="tag">Fourth Cohort &middot; 11&ndash;17 November 2026</span>
-          <h1 class="k">Start your <span class="sr">policy</span><em class="rw" aria-hidden="true"><b class="w1">civic</b><b class="w2">policy</b><b class="w3">impact</b><b class="w4">discovery</b></em> journey.</h1>
-          <p class="lead">The Policy Impact Challenge Series by The Indian Netizens helps young Indians understand governance, think critically and build real solutions. No policy background needed.</p>
+          <span class="tag" data-i18n="hero.tag">Fourth Cohort · 11–17 November 2026</span>
+          <h1 class="k"><span data-i18n="hero.prefix">Start your</span> <span class="sr" data-i18n="hero.sr">policy</span><em class="rw" aria-hidden="true"><b class="w1" data-i18n="hero.w1">civic</b><b class="w2" data-i18n="hero.w2">policy</b><b class="w3" data-i18n="hero.w3">impact</b><b class="w4" data-i18n="hero.w4">discovery</b></em> <span data-i18n="hero.suffix">journey.</span></h1>
+          <p class="lead" data-i18n="hero.lead">The Policy Impact Challenge Series by The Indian Netizens helps young Indians understand governance, think critically and build real solutions. No policy background needed.</p>
           <div class="row">
-            <a class="btn r" href="#/programs" data-route="programs">Explore Programmes</a>
-            <a class="btn o" href="#about">Learn About PICS</a>
+            <a class="btn r" href="#/programs" data-route="programs" data-i18n="hero.cta1">Explore Programmes</a>
+            <a class="btn o" href="#about" data-i18n="hero.cta2">Learn About PICS</a>
           </div>
         </div>
         <div class="ha">
           <div class="stage" role="img" aria-label="Think Deep. Act Smart. Shape Policy. Build Bharat.">
-            <div class="sl" style="background:#0A57E5;--c:#5B8EF0;--d:#0B1F4D;--t:#fff;animation-delay:0s"><b>Think<br>Deep.</b></div>
-            <div class="sl" style="background:#E61117;--c:#FF6A6E;--d:#8F0A0E;--t:#fff;animation-delay:4s"><b>Act<br>Smart.</b></div>
-            <div class="sl" style="background:#FEA500;--c:#FFD27A;--d:#E8890A;--t:#0B1F4D;animation-delay:8s"><b>Shape<br>Policy.</b></div>
-            <div class="sl" style="background:#008001;--c:#4CB84D;--d:#004D01;--t:#fff;animation-delay:12s"><b>Build<br>Bharat.</b></div>
+            <div class="sl" style="background:#0A57E5;--c:#5B8EF0;--d:#0B1F4D;--t:#fff;animation-delay:0s"><b data-i18n-html="hero.sl1">Think<br>Deep.</b></div>
+            <div class="sl" style="background:#E61117;--c:#FF6A6E;--d:#8F0A0E;--t:#fff;animation-delay:4s"><b data-i18n-html="hero.sl2">Act<br>Smart.</b></div>
+            <div class="sl" style="background:#FEA500;--c:#FFD27A;--d:#E8890A;--t:#0B1F4D;animation-delay:8s"><b data-i18n-html="hero.sl3">Shape<br>Policy.</b></div>
+            <div class="sl" style="background:#008001;--c:#4CB84D;--d:#004D01;--t:#fff;animation-delay:12s"><b data-i18n-html="hero.sl4">Build<br>Bharat.</b></div>
           </div>
-          <p class="cap">Think Deep. Act Smart. Shape Policy. Build Bharat.</p>
+          <p class="cap" data-i18n="hero.cap">Think Deep. Act Smart. Shape Policy. Build Bharat.</p>
         </div>
       </header>
 
@@ -101,10 +97,10 @@
         <div class="w">
           <div class="ab">
             <div>
-              <span class="tag">About PICS</span>
-              <h2>Learning policy beyond the classroom.</h2>
-              <p class="lead">PICS is the flagship capacity-building initiative of <mark>The Indian Netizens</mark>, developed under its Governance &amp; Public Policy Research Centre (<mark>GPPRC</mark>).</p>
-              <p class="lead">It combines self-learning, practical activities, research and collaboration around <mark>real policy challenges</mark>.</p>
+              <span class="tag" data-i18n="about.tag">About PICS</span>
+              <h2 data-i18n="about.title">Learning policy beyond the classroom.</h2>
+              <p class="lead" data-i18n-html="about.p1">PICS is the flagship capacity-building initiative of <mark>The Indian Netizens</mark>, developed under its Governance &amp; Public Policy Research Centre (<mark>GPPRC</mark>).</p>
+              <p class="lead" data-i18n-html="about.p2">It combines self-learning, practical activities, research and collaboration around <mark>real policy challenges</mark>.</p>
             </div>
             <div class="sx-g" id="stats">
               <div class="sx-s">
@@ -112,28 +108,28 @@
                   <span style="display:contents" aria-hidden="true"><span class="cnt" data-to="350" data-dur="2200" data-f="350">350</span><span class="sx-p">+</span></span>
                 </div>
                 <div class="sx-l" style="--g:#0A57E5"></div>
-                <p>individuals trained across three cohorts</p>
+                <p data-i18n="about.s1">individuals trained across three cohorts</p>
               </div>
               <div class="sx-s">
                 <div class="sx-n" role="img" aria-label="7" data-n="7" style="--c:#E61117;--d:#8F0A0E;--g:#E61117">
                   <span style="display:contents" aria-hidden="true"><span class="cnt" data-to="7" data-dur="1200" data-f="7">7</span></span>
                 </div>
                 <div class="sx-l" style="--g:#E61117"></div>
-                <p>days in PICS I &ndash; Insight</p>
+                <p data-i18n="about.s2">days in PICS I – Insight</p>
               </div>
               <div class="sx-s">
                 <div class="sx-n" role="img" aria-label="60" data-n="60" style="--c:#C47A00;--d:#8A5600;--g:#FEA500">
                   <span style="display:contents" aria-hidden="true"><span class="cnt" data-to="60" data-dur="1600" data-f="60">60</span></span>
                 </div>
                 <div class="sx-l" style="--g:#FEA500"></div>
-                <p>minutes of engagement daily, approx.</p>
+                <p data-i18n="about.s3">minutes of engagement daily, approx.</p>
               </div>
               <div class="sx-s">
                 <div class="sx-n" role="img" aria-label="0" data-n="0" style="--c:#008001;--d:#004D01;--g:#008001">
                   <span style="display:contents" aria-hidden="true"><span class="cnt sx-z" data-to="0" data-dur="0" data-f="0">0</span></span>
                 </div>
                 <div class="sx-l" style="--g:#008001"></div>
-                <p>prior knowledge required</p>
+                <p data-i18n="about.s4">prior knowledge required</p>
               </div>
             </div>
           </div>
@@ -143,33 +139,35 @@
       <!-- Structured Learning Journey -->
       <section class="sec" id="levels">
         <div class="w">
-          <h2>A structured learning journey.</h2>
+          <h2 data-i18n="levels.title">A structured learning journey.</h2>
           <div class="grid g2">
             <div class="fl">
               <div class="fi">
                 <div class="card ff" style="border-top:6px solid #0A57E5">
-                  <span class="tag">Level 1 &middot; 7 days</span>
-                  <h3>PICS I &ndash; Insight</h3>
-                  <p>Seven themes and tasks for beginners to understand public policy, governance systems and contemporary issues. Earn a GPPRC Certificate of Completion.</p>
-                  <a class="btn o" href="#/programs" data-route="programs">View cohort</a>
+                  <span class="tag" data-i18n="l1.tag">Level 1 · 7 days</span>
+                  <h3 data-i18n="l1.title">PICS I – Insight</h3>
+                  <p data-i18n="l1.desc">Seven themes and tasks for beginners to understand public policy, governance systems and contemporary issues. Earn a GPPRC Certificate of Completion.</p>
+                  <a class="btn o" href="#/programs" data-route="programs" data-i18n="l1.cta">View cohort</a>
                 </div>
                 <div class="fb" style="--bk:#0A57E5" aria-hidden="true">
-                  <strong>7 days</strong>
-                  <span>PICS I &ndash; Insight</span>
+                  <strong data-i18n="l1.days">7 days</strong>
+                  <span class="fb-sub" data-i18n="l1.title">PICS I – Insight</span>
+                  <a class="btn btn-flip" href="#/programs" data-route="programs" data-i18n="l1.backCta">View cohort &amp; register</a>
                 </div>
               </div>
             </div>
             <div class="fl">
               <div class="fi">
                 <div class="card ff" style="border-top:6px solid #E61117">
-                  <span class="tag tag-red">Level 2 &middot; 14 days</span>
-                  <h3>PICS II &ndash; Inquiry</h3>
-                  <p>A deeper, research-oriented exploration of governance issues for PICS I graduates, building informed perspectives.</p>
-                  <a class="btn o" href="#/programs" data-route="programs" style="--b:#E61117;color:#B00D12!important">Learn more</a>
+                  <span class="tag tag-red" data-i18n="l2.tag">Level 2 · 14 days</span>
+                  <h3 data-i18n="l2.title">PICS II – Inquiry</h3>
+                  <p data-i18n="l2.desc">A deeper, research-oriented exploration of governance issues for PICS I graduates, building informed perspectives.</p>
+                  <a class="btn o" href="#/programs" data-route="programs" style="--b:#E61117;color:#B00D12!important" data-i18n="l2.cta">Learn more</a>
                 </div>
                 <div class="fb" style="--bk:#C80F14" aria-hidden="true">
-                  <strong>14 days</strong>
-                  <span>PICS II &ndash; Inquiry</span>
+                  <strong data-i18n="l2.days">14 days</strong>
+                  <span class="fb-sub" data-i18n="l2.title">PICS II – Inquiry</span>
+                  <a class="btn btn-flip" href="#/programs" data-route="programs" data-i18n="l2.backCta">Learn more &amp; register</a>
                 </div>
               </div>
             </div>
@@ -182,23 +180,23 @@
         <div class="w">
           <div class="cv">
             <div>
-              <span class="tag">Certificate verification</span>
-              <h2 class="mt-14">Verify a PICS certificate.</h2>
-              <p class="lead">Every GPPRC Certificate of Completion carries a unique certificate ID. Enter it to confirm that the certificate is genuine and was issued by PICS.</p>
+              <span class="tag" data-i18n="cv.tag">Certificate verification</span>
+              <h2 class="mt-14" data-i18n="cv.title">Verify a PICS certificate.</h2>
+              <p class="lead" data-i18n="cv.lead">Every GPPRC Certificate of Completion carries a unique certificate ID. Enter it to confirm that the certificate is genuine and was issued by PICS.</p>
               <ol class="cv-steps">
-                <li><b>1</b><span>Find the certificate ID printed on the certificate.</span></li>
-                <li><b>2</b><span>Enter it in the box.</span></li>
-                <li><b>3</b><span>See the participant, programme and cohort it was issued for.</span></li>
+                <li><b>1</b><span data-i18n="cv.s1">Find the certificate ID printed on the certificate.</span></li>
+                <li><b>2</b><span data-i18n="cv.s2">Enter it in the box.</span></li>
+                <li><b>3</b><span data-i18n="cv.s3">See the participant, programme and cohort it was issued for.</span></li>
               </ol>
             </div>
             <div class="card cv-card">
-              <h3 class="cv-title">Check a certificate</h3>
-              <p class="cv-sub">Enter the certificate ID exactly as printed.</p>
+              <h3 class="cv-title" data-i18n="cv.cardTitle">Check a certificate</h3>
+              <p class="cv-sub" data-i18n="cv.cardSub">Enter the certificate ID exactly as printed.</p>
               <form id="cv-form" novalidate>
-                <label for="cv-id" class="cv-l">Certificate ID</label>
+                <label for="cv-id" class="cv-l" data-i18n="cv.label">Certificate ID</label>
                 <div class="cv-r">
-                  <input id="cv-id" name="cid" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="e.g. pics-demo-0001">
-                  <button class="btn" type="submit">Verify</button>
+                  <input id="cv-id" name="cid" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="e.g. pics-demo-0001" data-i18n-placeholder="cv.placeholder">
+                  <button class="btn" type="submit" data-i18n="cv.btn">Verify</button>
                 </div>
               </form>
               <div id="cv-out" class="cv-out" role="status" aria-live="polite"></div>
@@ -210,28 +208,28 @@
       <!-- Why Join PICS -->
       <section class="sec alt" id="why">
         <div class="w">
-          <h2>Why join PICS?</h2>
+          <h2 data-i18n="why.title">Why join PICS?</h2>
           <div class="grid g3">
             <div class="card">
               <div class="ic" style="--ic:#0A57E5;--bg:#E8F0FD;--n:0">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"></path></svg>
               </div>
-              <h3 class="card-h3">Beginner-friendly</h3>
-              <p>Open to teachers, engineers, doctors, entrepreneurs, students and leaders alike.</p>
+              <h3 class="card-h3" data-i18n="why.c1t">Beginner-friendly</h3>
+              <p data-i18n="why.c1d">Open to teachers, engineers, doctors, entrepreneurs, students and leaders alike.</p>
             </div>
             <div class="card">
               <div class="ic" style="--ic:#B00D12;--bg:#FDE8E8;--n:1">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"></path><path d="M3.5 6l1.5 1.5L7.5 5M3.5 12l1.5 1.5L7.5 11M3.5 18l1.5 1.5L7.5 17"></path></svg>
               </div>
-              <h3 class="card-h3">Practical tasks</h3>
-              <p>Policy-oriented activities that turn ideas into real-world solutions.</p>
+              <h3 class="card-h3" data-i18n="why.c2t">Practical tasks</h3>
+              <p data-i18n="why.c2d">Policy-oriented activities that turn ideas into real-world solutions.</p>
             </div>
             <div class="card">
               <div class="ic" style="--ic:#006600;--bg:#E3F3E3;--n:2">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6"></circle><path d="M8.5 14L7 22l5-3 5 3-1.5-8"></path></svg>
               </div>
-              <h3 class="card-h3">Community and certificate</h3>
-              <p>Collaborate with like-minded people and earn a policy-focused certificate.</p>
+              <h3 class="card-h3" data-i18n="why.c3t">Community and certificate</h3>
+              <p data-i18n="why.c3d">Collaborate with like-minded people and earn a policy-focused certificate.</p>
             </div>
           </div>
         </div>
@@ -240,27 +238,27 @@
       <!-- Events -->
       <section class="sec" id="events">
         <div class="w">
-          <h2>Events</h2>
+          <h2 data-i18n="ev.title">Events</h2>
           <div class="tabs" role="tablist" aria-label="Filter events">
-            <span role="tab" tabindex="0" data-evtab="all" aria-selected="false">All</span>
-            <span role="tab" tabindex="0" class="on" data-evtab="upcoming" aria-selected="true">Upcoming</span>
-            <span role="tab" tabindex="0" data-evtab="ongoing" aria-selected="false">Ongoing</span>
-            <span role="tab" tabindex="0" data-evtab="completed" aria-selected="false">Completed</span>
+            <span role="tab" tabindex="0" data-evtab="all" aria-selected="false" data-i18n="ev.tabAll">All</span>
+            <span role="tab" tabindex="0" class="on" data-evtab="upcoming" aria-selected="true" data-i18n="ev.tabUpcoming">Upcoming</span>
+            <span role="tab" tabindex="0" data-evtab="ongoing" aria-selected="false" data-i18n="ev.tabOngoing">Ongoing</span>
+            <span role="tab" tabindex="0" data-evtab="completed" aria-selected="false" data-i18n="ev.tabCompleted">Completed</span>
           </div>
           <div class="grid g2">
             <article class="card ev" data-evstatus="upcoming">
-              <span class="st" style="background:#008001">Registration open</span>
-              <h3>PICS I &ndash; Insight &middot; Fourth Cohort</h3>
-              <div class="meta"><span>11&ndash;17 Nov 2026</span><span>7 days</span><span>Online</span></div>
-              <p class="m-0">A seven-day public policy challenge for beginners.</p>
-              <a class="btn" href="#register">Register</a>
+              <span class="st" style="background:#008001" data-i18n="ev.c1status">Registration open</span>
+              <h3 data-i18n="ev.c1title">PICS I – Insight · Fourth Cohort</h3>
+              <div class="meta"><span data-i18n="ev.c1date">11–17 Nov 2026</span><span data-i18n="ev.c1dur">7 days</span><span data-i18n="ev.c1mode">Online</span></div>
+              <p class="m-0" data-i18n="ev.c1desc">A seven-day public policy challenge for beginners.</p>
+              <a class="btn" href="#/programs" data-route="programs" data-i18n="ev.c1cta">Register</a>
             </article>
             <article class="card ev" data-evstatus="upcoming">
-              <span class="st" style="background:#8A5A00">Dates to be announced</span>
-              <h3>PICS II &ndash; Inquiry</h3>
-              <div class="meta"><span>[Dates TBA]</span><span>14 days</span></div>
-              <p class="m-0">Second stage for PICS I graduates.</p>
-              <a class="btn o" href="#register" data-toast="We’ll notify you when PICS II – Inquiry dates open.">Get notified</a>
+              <span class="st" style="background:#8A5A00" data-i18n="ev.c2status">Dates to be announced</span>
+              <h3 data-i18n="ev.c2title">PICS II – Inquiry</h3>
+              <div class="meta"><span data-i18n="ev.c2date">[Dates TBA]</span><span data-i18n="ev.c2dur">14 days</span></div>
+              <p class="m-0" data-i18n="ev.c2desc">Second stage for PICS I graduates.</p>
+              <a class="btn o" href="#register" data-toast-key="toast.notify" data-toast="We’ll notify you when PICS II – Inquiry dates open." data-i18n="ev.c2cta">Get notified</a>
             </article>
           </div>
         </div>
@@ -269,22 +267,22 @@
       <!-- Latest Updates -->
       <section class="sec alt" id="updates">
         <div class="w">
-          <h2>Latest updates</h2>
+          <h2 data-i18n="upd.title">Latest updates</h2>
           <div class="grid g3">
             <div class="card">
-              <span class="tag">Announcement</span>
-              <h3 class="upd-h3">Fourth Cohort is here</h3>
-              <p>PICS returns this November for curious minds from every profession.</p>
+              <span class="tag" data-i18n="upd.c1tag">Announcement</span>
+              <h3 class="upd-h3" data-i18n="upd.c1t">Fourth Cohort is here</h3>
+              <p data-i18n="upd.c1d">PICS returns this November for curious minds from every profession.</p>
             </div>
             <div class="card">
-              <span class="tag">Milestone</span>
-              <h3 class="upd-h3">350+ trained</h3>
-              <p>Our community has grown across three cohorts.</p>
+              <span class="tag" data-i18n="upd.c2tag">Milestone</span>
+              <h3 class="upd-h3" data-i18n="upd.c2t">350+ trained</h3>
+              <p data-i18n="upd.c2d">Our community has grown across three cohorts.</p>
             </div>
             <div class="card">
-              <span class="tag">[Update title]</span>
-              <h3 class="upd-h3">[Placeholder]</h3>
-              <p>[Add the next post or news item here.]</p>
+              <span class="tag" data-i18n="upd.c3tag">[Update title]</span>
+              <h3 class="upd-h3" data-i18n="upd.c3t">[Placeholder]</h3>
+              <p data-i18n="upd.c3d">[Add the next post or news item here.]</p>
             </div>
           </div>
         </div>
@@ -293,23 +291,23 @@
       <!-- FAQ -->
       <section class="sec" id="faq">
         <div class="w faq-w">
-          <h2>Frequently asked questions</h2>
+          <h2 data-i18n="faq.title">Frequently asked questions</h2>
           <div class="faq-list">
             <details open>
-              <summary>Who can join PICS I?</summary>
-              <p>Any beginner who wants to enter the public policy domain. No prior knowledge is required.</p>
+              <summary data-i18n="faq.q1">Who can join PICS I?</summary>
+              <p data-i18n="faq.a1">Any beginner who wants to enter the public policy domain. No prior knowledge is required.</p>
             </details>
             <details>
-              <summary>How much time does it take?</summary>
-              <p>Seven days with roughly 60 minutes of engagement each day.</p>
+              <summary data-i18n="faq.q2">How much time does it take?</summary>
+              <p data-i18n="faq.a2">Seven days with roughly 60 minutes of engagement each day.</p>
             </details>
             <details>
-              <summary>Will I get a certificate?</summary>
-              <p>Yes. Successful participants receive a GPPRC Certificate of Completion.</p>
+              <summary data-i18n="faq.q3">Will I get a certificate?</summary>
+              <p data-i18n="faq.a3">Yes. Successful participants receive a GPPRC Certificate of Completion.</p>
             </details>
             <details>
-              <summary>What comes after PICS I?</summary>
-              <p>Graduates become eligible for PICS II &ndash; Inquiry, a 14-day programme.</p>
+              <summary data-i18n="faq.q4">What comes after PICS I?</summary>
+              <p data-i18n="faq.a4">Graduates become eligible for PICS II – Inquiry, a 14-day programme.</p>
             </details>
           </div>
         </div>
@@ -319,10 +317,10 @@
       <section class="w reg-wrap" id="register">
         <div class="cta">
           <div>
-            <h2>Let curiosity meet action.</h2>
-            <p class="m-0">Join the Fourth Cohort, 11&ndash;17 November 2026.</p>
+            <h2 data-i18n="cta.title">Let curiosity meet action.</h2>
+            <p class="m-0" data-i18n="cta.sub">Join the Fourth Cohort, 11–17 November 2026.</p>
           </div>
-          <a class="btn cta-btn" href="#/programs" data-route="programs">Register today</a>
+          <a class="btn cta-btn" href="#/programs" data-route="programs" data-i18n="cta.btn">Register today</a>
         </div>
       </section>
 
@@ -333,28 +331,28 @@
             <div>
               <div class="logo" aria-label="PICS">
                 <span><span style="color:#4D8DFF">P</span><span style="color:#FF5A5F">I</span><span style="color:#FEA500">C</span><span style="color:#2EBF30">S</span></span>
-                <span class="lgs" style="color:#D5DCEC">LEARN. ANALYZE. IMPACT.</span>
+                <span class="lgs" style="color:#D5DCEC" data-i18n="logo.tagline">LEARN. ANALYZE. IMPACT.</span>
               </div>
-              <p>Policy Impact Challenge Series. An initiative of The Indian Netizens, GPPRC.</p>
+              <p data-i18n="ft.desc">Policy Impact Challenge Series. An initiative of The Indian Netizens, GPPRC.</p>
             </div>
             <div>
-              <h4>Explore</h4>
-              <a href="#about">About</a>
-              <a href="#/programs" data-route="programs">Programme</a>
-              <a href="#events">Events</a>
+              <h4 data-i18n="ft.explore">Explore</h4>
+              <a href="#about" data-i18n="nav.about">About</a>
+              <a href="#levels" data-i18n="nav.programme">Programme</a>
+              <a href="#events" data-i18n="nav.events">Events</a>
             </div>
             <div>
-              <h4>Support</h4>
-              <a href="#faq">FAQ</a>
-              <a href="#register">Register</a>
+              <h4 data-i18n="ft.support">Support</h4>
+              <a href="#faq" data-i18n="nav.faq">FAQ</a>
+              <a href="#register" data-i18n="nav.register">Register</a>
             </div>
             <div>
-              <h4>Connect</h4>
-              <a href="#connect-linkedin" data-toast="LinkedIn link isn’t connected in this preview.">LinkedIn</a>
-              <a href="#connect-email" data-toast="Contact email isn’t configured in this preview.">[Email]</a>
+              <h4 data-i18n="ft.connect">Connect</h4>
+              <a href="#connect-linkedin" data-toast-key="toast.linkedin" data-toast="LinkedIn link isn’t connected in this preview." data-i18n="ft.linkedin">LinkedIn</a>
+              <a href="#connect-email" data-toast-key="toast.email" data-toast="Contact email isn’t configured in this preview." data-i18n="ft.email">[Email]</a>
             </div>
           </div>
-          <p class="ft-copy">&copy; 2026 The Indian Netizens</p>
+          <p class="ft-copy" data-i18n="ft.copy">© 2026 The Indian Netizens</p>
         </div>
       </footer>
     </div>
@@ -368,13 +366,13 @@
       </a>
       <a class="logo" href="#/" data-route="home" aria-label="Back to PICS Home">PICS</a>
       <label class="search">
-        <input id="q" type="search" placeholder="Search courses, webinars, workshops" aria-label="Search programs">
+        <input id="q" type="search" placeholder="Search courses, webinars, workshops" data-i18n-placeholder="pg.search" aria-label="Search programs">
         <span aria-hidden="true">&#128269;</span>
       </label>
-      <a class="acct" href="#account" data-toast="Account sign-in isn’t connected in this preview.">My Account</a>
+      <a class="acct" href="#account" data-toast-key="toast.account" data-toast="Account sign-in isn’t connected in this preview." data-i18n="pg.acct">My Account</a>
       <button type="button" class="cartbtn" id="cartbtn" aria-label="Open cart" aria-expanded="false">
         <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.4 11.2a1 1 0 0 0 1 .8h9.2a1 1 0 0 0 1-.8L20.5 7H6"/></svg>
-        <span class="clabel">Cart</span>
+        <span class="clabel" data-i18n="pg.cart">Cart</span>
         <span id="cc" class="cc" hidden>0</span>
       </button>
     </header>
@@ -383,58 +381,58 @@
 
     <div class="page">
       <aside id="side" aria-label="Filters">
-        <h2>Filters</h2>
-        <span class="fh">Categories</span>
+        <h2 data-i18n="pg.filters">Filters</h2>
+        <span class="fh" data-i18n="pg.categories">Categories</span>
         <div class="tree" id="tree"></div>
 
-        <span class="fh">Mode</span>
-        <label class="chk"><input type="checkbox" name="mode" value="Online"> Online</label>
-        <label class="chk"><input type="checkbox" name="mode" value="Offline"> Offline</label>
+        <span class="fh" data-i18n="pg.mode">Mode</span>
+        <label class="chk"><input type="checkbox" name="mode" value="Online"> <span data-i18n="pg.online">Online</span></label>
+        <label class="chk"><input type="checkbox" name="mode" value="Offline"> <span data-i18n="pg.offline">Offline</span></label>
 
-        <span class="fh">Price</span>
+        <span class="fh" data-i18n="pg.price">Price</span>
         <div class="range">
           <select id="pmin" aria-label="Minimum price"></select>
-          <span>to</span>
+          <span data-i18n="pg.to">to</span>
           <select id="pmax" aria-label="Maximum price"></select>
         </div>
 
-        <span class="fh">Discount</span>
-        <label class="chk"><input type="radio" name="disc" value="10"> 10% or more</label>
-        <label class="chk"><input type="radio" name="disc" value="30"> 30% or more</label>
-        <label class="chk"><input type="radio" name="disc" value="50"> 50% or more</label>
+        <span class="fh" data-i18n="pg.discount">Discount</span>
+        <label class="chk"><input type="radio" name="disc" value="10"> <span data-i18n="pg.disc10">10% or more</span></label>
+        <label class="chk"><input type="radio" name="disc" value="30"> <span data-i18n="pg.disc30">30% or more</span></label>
+        <label class="chk"><input type="radio" name="disc" value="50"> <span data-i18n="pg.disc50">50% or more</span></label>
 
-        <span class="fh">Duration</span>
-        <label class="chk"><input type="checkbox" name="dur" value="week"> Under 1 week</label>
-        <label class="chk"><input type="checkbox" name="dur" value="month"> 1 to 4 weeks</label>
+        <span class="fh" data-i18n="pg.duration">Duration</span>
+        <label class="chk"><input type="checkbox" name="dur" value="week"> <span data-i18n="pg.durWeek">Under 1 week</span></label>
+        <label class="chk"><input type="checkbox" name="dur" value="month"> <span data-i18n="pg.durMonth">1 to 4 weeks</span></label>
 
-        <span class="fh">Customer ratings</span>
-        <label class="chk"><input type="radio" name="rate" value="4"> 4&#9733; &amp; above</label>
-        <label class="chk"><input type="radio" name="rate" value="3"> 3&#9733; &amp; above</label>
+        <span class="fh" data-i18n="pg.ratings">Customer ratings</span>
+        <label class="chk"><input type="radio" name="rate" value="4"> <span data-i18n="pg.rate4">4★ &amp; above</span></label>
+        <label class="chk"><input type="radio" name="rate" value="3"> <span data-i18n="pg.rate3">3★ &amp; above</span></label>
 
-        <span class="fh">Availability</span>
-        <label class="chk"><input type="checkbox" id="seats"> Seats open</label>
+        <span class="fh" data-i18n="pg.availability">Availability</span>
+        <label class="chk"><input type="checkbox" id="seats"> <span data-i18n="pg.seatsOpen">Seats open</span></label>
 
-        <p class="side-reset"><button type="button" class="link" data-reset>Clear all filters</button></p>
+        <p class="side-reset"><button type="button" class="link" data-reset data-i18n="pg.clear">Clear all filters</button></p>
       </aside>
 
       <section>
-        <button type="button" id="fbtn" aria-expanded="false" aria-controls="side">Show filters</button>
+        <button type="button" id="fbtn" aria-expanded="false" aria-controls="side" data-i18n="pg.showFilters">Show filters</button>
         <main>
           <div class="crumb" id="crumb"></div>
           <h1 id="count" aria-live="polite"></h1>
           <div class="sort" id="sort"></div>
           <div class="grid" id="grid"></div>
-          <button type="button" class="more" id="more" hidden>Show more programs</button>
+          <button type="button" class="more" id="more" hidden data-i18n="pg.more">Show more programs</button>
         </main>
       </section>
     </div>
 
-    <p class="note" id="catalog-note">Live data from the PICS backend API (<code>/api/events/</code>). Opens with sample preview data when viewed directly without the server.</p>
+    <p class="note" id="catalog-note" data-i18n="pg.note">Live data from the PICS backend API (/api/events/). Opens with sample preview data when viewed directly without the server.</p>
 
     <div id="ov" hidden></div>
     <div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Your cart">
       <div class="dh">
-        <h2>Your cart <span id="dn"></span></h2>
+        <h2><span data-i18n="cart.title">Your cart</span> <span id="dn"></span></h2>
         <button type="button" id="dclose" data-close aria-label="Close cart">&#10005;</button>
       </div>
       <div class="db" id="dbody"></div>
@@ -446,8 +444,8 @@
     <div class="co-modal" id="co-modal" role="dialog" aria-modal="true" aria-labelledby="co-title" hidden>
       <div class="co-head">
         <div>
-          <h2 id="co-title">Complete Registration</h2>
-          <p class="co-sub">Enter participant details to reserve your seat(s).</p>
+          <h2 id="co-title" data-i18n="co.title">Complete Registration</h2>
+          <p class="co-sub" data-i18n="co.sub">Enter participant details to reserve your seat(s).</p>
         </div>
         <button type="button" id="co-close" aria-label="Close registration form">&#10005;</button>
       </div>
@@ -456,50 +454,50 @@
         <form id="co-form" novalidate>
           <div class="co-grid">
             <label class="co-field co-full">
-              <span>Full Name *</span>
-              <input id="co-name" name="full_name" type="text" required autocomplete="name" placeholder="e.g. Aarav Kulkarni">
+              <span data-i18n="co.name">Full Name *</span>
+              <input id="co-name" name="full_name" type="text" required autocomplete="name" placeholder="e.g. Aarav Kulkarni" data-i18n-placeholder="co.namePh">
             </label>
             <label class="co-field">
-              <span>Email Address *</span>
+              <span data-i18n="co.email">Email Address *</span>
               <input id="co-email" name="email" type="email" required autocomplete="email" placeholder="you@example.com">
             </label>
             <label class="co-field">
-              <span>Phone Number *</span>
+              <span data-i18n="co.phone">Phone Number *</span>
               <input id="co-phone" name="phone" type="tel" required autocomplete="tel" placeholder="+91 9876543210">
             </label>
             <label class="co-field">
-              <span>Role / Academic Year</span>
+              <span data-i18n="co.year">Role / Academic Year</span>
               <select id="co-year" name="academic_year">
-                <option value="other">Select...</option>
-                <option value="first">First Year Student</option>
-                <option value="second">Second Year Student</option>
-                <option value="third">Third Year Student</option>
-                <option value="fourth">Fourth Year Student</option>
-                <option value="working">Working Professional</option>
-                <option value="other">Other</option>
+                <option value="other" data-i18n="co.ySelect">Select...</option>
+                <option value="first" data-i18n="co.y1">First Year Student</option>
+                <option value="second" data-i18n="co.y2">Second Year Student</option>
+                <option value="third" data-i18n="co.y3">Third Year Student</option>
+                <option value="fourth" data-i18n="co.y4">Fourth Year Student</option>
+                <option value="working" data-i18n="co.yWork">Working Professional</option>
+                <option value="other" data-i18n="co.yOther">Other</option>
               </select>
             </label>
             <label class="co-field">
-              <span>College / Organisation</span>
-              <input id="co-college" name="college_name" type="text" placeholder="Optional">
+              <span data-i18n="co.college">College / Organisation</span>
+              <input id="co-college" name="college_name" type="text" placeholder="Optional" data-i18n-placeholder="co.opt">
             </label>
             <label class="co-field">
-              <span>Department / Profession</span>
-              <input id="co-dept" name="department" type="text" placeholder="Optional">
+              <span data-i18n="co.dept">Department / Profession</span>
+              <input id="co-dept" name="department" type="text" placeholder="Optional" data-i18n-placeholder="co.opt">
             </label>
             <label class="co-field">
-              <span>City</span>
-              <input id="co-city" name="city" type="text" placeholder="Optional">
+              <span data-i18n="co.city">City</span>
+              <input id="co-city" name="city" type="text" placeholder="Optional" data-i18n-placeholder="co.opt">
             </label>
             <label class="co-field">
-              <span>State</span>
-              <input id="co-state" name="state" type="text" placeholder="Optional">
+              <span data-i18n="co.state">State</span>
+              <input id="co-state" name="state" type="text" placeholder="Optional" data-i18n-placeholder="co.opt">
             </label>
           </div>
           <div id="co-err" class="co-err" role="alert" hidden></div>
           <div class="co-actions">
-            <button type="button" class="co-cancel" id="co-cancel">Back to cart</button>
-            <button type="submit" class="go co-submit" id="co-submit">Confirm registration</button>
+            <button type="button" class="co-cancel" id="co-cancel" data-i18n="co.cancel">Back to cart</button>
+            <button type="submit" class="go co-submit" id="co-submit" data-i18n="co.submit">Confirm registration</button>
           </div>
         </form>
         <div id="co-done" class="co-done" hidden></div>

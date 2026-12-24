@@ -54,10 +54,40 @@ body {
   margin: 0;
   background: #FAFAF7;
   color: #0B1F4D;
-  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', 'Nirmala UI', 'Kohinoor Devanagari', system-ui, -apple-system, 'Segoe UI', sans-serif;
   overflow-x: clip;
   max-width: 100%;
   width: 100%;
+}
+
+/* Hindi typographic integrity */
+html[lang="hi"] #view-home .hero h1 {
+  letter-spacing: -0.5px;
+  line-height: 1.24;
+}
+html[lang="hi"] #view-home h2,
+html[lang="hi"] #view-home .ab h2 {
+  letter-spacing: 0;
+  line-height: 1.28;
+}
+html[lang="hi"] #view-home .btn,
+html[lang="hi"] #view-home .nb .rg,
+html[lang="hi"] #view-home .fb .fb-sub,
+html[lang="hi"] #view-home .mh .lg small,
+html[lang="hi"] #view-home .lgs {
+  letter-spacing: 0.01em;
+  text-transform: none;
+}
+html[lang="hi"] #view-home .sl b {
+  letter-spacing: 0;
+  line-height: 1.22;
+}
+html[lang="hi"] #view-home .fb strong {
+  animation-name: br-hi;
+}
+@keyframes br-hi {
+  0%, 100% { transform: scale(.92); }
+  50% { transform: scale(1.06); }
 }
 
 body.is-programs {
@@ -100,7 +130,7 @@ body.is-programs {
   color: #fff;
   padding: 10px 18px;
   border-radius: 6px;
-  font: 500 13px/1.4 'Plus Jakarta Sans', system-ui, sans-serif;
+  font: 500 13px/1.4 'Plus Jakarta Sans', 'Noto Sans Devanagari', 'Nirmala UI', system-ui, sans-serif;
   opacity: 0;
   pointer-events: none;
   transition: opacity .2s ease;
@@ -118,7 +148,7 @@ body.is-programs {
    VIEW 1: HOMEPAGE (#view-home)
    ========================================================= */
 #view-home .p {
-  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', 'Nirmala UI', 'Kohinoor Devanagari', system-ui, -apple-system, 'Segoe UI', sans-serif;
   color: #0B1F4D;
   background: #FAFAF7;
   line-height: 1.55;
@@ -280,52 +310,41 @@ body.is-programs {
 #view-home .mh .ut {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   font-size: 13px;
   color: #3A4A6B;
 }
 
-#view-home .mh .ut a,
-#view-home .mh .ut button {
-  color: #3A4A6B;
-  font: inherit;
-  background: none;
-  border: 0;
-  padding: 4px 2px;
-  cursor: pointer;
-}
-
-#view-home .mh .ut a:hover,
-#view-home .mh .ut button:hover {
-  color: #0A57E5;
-  text-decoration: underline;
-}
-
-#view-home .mh .ut .sz {
+#view-home .mh .lang {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: 6px;
 }
 
-#view-home .mh .ut .sz button {
-  border: 1px solid #CBD3E3;
-  border-radius: 4px;
-  min-width: 30px;
-  padding: 2px 6px;
-  transition: background .15s, border-color .15s, color .15s;
+#view-home .mh .lang-sep {
+  color: #CBD3E3;
 }
 
-#view-home .mh .ut .sz button[aria-pressed="true"] {
-  background: #E8F0FD;
-  border-color: #0A57E5;
+#view-home .mh .ut a {
+  color: #3A4A6B;
+  font: inherit;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  transition: color .15s, background .15s, border-color .15s;
+}
+
+#view-home .mh .ut a:hover {
   color: #0A57E5;
-  font-weight: 700;
+  background: #F4F6FB;
+  text-decoration: none;
 }
 
-#view-home .mh .ut .sep {
-  width: 1px;
-  height: 16px;
-  background: #CBD3E3;
+#view-home .mh .ut a.lang-on {
+  color: #0A57E5;
+  background: #E8F0FD;
+  border-color: #B7CEF7;
+  font-weight: 700;
 }
 
 #view-home .mh .co {
@@ -936,6 +955,30 @@ body.is-programs {
   -webkit-backface-visibility: hidden;
 }
 
+#view-home .fb {
+  pointer-events: none;
+}
+
+#view-home .fl.flipped .ff {
+  pointer-events: none;
+}
+
+#view-home .fl.flipped .fb {
+  pointer-events: auto;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  #view-home .fl:hover .fi {
+    transform: rotateY(180deg);
+  }
+  #view-home .fl:hover .ff {
+    pointer-events: none;
+  }
+  #view-home .fl:hover .fb {
+    pointer-events: auto;
+  }
+}
+
 #view-home .ff h3 {
   font-size: 26px;
   margin: 14px 0 8px;
@@ -951,24 +994,47 @@ body.is-programs {
   align-items: center;
   justify-content: center;
   text-align: center;
+  gap: 10px;
   padding: 28px;
   overflow: hidden;
 }
 
 #view-home .fb strong {
   display: block;
-  font-size: 84px;
-  line-height: 1;
+  font-size: clamp(46px, 5vw, 72px);
+  line-height: 1.05;
   font-weight: 800;
   animation: br 3.2s ease-in-out infinite;
 }
 
-#view-home .fb span {
-  margin-top: 14px;
-  font-size: 15px;
-  font-weight: 600;
+#view-home .fb .fb-sub {
+  font-size: 14px;
+  font-weight: 700;
   letter-spacing: .12em;
   text-transform: uppercase;
+  opacity: .95;
+}
+
+#view-home .btn.btn-flip {
+  --b: #FEA500;
+  --f: #FEA500;
+  color: #0B1F4D !important;
+  margin-top: 10px;
+  min-height: 46px;
+  padding: 0 26px;
+  position: relative;
+  z-index: 2;
+}
+
+#view-home .btn.btn-flip::after {
+  background: radial-gradient(circle, #0B1F4D 1.4px, transparent 1.8px) 0 0 / 4.5px 4.5px;
+}
+
+#view-home .btn.btn-flip:hover {
+  --b: #fff;
+  --f: #fff;
+  color: #0B1F4D !important;
+  transform: translateY(-2px);
 }
 
 @keyframes br {
@@ -1456,7 +1522,7 @@ body.is-programs {
   margin: 0;
   background: var(--bg);
   color: var(--ink);
-  font: 400 14px/1.45 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font: 400 14px/1.45 'Plus Jakarta Sans', 'Noto Sans Devanagari', 'Nirmala UI', 'Kohinoor Devanagari', system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
 
 #view-programs *,
@@ -2061,7 +2127,7 @@ body.is-programs {
   overflow: hidden;
   box-shadow: 0 22px 60px rgba(11, 31, 77, .3);
   color: #0B1F4D;
-  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', 'Nirmala UI', 'Kohinoor Devanagari', system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
 
 .co-modal[hidden],
@@ -2663,9 +2729,8 @@ body.is-programs {
     flex-wrap: wrap;
     gap: 8px;
   }
-  #view-home .mh .ut { font-size: 12px; width: 100%; justify-content: space-between; }
-  #view-home .mh .ut .sep { display: none; }
-  #view-home .mh .ut .sz button { min-width: 34px; min-height: 34px; }
+  #view-home .mh .ut { font-size: 12px; width: 100%; justify-content: flex-end; }
+  #view-home .mh .ut a { min-height: 34px; display: inline-flex; align-items: center; }
 
   /* Collapsible mobile navbar */
   #view-home .nb .w {
@@ -2778,7 +2843,7 @@ body.is-programs {
   #view-home .sx-g { gap: 22px 16px; }
   #view-home .sx-n { font-size: clamp(36px, 12vw, 52px); }
   #view-home .card { padding: 22px 18px; border-radius: 18px; }
-  #view-home .fb strong { font-size: 56px; }
+  #view-home .fb strong { font-size: clamp(38px, 11vw, 52px); }
   #view-home .tabs { gap: 8px; }
   #view-home .tabs span {
     padding: 10px 14px;

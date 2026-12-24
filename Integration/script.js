@@ -13,9 +13,535 @@
 (function () {
   "use strict";
 
-  /* ===== 1. SHARED HELPERS & TOAST ===== */
+  /* ===== 1. SHARED HELPERS, I18N (EN / HI) & TOAST ===== */
   var HAS_SERVER = location.protocol === "http:" || location.protocol === "https:";
-  var API_BASE = HAS_SERVER ? "" : "";
+  var API_BASE = "";
+  var LANG_KEY = "pics-lang";
+
+  var I18N = {
+    en: {
+      "doc.home": "PICS Home | Policy Impact Challenge Series",
+      "doc.programs": "Programs | PICS Political Awareness Bootcamp",
+      "skip": "Skip to main content",
+      "logo.tagline": "LEARN. ANALYZE. IMPACT.",
+      "mh.name": "Policy Impact Challenge Series",
+      "mh.sub": "Capacity-building initiative for young Indians",
+      "mh.init": "An initiative of The Indian Netizens · Governance & Public Policy Research Centre (GPPRC)",
+      "cohort.name": "Fourth Cohort",
+      "cohort.dates": "11–17 November 2026",
+      "nav.menu": "Menu",
+      "nav.home": "Home",
+      "nav.about": "About",
+      "nav.programme": "Programme",
+      "nav.events": "Events",
+      "nav.updates": "Updates",
+      "nav.faq": "FAQ",
+      "nav.register": "Register",
+      "hero.tag": "Fourth Cohort · 11–17 November 2026",
+      "hero.prefix": "Start your",
+      "hero.sr": "policy",
+      "hero.w1": "civic",
+      "hero.w2": "policy",
+      "hero.w3": "impact",
+      "hero.w4": "discovery",
+      "hero.suffix": "journey.",
+      "hero.lead": "The Policy Impact Challenge Series by The Indian Netizens helps young Indians understand governance, think critically and build real solutions. No policy background needed.",
+      "hero.cta1": "Explore Programmes",
+      "hero.cta2": "Learn About PICS",
+      "hero.sl1": "Think<br>Deep.",
+      "hero.sl2": "Act<br>Smart.",
+      "hero.sl3": "Shape<br>Policy.",
+      "hero.sl4": "Build<br>Bharat.",
+      "hero.cap": "Think Deep. Act Smart. Shape Policy. Build Bharat.",
+      "about.tag": "About PICS",
+      "about.title": "Learning policy beyond the classroom.",
+      "about.p1": "PICS is the flagship capacity-building initiative of <mark>The Indian Netizens</mark>, developed under its Governance &amp; Public Policy Research Centre (<mark>GPPRC</mark>).",
+      "about.p2": "It combines self-learning, practical activities, research and collaboration around <mark>real policy challenges</mark>.",
+      "about.s1": "individuals trained across three cohorts",
+      "about.s2": "days in PICS I – Insight",
+      "about.s3": "minutes of engagement daily, approx.",
+      "about.s4": "prior knowledge required",
+      "levels.title": "A structured learning journey.",
+      "l1.tag": "Level 1 · 7 days",
+      "l1.title": "PICS I – Insight",
+      "l1.desc": "Seven themes and tasks for beginners to understand public policy, governance systems and contemporary issues. Earn a GPPRC Certificate of Completion.",
+      "l1.cta": "View cohort",
+      "l1.days": "7 days",
+      "l1.backCta": "View cohort & register",
+      "l2.tag": "Level 2 · 14 days",
+      "l2.title": "PICS II – Inquiry",
+      "l2.desc": "A deeper, research-oriented exploration of governance issues for PICS I graduates, building informed perspectives.",
+      "l2.cta": "Learn more",
+      "l2.days": "14 days",
+      "l2.backCta": "Learn more & register",
+      "cv.tag": "Certificate verification",
+      "cv.title": "Verify a PICS certificate.",
+      "cv.lead": "Every GPPRC Certificate of Completion carries a unique certificate ID. Enter it to confirm that the certificate is genuine and was issued by PICS.",
+      "cv.s1": "Find the certificate ID printed on the certificate.",
+      "cv.s2": "Enter it in the box.",
+      "cv.s3": "See the participant, programme and cohort it was issued for.",
+      "cv.cardTitle": "Check a certificate",
+      "cv.cardSub": "Enter the certificate ID exactly as printed.",
+      "cv.label": "Certificate ID",
+      "cv.placeholder": "e.g. pics-demo-0001",
+      "cv.btn": "Verify",
+      "cv.emptyTitle": "Enter a certificate ID",
+      "cv.emptyDesc": "Type the ID printed on the certificate, then press Verify.",
+      "cv.checking": "Checking…",
+      "cv.okTitle": "Certificate verified",
+      "cv.revTitle": "Certificate revoked",
+      "cv.revDesc": "has been revoked and is no longer valid.",
+      "cv.noTitle": "No certificate found",
+      "cv.noDesc": "We couldn’t find a certificate with that ID. Check the ID and try again.",
+      "cv.errTitle": "Verification unavailable",
+      "cv.errDesc": "Could not reach the verification server. Please try again shortly.",
+      "cv.fId": "Certificate ID",
+      "cv.fName": "Participant",
+      "cv.fProg": "Programme",
+      "cv.fCohort": "Cohort",
+      "cv.fDate": "Issued on",
+      "cv.fBy": "Issued by",
+      "why.title": "Why join PICS?",
+      "why.c1t": "Beginner-friendly",
+      "why.c1d": "Open to teachers, engineers, doctors, entrepreneurs, students and leaders alike.",
+      "why.c2t": "Practical tasks",
+      "why.c2d": "Policy-oriented activities that turn ideas into real-world solutions.",
+      "why.c3t": "Community and certificate",
+      "why.c3d": "Collaborate with like-minded people and earn a policy-focused certificate.",
+      "ev.title": "Events",
+      "ev.tabAll": "All",
+      "ev.tabUpcoming": "Upcoming",
+      "ev.tabOngoing": "Ongoing",
+      "ev.tabCompleted": "Completed",
+      "ev.empty": "No events in this category right now. Check Upcoming for open cohorts.",
+      "ev.c1status": "Registration open",
+      "ev.c1title": "PICS I – Insight · Fourth Cohort",
+      "ev.c1date": "11–17 Nov 2026",
+      "ev.c1dur": "7 days",
+      "ev.c1mode": "Online",
+      "ev.c1desc": "A seven-day public policy challenge for beginners.",
+      "ev.c1cta": "Register",
+      "ev.c2status": "Dates to be announced",
+      "ev.c2title": "PICS II – Inquiry",
+      "ev.c2date": "[Dates TBA]",
+      "ev.c2dur": "14 days",
+      "ev.c2desc": "Second stage for PICS I graduates.",
+      "ev.c2cta": "Get notified",
+      "upd.title": "Latest updates",
+      "upd.c1tag": "Announcement",
+      "upd.c1t": "Fourth Cohort is here",
+      "upd.c1d": "PICS returns this November for curious minds from every profession.",
+      "upd.c2tag": "Milestone",
+      "upd.c2t": "350+ trained",
+      "upd.c2d": "Our community has grown across three cohorts.",
+      "upd.c3tag": "[Update title]",
+      "upd.c3t": "[Placeholder]",
+      "upd.c3d": "[Add the next post or news item here.]",
+      "faq.title": "Frequently asked questions",
+      "faq.q1": "Who can join PICS I?",
+      "faq.a1": "Any beginner who wants to enter the public policy domain. No prior knowledge is required.",
+      "faq.q2": "How much time does it take?",
+      "faq.a2": "Seven days with roughly 60 minutes of engagement each day.",
+      "faq.q3": "Will I get a certificate?",
+      "faq.a3": "Yes. Successful participants receive a GPPRC Certificate of Completion.",
+      "faq.q4": "What comes after PICS I?",
+      "faq.a4": "Graduates become eligible for PICS II – Inquiry, a 14-day programme.",
+      "cta.title": "Let curiosity meet action.",
+      "cta.sub": "Join the Fourth Cohort, 11–17 November 2026.",
+      "cta.btn": "Register today",
+      "ft.desc": "Policy Impact Challenge Series. An initiative of The Indian Netizens, GPPRC.",
+      "ft.explore": "Explore",
+      "ft.support": "Support",
+      "ft.connect": "Connect",
+      "ft.linkedin": "LinkedIn",
+      "ft.email": "[Email]",
+      "ft.copy": "© 2026 The Indian Netizens",
+      "pg.search": "Search courses, webinars, workshops",
+      "pg.acct": "My Account",
+      "pg.cart": "Cart",
+      "pg.filters": "Filters",
+      "pg.categories": "Categories",
+      "pg.mode": "Mode",
+      "pg.online": "Online",
+      "pg.offline": "Offline",
+      "pg.price": "Price",
+      "pg.to": "to",
+      "pg.discount": "Discount",
+      "pg.disc10": "10% or more",
+      "pg.disc30": "30% or more",
+      "pg.disc50": "50% or more",
+      "pg.duration": "Duration",
+      "pg.durWeek": "Under 1 week",
+      "pg.durMonth": "1 to 4 weeks",
+      "pg.ratings": "Customer ratings",
+      "pg.rate4": "4★ & above",
+      "pg.rate3": "3★ & above",
+      "pg.availability": "Availability",
+      "pg.seatsOpen": "Seats open",
+      "pg.clear": "Clear all filters",
+      "pg.showFilters": "Show filters",
+      "pg.hideFilters": "Hide filters",
+      "pg.more": "Show more programs",
+      "pg.note": "Live data from the PICS backend API (/api/events/). Opens with sample preview data when viewed directly without the server.",
+      "pg.noteLive": "Live programs loaded from the PICS backend API (/api/events/).",
+      "pg.all": "All",
+      "pg.allPrograms": "All programs",
+      "pg.offerZone": "Offer Zone",
+      "pg.programs": "Programs",
+      "pg.sortBy": "Sort By",
+      "pg.noPrograms": "No programs found",
+      "pg.noMatch": "No programs match these filters.",
+      "pg.min": "Min",
+      "pg.free": "Free",
+      "pg.new": "New",
+      "pg.off": "off",
+      "pg.noDisc": "No discount",
+      "pg.add": "Add to cart",
+      "pg.inCart": "In cart · View cart",
+      "pg.closed": "Closed",
+      "pg.regClosed": "Registration closed",
+      "pg.regOpen": "Registration open",
+      "pg.soldOut": "Sold out",
+      "pg.lastDay": "Last day to register",
+      "pg.fewSeats": "Few seats left",
+      "pg.best": "Bestseller",
+      "cart.title": "Your cart",
+      "cart.empty": "Your cart is empty.",
+      "cart.browse": "Browse programs",
+      "cart.price": "Price",
+      "cart.discount": "Discount",
+      "cart.groupOffer": "Group offer",
+      "cart.total": "Total amount",
+      "cart.checkout": "Proceed to checkout",
+      "cart.added": "Added to cart",
+      "cart.seat": "seat",
+      "cart.seats": "seats",
+      "co.title": "Complete Registration",
+      "co.sub": "Enter participant details to reserve your seat(s).",
+      "co.name": "Full Name *",
+      "co.namePh": "e.g. Aarav Kulkarni",
+      "co.email": "Email Address *",
+      "co.phone": "Phone Number *",
+      "co.year": "Role / Academic Year",
+      "co.ySelect": "Select...",
+      "co.y1": "First Year Student",
+      "co.y2": "Second Year Student",
+      "co.y3": "Third Year Student",
+      "co.y4": "Fourth Year Student",
+      "co.yWork": "Working Professional",
+      "co.yOther": "Other",
+      "co.college": "College / Organisation",
+      "co.dept": "Department / Profession",
+      "co.city": "City",
+      "co.state": "State",
+      "co.opt": "Optional",
+      "co.cancel": "Back to cart",
+      "co.submit": "Confirm registration",
+      "co.submitting": "Submitting…",
+      "co.doneTitle": "Registration submitted",
+      "co.orderRef": "Order Ref",
+      "co.doneBtn": "Done",
+      "toast.lang": "Showing English.",
+      "toast.notify": "We’ll notify you when PICS II – Inquiry dates open.",
+      "toast.linkedin": "LinkedIn link isn’t connected in this preview.",
+      "toast.email": "Contact email isn’t configured in this preview.",
+      "toast.account": "Account sign-in isn’t connected in this preview."
+    },
+    hi: {
+      "doc.home": "पिक्स होम | पॉलिसी इम्पैक्ट चैलेंज सीरीज़",
+      "doc.programs": "कार्यक्रम | पिक्स पॉलिटिकल अवेयरनेस बूटकैंप",
+      "skip": "मुख्य सामग्री पर जाएँ",
+      "logo.tagline": "सीखें। विश्लेषण करें। प्रभाव डालें।",
+      "mh.name": "पॉलिसी इम्पैक्ट चैलेंज सीरीज़",
+      "mh.sub": "युवा भारतीयों के लिए क्षमता-निर्माण पहल",
+      "mh.init": "द इंडियन नेटिज़न्स की पहल · गवर्नेंस एंड पब्लिक पॉलिसी रिसर्च सेंटर (GPPRC)",
+      "cohort.name": "चतुर्थ कोहोर्ट",
+      "cohort.dates": "11–17 नवंबर 2026",
+      "nav.menu": "मेन्यू",
+      "nav.home": "होम",
+      "nav.about": "परिचय",
+      "nav.programme": "कार्यक्रम",
+      "nav.events": "आयोजन",
+      "nav.updates": "अपडेट्स",
+      "nav.faq": "प्रश्नोत्तरी",
+      "nav.register": "पंजीकरण करें",
+      "hero.tag": "चतुर्थ कोहोर्ट · 11–17 नवंबर 2026",
+      "hero.prefix": "अपनी",
+      "hero.sr": "नीतिगत",
+      "hero.w1": "नागरिक",
+      "hero.w2": "नीतिगत",
+      "hero.w3": "प्रभाव",
+      "hero.w4": "खोज",
+      "hero.suffix": "यात्रा शुरू करें।",
+      "hero.lead": "द इंडियन नेटिज़न्स की पॉलिसी इम्पैक्ट चैलेंज सीरीज़ युवा भारतीयों को शासन को समझने, गंभीर रूप से सोचने और वास्तविक समाधान बनाने में मदद करती है। किसी पूर्व नीति पृष्ठभूमि की आवश्यकता नहीं।",
+      "hero.cta1": "कार्यक्रम देखें",
+      "hero.cta2": "PICS के बारे में जानें",
+      "hero.sl1": "गहराई से<br>सोचें।",
+      "hero.sl2": "समझदारी से<br>कार्य करें।",
+      "hero.sl3": "नीति को<br>आकार दें।",
+      "hero.sl4": "भारत का<br>निर्माण करें।",
+      "hero.cap": "गहराई से सोचें। समझदारी से कार्य करें। नीति को आकार दें। भारत का निर्माण करें।",
+      "about.tag": "PICS परिचय",
+      "about.title": "कक्षा से बाहर नीति को सीखना।",
+      "about.p1": "PICS, <mark>द इंडियन नेटिज़न्स</mark> की प्रमुख क्षमता-निर्माण पहल है, जिसे इसके गवर्नेंस एंड पब्लिक पॉलिसी रिसर्च सेंटर (<mark>GPPRC</mark>) के तहत विकसित किया गया है।",
+      "about.p2": "यह स्व-अध्ययन, व्यावहारिक गतिविधियों, शोध और <mark>वास्तविक नीति चुनौतियों</mark> पर सहयोग का अनूठा संगम है।",
+      "about.s1": "व्यक्ति तीन कोहोर्ट में प्रशिक्षित",
+      "about.s2": "दिन PICS I – इनसाइट में",
+      "about.s3": "मिनट दैनिक सहभागिता, लगभग",
+      "about.s4": "पूर्व ज्ञान आवश्यक नहीं",
+      "levels.title": "एक संरचित सीखने की यात्रा।",
+      "l1.tag": "स्तर 1 · 7 दिन",
+      "l1.title": "PICS I – इनसाइट",
+      "l1.desc": "शुरुआती प्रतिभागियों के लिए लोक नीति, शासन प्रणालियों और समसामयिक मुद्दों को समझने के लिए सात विषय और कार्य। GPPRC समापन प्रमाणपत्र प्राप्त करें।",
+      "l1.cta": "कोहोर्ट देखें",
+      "l1.days": "7 दिन",
+      "l1.backCta": "कोहोर्ट देखें व पंजीकरण करें",
+      "l2.tag": "स्तर 2 · 14 दिन",
+      "l2.title": "PICS II – इंक्वायरी",
+      "l2.desc": "PICS I स्नातकों के लिए शासन के मुद्दों का गहन, शोध-आधारित अध्ययन, जो सूचित दृष्टिकोण विकसित करता है।",
+      "l2.cta": "और जानें",
+      "l2.days": "14 दिन",
+      "l2.backCta": "और जानें व पंजीकरण करें",
+      "cv.tag": "प्रमाणपत्र सत्यापन",
+      "cv.title": "PICS प्रमाणपत्र सत्यापित करें।",
+      "cv.lead": "प्रत्येक GPPRC समापन प्रमाणपत्र में एक विशिष्ट प्रमाणपत्र आईडी होती है। प्रमाणपत्र की प्रामाणिकता जाँचने के लिए उसे दर्ज करें।",
+      "cv.s1": "प्रमाणपत्र पर अंकित आईडी खोजें।",
+      "cv.s2": "इसे दिए गए बॉक्स में दर्ज करें।",
+      "cv.s3": "प्रतिभागी, कार्यक्रम और कोहोर्ट का विवरण देखें।",
+      "cv.cardTitle": "प्रमाणपत्र जाँचें",
+      "cv.cardSub": "प्रमाणपत्र आईडी ठीक वैसे ही दर्ज करें जैसी छपी है।",
+      "cv.label": "प्रमाणपत्र आईडी",
+      "cv.placeholder": "जैसे pics-demo-0001",
+      "cv.btn": "सत्यापित करें",
+      "cv.emptyTitle": "प्रमाणपत्र आईडी दर्ज करें",
+      "cv.emptyDesc": "प्रमाणपत्र पर छपी आईडी टाइप करें, फिर सत्यापित करें दबाएँ।",
+      "cv.checking": "जाँच हो रही है…",
+      "cv.okTitle": "प्रमाणपत्र सत्यापित",
+      "cv.revTitle": "प्रमाणपत्र निरस्त",
+      "cv.revDesc": "निरस्त किया जा चुका है और अब मान्य नहीं है।",
+      "cv.noTitle": "कोई प्रमाणपत्र नहीं मिला",
+      "cv.noDesc": "हमें इस आईडी से कोई प्रमाणपत्र नहीं मिला। कृपया आईडी जाँचें और पुनः प्रयास करें।",
+      "cv.errTitle": "सत्यापन अनुपलब्ध",
+      "cv.errDesc": "सत्यापन सर्वर से संपर्क नहीं हो सका। कृपया थोड़ी देर बाद प्रयास करें।",
+      "cv.fId": "प्रमाणपत्र आईडी",
+      "cv.fName": "प्रतिभागी",
+      "cv.fProg": "कार्यक्रम",
+      "cv.fCohort": "कोहोर्ट",
+      "cv.fDate": "जारी तिथि",
+      "cv.fBy": "जारीकर्ता",
+      "why.title": "PICS से क्यों जुड़ें?",
+      "why.c1t": "शुरुआती लोगों के अनुकूल",
+      "why.c1d": "शिक्षकों, इंजीनियरों, डॉक्टरों, उद्यमियों, छात्रों और नेतृत्वकर्ताओं — सभी के लिए खुला।",
+      "why.c2t": "व्यावहारिक कार्य",
+      "why.c2d": "नीति-उन्मुख गतिविधियाँ जो विचारों को वास्तविक समाधानों में बदलती हैं।",
+      "why.c3t": "समुदाय और प्रमाणपत्र",
+      "why.c3d": "समान सोच वाले लोगों के साथ जुड़ें और नीति-केंद्रित प्रमाणपत्र अर्जित करें।",
+      "ev.title": "आयोजन",
+      "ev.tabAll": "सभी",
+      "ev.tabUpcoming": "आगामी",
+      "ev.tabOngoing": "जारी",
+      "ev.tabCompleted": "पूर्ण",
+      "ev.empty": "इस श्रेणी में अभी कोई आयोजन नहीं है। खुले कोहोर्ट के लिए आगामी देखें।",
+      "ev.c1status": "पंजीकरण खुला है",
+      "ev.c1title": "PICS I – इनसाइट · चतुर्थ कोहोर्ट",
+      "ev.c1date": "11–17 नवंबर 2026",
+      "ev.c1dur": "7 दिन",
+      "ev.c1mode": "ऑनलाइन",
+      "ev.c1desc": "शुरुआती लोगों के लिए सात दिवसीय लोक नीति चुनौती।",
+      "ev.c1cta": "पंजीकरण करें",
+      "ev.c2status": "तिथियाँ घोषित की जाएँगी",
+      "ev.c2title": "PICS II – इंक्वायरी",
+      "ev.c2date": "[तिथियाँ शीघ्र घोषित]",
+      "ev.c2dur": "14 दिन",
+      "ev.c2desc": "PICS I स्नातकों के लिए दूसरा चरण।",
+      "ev.c2cta": "सूचना पाएँ",
+      "upd.title": "ताज़ा अपडेट्स",
+      "upd.c1tag": "घोषणा",
+      "upd.c1t": "चतुर्थ कोहोर्ट आ गया है",
+      "upd.c1d": "PICS इस नवंबर हर पेशे के जिज्ञासु व्यक्तियों के लिए लौट रहा है।",
+      "upd.c2tag": "उपलब्धि",
+      "upd.c2t": "350+ प्रशिक्षित",
+      "upd.c2d": "हमारा समुदाय तीन कोहोर्ट में लगातार बढ़ा है।",
+      "upd.c3tag": "[अपडेट शीर्षक]",
+      "upd.c3t": "[स्थान धारक]",
+      "upd.c3d": "[यहाँ अगली पोस्ट या समाचार जोड़ें।]",
+      "faq.title": "अक्सर पूछे जाने वाले प्रश्न",
+      "faq.q1": "PICS I में कौन शामिल हो सकता है?",
+      "faq.a1": "कोई भी शुरुआती व्यक्ति जो लोक नीति क्षेत्र में प्रवेश करना चाहता है। किसी पूर्व ज्ञान की आवश्यकता नहीं है।",
+      "faq.q2": "इसमें कितना समय लगता है?",
+      "faq.a2": "सात दिन, प्रतिदिन लगभग 60 मिनट की सहभागिता के साथ।",
+      "faq.q3": "क्या मुझे प्रमाणपत्र मिलेगा?",
+      "faq.a3": "हाँ। सफल प्रतिभागियों को GPPRC समापन प्रमाणपत्र प्रदान किया जाता है।",
+      "faq.q4": "PICS I के बाद क्या होता है?",
+      "faq.a4": "स्नातक प्रतिभागी 14-दिवसीय कार्यक्रम PICS II – इंक्वायरी के लिए पात्र हो जाते हैं।",
+      "cta.title": "जिज्ञासा को कार्य में बदलें।",
+      "cta.sub": "चतुर्थ कोहोर्ट से जुड़ें, 11–17 नवंबर 2026।",
+      "cta.btn": "आज ही पंजीकरण करें",
+      "ft.desc": "पॉलिसी इम्पैक्ट चैलेंज सीरीज़। द इंडियन नेटिज़न्स, GPPRC की एक पहल।",
+      "ft.explore": "जानकारी",
+      "ft.support": "सहायता",
+      "ft.connect": "जुड़ें",
+      "ft.linkedin": "लिंक्डइन",
+      "ft.email": "[ईमेल]",
+      "ft.copy": "© 2026 द इंडियन नेटिज़न्स",
+      "pg.search": "कोर्स, वेबिनार, कार्यशाला खोजें",
+      "pg.acct": "मेरा खाता",
+      "pg.cart": "कार्ट",
+      "pg.filters": "फ़िल्टर",
+      "pg.categories": "श्रेणियाँ",
+      "pg.mode": "माध्यम",
+      "pg.online": "ऑनलाइन",
+      "pg.offline": "ऑफ़लाइन",
+      "pg.price": "मूल्य",
+      "pg.to": "से",
+      "pg.discount": "छूट",
+      "pg.disc10": "10% या अधिक",
+      "pg.disc30": "30% या अधिक",
+      "pg.disc50": "50% या अधिक",
+      "pg.duration": "अवधि",
+      "pg.durWeek": "1 सप्ताह से कम",
+      "pg.durMonth": "1 से 4 सप्ताह",
+      "pg.ratings": "रेटिंग",
+      "pg.rate4": "4★ और अधिक",
+      "pg.rate3": "3★ और अधिक",
+      "pg.availability": "उपलब्धता",
+      "pg.seatsOpen": "सीटें उपलब्ध",
+      "pg.clear": "सभी फ़िल्टर हटाएँ",
+      "pg.showFilters": "फ़िल्टर दिखाएँ",
+      "pg.hideFilters": "फ़िल्टर छिपाएँ",
+      "pg.more": "और कार्यक्रम दिखाएँ",
+      "pg.note": "PICS बैकएंड API (/api/events/) से लाइव डेटा। सर्वर के बिना खोलने पर नमूना पूर्वावलोकन दिखता है।",
+      "pg.noteLive": "PICS बैकएंड API (/api/events/) से लाइव कार्यक्रम लोड किए गए।",
+      "pg.all": "सभी",
+      "pg.allPrograms": "सभी कार्यक्रम",
+      "pg.offerZone": "ऑफ़र ज़ोन",
+      "pg.programs": "कार्यक्रम",
+      "pg.sortBy": "क्रमबद्ध करें",
+      "pg.noPrograms": "कोई कार्यक्रम नहीं मिला",
+      "pg.noMatch": "इन फ़िल्टर से कोई कार्यक्रम मेल नहीं खाता।",
+      "pg.min": "न्यूनतम",
+      "pg.free": "निःशुल्क",
+      "pg.new": "नया",
+      "pg.off": "छूट",
+      "pg.noDisc": "कोई छूट नहीं",
+      "pg.add": "कार्ट में जोड़ें",
+      "pg.inCart": "कार्ट में · कार्ट देखें",
+      "pg.closed": "बंद",
+      "pg.regClosed": "पंजीकरण बंद",
+      "pg.regOpen": "पंजीकरण खुला है",
+      "pg.soldOut": "सभी सीटें भरीं",
+      "pg.lastDay": "पंजीकरण का अंतिम दिन",
+      "pg.fewSeats": "कुछ ही सीटें शेष",
+      "pg.best": "सर्वाधिक लोकप्रिय",
+      "cart.title": "आपका कार्ट",
+      "cart.empty": "आपका कार्ट खाली है।",
+      "cart.browse": "कार्यक्रम देखें",
+      "cart.price": "मूल्य",
+      "cart.discount": "छूट",
+      "cart.groupOffer": "समूह ऑफ़र",
+      "cart.total": "कुल राशि",
+      "cart.checkout": "चेकआउट के लिए आगे बढ़ें",
+      "cart.added": "कार्ट में जोड़ा गया",
+      "cart.seat": "सीट",
+      "cart.seats": "सीटें",
+      "co.title": "पंजीकरण पूरा करें",
+      "co.sub": "अपनी सीट(ें) आरक्षित करने के लिए प्रतिभागी विवरण दर्ज करें।",
+      "co.name": "पूरा नाम *",
+      "co.namePh": "जैसे आरव कुलकर्णी",
+      "co.email": "ईमेल पता *",
+      "co.phone": "फ़ोन नंबर *",
+      "co.year": "भूमिका / शैक्षणिक वर्ष",
+      "co.ySelect": "चुनें...",
+      "co.y1": "प्रथम वर्ष छात्र",
+      "co.y2": "द्वितीय वर्ष छात्र",
+      "co.y3": "तृतीय वर्ष छात्र",
+      "co.y4": "चतुर्थ वर्ष छात्र",
+      "co.yWork": "कार्यरत पेशेवर",
+      "co.yOther": "अन्य",
+      "co.college": "कॉलेज / संस्थान",
+      "co.dept": "विभाग / पेशा",
+      "co.city": "शहर",
+      "co.state": "राज्य",
+      "co.opt": "वैकल्पिक",
+      "co.cancel": "कार्ट पर वापस जाएँ",
+      "co.submit": "पंजीकरण की पुष्टि करें",
+      "co.submitting": "सबमिट हो रहा है…",
+      "co.doneTitle": "पंजीकरण सबमिट किया गया",
+      "co.orderRef": "ऑर्डर संदर्भ",
+      "co.doneBtn": "पूर्ण",
+      "toast.lang": "हिन्दी भाषा सक्रिय है।",
+      "toast.notify": "PICS II – इंक्वायरी की तिथियाँ खुलने पर हम आपको सूचित करेंगे।",
+      "toast.linkedin": "इस पूर्वावलोकन में लिंक्डइन लिंक जुड़ा नहीं है।",
+      "toast.email": "इस पूर्वावलोकन में संपर्क ईमेल कॉन्फ़िगर नहीं है।",
+      "toast.account": "इस पूर्वावलोकन में खाता साइन-इन जुड़ा नहीं है।"
+    }
+  };
+
+  var HI_TYPES = { Webinar: "वेबिनार", Workshop: "कार्यशाला", Bootcamp: "बूटकैंप", Dialogue: "संवाद" };
+  var HI_LEVELS = { "Beginner": "शुरुआती", "Advanced": "उन्नत", "Weekend batch": "सप्ताहांत बैच" };
+  var HI_MODES = { Online: "ऑनलाइन", Offline: "ऑफ़लाइन", Hybrid: "हाइब्रिड" };
+  var HI_SORTS = { rel: "प्रासंगिकता", pop: "लोकप्रियता", lh: "मूल्य: कम से अधिक", hl: "मूल्य: अधिक से कम", new: "नवीनतम पहले" };
+  var HI_TITLES = {
+    delim: "भारत में चुनावी परिसीमन पर प्रमाणपत्र मास्टरक्लास",
+    sir: "विशेष गहन पुनरीक्षण (SIR) पर मास्टरक्लास: मतदाता सूची और जनसांख्यिकीय प्रभाव",
+    cip: "समकालीन भारतीय राजनीति पर प्रमाणपत्र मास्टरक्लास",
+    women: "भारतीय राजनीति में महिलाएँ: प्रतिनिधित्व और नेतृत्व पर प्रमाणपत्र मास्टरक्लास"
+  };
+
+  var currentLang = "en";
+  try {
+    var savedLang = localStorage.getItem(LANG_KEY);
+    if (savedLang === "hi" || savedLang === "en") currentLang = savedLang;
+  } catch (e) {}
+
+  function t(key) {
+    var pack = I18N[currentLang] || I18N.en;
+    return (pack[key] != null ? pack[key] : I18N.en[key]) || key;
+  }
+
+  function applyLanguage(lang, showToast) {
+    currentLang = (lang === "hi") ? "hi" : "en";
+    try { localStorage.setItem(LANG_KEY, currentLang); } catch (e) {}
+
+    document.documentElement.lang = currentLang;
+    var isProg = document.body.classList.contains("is-programs");
+    document.title = t(isProg ? "doc.programs" : "doc.home");
+
+    document.querySelectorAll("[data-i18n]").forEach(function (el) {
+      el.textContent = t(el.getAttribute("data-i18n"));
+    });
+    document.querySelectorAll("[data-i18n-html]").forEach(function (el) {
+      el.innerHTML = t(el.getAttribute("data-i18n-html"));
+    });
+    document.querySelectorAll("[data-i18n-placeholder]").forEach(function (el) {
+      el.setAttribute("placeholder", t(el.getAttribute("data-i18n-placeholder")));
+    });
+    document.querySelectorAll("[data-toast-key]").forEach(function (el) {
+      el.setAttribute("data-toast", t(el.getAttribute("data-toast-key")));
+    });
+
+    document.querySelectorAll("[data-lang]").forEach(function (a) {
+      var active = a.getAttribute("data-lang") === currentLang;
+      a.classList.toggle("lang-on", active);
+      if (active) a.setAttribute("aria-current", "true");
+      else a.removeAttribute("aria-current");
+    });
+
+    var stage = document.querySelector("#view-home .stage");
+    if (stage) stage.setAttribute("aria-label", t("hero.cap"));
+
+    var evEmpty = document.querySelector("#view-home #events .ev-empty");
+    if (evEmpty) evEmpty.textContent = t("ev.empty");
+
+    if (typeof window.__picsRefreshPrograms === "function") {
+      window.__picsRefreshPrograms();
+    }
+    if (typeof window.__picsHeroBuild === "function") {
+      setTimeout(window.__picsHeroBuild, 40);
+    }
+    if (showToast) toast(t("toast.lang"));
+  }
+  window.__picsApplyLang = applyLanguage;
 
   function getCookie(name) {
     var m = document.cookie.match(new RegExp("(?:^|; )" + name.replace(/([.*+?^${}()|[\]\\])/g, "\\$1") + "=([^;]*)"));
@@ -71,23 +597,65 @@
     function setNavActive(hashOrId) {
       var links = homeEl.querySelectorAll("#nb-menu a");
       links.forEach(function (a) {
-        var href = a.getAttribute("href");
-        var isMatch = (hashOrId === "home" && href === "#/") ||
-          (href === "#" + hashOrId);
+        var navId = a.getAttribute("data-nav");
+        var isMatch = navId === hashOrId;
         a.classList.toggle("on", isMatch);
         if (isMatch) a.setAttribute("aria-current", "page");
         else a.removeAttribute("aria-current");
       });
     }
 
+    /* Scroll-spy: updates header highlight automatically as user scrolls */
+    var SPY_SECTIONS = [
+      { id: "main", nav: "home" },
+      { id: "about", nav: "about" },
+      { id: "levels", nav: "levels" },
+      { id: "verify", nav: "levels" },
+      { id: "why", nav: "levels" },
+      { id: "events", nav: "events" },
+      { id: "updates", nav: "updates" },
+      { id: "faq", nav: "faq" }
+    ];
+    var spyTicking = false;
+    function updateScrollSpy() {
+      spyTicking = false;
+      if (homeEl.hidden) return;
+      var navBar = homeEl.querySelector(".nb");
+      var offset = (navBar ? navBar.getBoundingClientRect().height : 56) + 90;
+      var scrollY = window.scrollY || window.pageYOffset || 0;
+      var docH = document.documentElement.scrollHeight;
+      var winH = window.innerHeight;
+
+      if (scrollY + winH >= docH - 60) {
+        setNavActive("faq");
+        return;
+      }
+
+      var activeNav = "home";
+      for (var i = 0; i < SPY_SECTIONS.length; i++) {
+        var el = document.getElementById(SPY_SECTIONS[i].id);
+        if (!el) continue;
+        var rect = el.getBoundingClientRect();
+        if (rect.top <= offset) {
+          activeNav = SPY_SECTIONS[i].nav;
+        }
+      }
+      setNavActive(activeNav);
+    }
+
+    window.addEventListener("scroll", function () {
+      if (!spyTicking) {
+        spyTicking = true;
+        requestAnimationFrame(updateScrollSpy);
+      }
+    }, { passive: true });
+
     function setActiveView(view, scrollTargetId) {
       var isProg = (view === "programs");
       homeEl.hidden = isProg;
       progEl.hidden = !isProg;
       document.body.classList.toggle("is-programs", isProg);
-      document.title = isProg
-        ? "Programs | PICS Political Awareness Bootcamp"
-        : "PICS Home | Policy Impact Challenge Series";
+      document.title = t(isProg ? "doc.programs" : "doc.home");
 
       closeMobileMenu();
       if (!isProg) closeCartIfOpen();
@@ -150,7 +718,7 @@
         if (!empty) {
           empty = document.createElement("div");
           empty.className = "ev-empty";
-          empty.textContent = "No events in this category right now. Check Upcoming for open cohorts.";
+          empty.textContent = t("ev.empty");
           evGrid.appendChild(empty);
         }
       } else if (empty) {
@@ -185,10 +753,7 @@
       var langLink = e.target.closest("[data-lang]");
       if (langLink) {
         e.preventDefault();
-        var lang = langLink.getAttribute("data-lang");
-        toast(lang === "hi"
-          ? "Hindi translation isn’t loaded in this preview."
-          : "Showing English.");
+        applyLanguage(langLink.getAttribute("data-lang"), true);
         return;
       }
 
@@ -207,17 +772,6 @@
         if (nh.charAt(0) === "#" && nh.indexOf("#/") !== 0) {
           setNavActive(nh.slice(1));
         }
-        return;
-      }
-
-      var szBtn = e.target.closest("[data-sz]");
-      if (szBtn) {
-        var scale = parseFloat(szBtn.getAttribute("data-sz")) || 1;
-        homeEl.style.fontSize = (scale * 100) + "%";
-        homeEl.querySelectorAll("[data-sz]").forEach(function (b) {
-          b.setAttribute("aria-pressed", String(b === szBtn));
-        });
-        toast(scale < 1 ? "Text size: Smaller" : scale > 1 ? "Text size: Larger" : "Text size: Default");
         return;
       }
 
@@ -240,6 +794,7 @@
 
     window.addEventListener("hashchange", handleHash);
     handleHash();
+    setTimeout(updateScrollSpy, 60);
   })();
 
   /* ===== 3. HERO ROTATING WORD SYNC ===== */
@@ -319,31 +874,27 @@
     }
   })();
 
-  /* ===== 4. FLIP CARDS (HOVER / TAP / 4s AUTO FLIP-BACK) ===== */
+  /* ===== 4. FLIP CARDS (STAY FLIPPED ON HOVER + CLICKABLE CTA) ===== */
   (function initFlipCards() {
-    var timers = new WeakMap();
+    var canHover = window.matchMedia && matchMedia("(hover: hover) and (pointer: fine)").matches;
+    var cards = document.querySelectorAll("#view-home #levels .fl");
 
-    function triggerFlip(card) {
-      if (!card) return;
-      card.classList.add("flipped");
-      var prev = timers.get(card);
-      if (prev) clearTimeout(prev);
-      timers.set(card, setTimeout(function () {
-        card.classList.remove("flipped");
-        timers.delete(card);
-      }, 4000));
+    function setFlipped(card, isFlipped) {
+      card.classList.toggle("flipped", isFlipped);
+      var ff = card.querySelector(".ff");
+      var fb = card.querySelector(".fb");
+      if (ff) ff.setAttribute("aria-hidden", String(isFlipped));
+      if (fb) fb.setAttribute("aria-hidden", String(!isFlipped));
     }
 
-    var cards = document.querySelectorAll("#view-home #levels .fl");
     cards.forEach(function (card) {
-      card.addEventListener("mouseenter", function () { triggerFlip(card); });
-      card.addEventListener("touchstart", function (e) {
-        if (e.target.closest("a, button")) return;
-        triggerFlip(card);
-      }, { passive: true });
+      if (canHover) {
+        card.addEventListener("mouseenter", function () { setFlipped(card, true); });
+        card.addEventListener("mouseleave", function () { setFlipped(card, false); });
+      }
       card.addEventListener("click", function (e) {
         if (e.target.closest("a, button")) return;
-        triggerFlip(card);
+        setFlipped(card, !card.classList.contains("flipped"));
       });
     });
   })();
@@ -397,31 +948,31 @@
       var id = (input.value || "").trim().toUpperCase();
 
       if (!id) {
-        out.innerHTML = '<div class="cv-no"><strong>Enter a certificate ID</strong>Type the ID printed on the certificate, then press Verify.</div>';
+        out.innerHTML = '<div class="cv-no"><strong>' + esc(t("cv.emptyTitle")) + '</strong>' + esc(t("cv.emptyDesc")) + '</div>';
         return;
       }
 
-      out.innerHTML = '<div class="cv-no cv-checking">Checking…</div>';
+      out.innerHTML = '<div class="cv-no cv-checking">' + esc(t("cv.checking")) + '</div>';
       lookup(id)
         .then(function (r) {
           if (!r) {
-            out.innerHTML = '<div class="cv-no"><strong>No certificate found</strong>We couldn’t find a certificate with the ID “' + esc(id) + '”. Check the ID and try again.</div>';
+            out.innerHTML = '<div class="cv-no"><strong>' + esc(t("cv.noTitle")) + '</strong>' + esc(t("cv.noDesc")) + '</div>';
             return;
           }
           if (r.valid === false || r.status === "revoked") {
-            out.innerHTML = '<div class="cv-no"><strong>Certificate revoked</strong>The certificate “' + esc(r.certificate_id || id) + '” has been revoked and is no longer valid.</div>';
+            out.innerHTML = '<div class="cv-no"><strong>' + esc(t("cv.revTitle")) + '</strong>“' + esc(r.certificate_id || id) + '” ' + esc(t("cv.revDesc")) + '</div>';
             return;
           }
-          out.innerHTML = '<div class="cv-ok"><strong>&#10003; Certificate verified</strong><dl>' +
-            '<dt>Certificate ID</dt><dd>' + esc(r.certificate_id || id) + '</dd>' +
-            '<dt>Participant</dt><dd>' + esc(r.name) + '</dd>' +
-            '<dt>Programme</dt><dd>' + esc(r.programme) + '</dd>' +
-            '<dt>Cohort</dt><dd>' + esc(r.cohort) + '</dd>' +
-            (r.issued_date ? '<dt>Issued on</dt><dd>' + esc(r.issued_date) + '</dd>' : '') +
-            '<dt>Issued by</dt><dd>' + esc(r.issued_by || "GPPRC, The Indian Netizens") + '</dd></dl></div>';
+          out.innerHTML = '<div class="cv-ok"><strong>&#10003; ' + esc(t("cv.okTitle")) + '</strong><dl>' +
+            '<dt>' + esc(t("cv.fId")) + '</dt><dd>' + esc(r.certificate_id || id) + '</dd>' +
+            '<dt>' + esc(t("cv.fName")) + '</dt><dd>' + esc(r.name) + '</dd>' +
+            '<dt>' + esc(t("cv.fProg")) + '</dt><dd>' + esc(r.programme) + '</dd>' +
+            '<dt>' + esc(t("cv.fCohort")) + '</dt><dd>' + esc(r.cohort) + '</dd>' +
+            (r.issued_date ? '<dt>' + esc(t("cv.fDate")) + '</dt><dd>' + esc(r.issued_date) + '</dd>' : '') +
+            '<dt>' + esc(t("cv.fBy")) + '</dt><dd>' + esc(r.issued_by || "GPPRC, The Indian Netizens") + '</dd></dl></div>';
         })
         .catch(function () {
-          out.innerHTML = '<div class="cv-no"><strong>Verification unavailable</strong>Could not reach the verification server. Please try again shortly.</div>';
+          out.innerHTML = '<div class="cv-no"><strong>' + esc(t("cv.errTitle")) + '</strong>' + esc(t("cv.errDesc")) + '</div>';
         });
     });
   })();
@@ -519,7 +1070,13 @@
 
     var finalPrice = function (p) { return Math.max(0, Math.round(p.mrp * (1 - p.off / 100))); };
     var day = function (s) { var parts = s.split("-").map(Number); return new Date(parts[0], parts[1] - 1, parts[2]); };
-    var shortDate = function (s) { return day(s).toLocaleDateString("en-IN", { day: "numeric", month: "short" }); };
+    var shortDate = function (s) {
+      return day(s).toLocaleDateString(currentLang === "hi" ? "hi-IN" : "en-IN", { day: "numeric", month: "short" });
+    };
+    var pTitle = function (p) { return (currentLang === "hi" && HI_TITLES[p.id]) ? HI_TITLES[p.id] : p.title; };
+    var pType = function (type) { return currentLang === "hi" ? (HI_TYPES[type] || TAB_LABEL[type] || type) : (TAB_LABEL[type] || type); };
+    var pLevel = function (lvl) { return currentLang === "hi" ? (HI_LEVELS[lvl] || lvl) : lvl; };
+    var pMode = function (mode) { return currentLang === "hi" ? (HI_MODES[mode] || mode) : mode; };
     var rupee = function (n) { return "₹" + n.toLocaleString("en-IN"); };
     var byId = function (id) { return PROGRAMS.find(function (p) { return p.id === id; }); };
     var maxSeats = function (p) { return Math.min(p.seatsLeft != null ? p.seatsLeft : 10, 10); };
@@ -535,21 +1092,21 @@
 
     function regState(p) {
       if (usingLiveApi) {
-        if (p.seatsLeft === 0) return { k: "closed", t: "Sold out" };
-        if (!p.isOpen) return { k: "closed", t: "Registration closed" };
+        if (p.seatsLeft === 0) return { k: "closed", t: t("pg.soldOut") };
+        if (!p.isOpen) return { k: "closed", t: t("pg.regClosed") };
         var endLive = day(p.deadline);
         if (new Date().toDateString() === endLive.toDateString()) {
-          return { k: "last", t: "Last day to register" };
+          return { k: "last", t: t("pg.lastDay") };
         }
-        return { k: "open", t: "Register by " + shortDate(p.deadline) };
+        return { k: "open", t: (currentLang === "hi" ? "पंजीकरण अंतिम तिथि: " : "Register by ") + shortDate(p.deadline) };
       }
-      if (FALLBACK_OPEN_ALL) return { k: "open", t: "Registration open" };
+      if (FALLBACK_OPEN_ALL) return { k: "open", t: t("pg.regOpen") };
       var end = day(p.deadline);
       end.setHours(23, 59, 59);
       var now = new Date();
-      if (now > end) return { k: "closed", t: "Registration closed" };
-      if (now.toDateString() === day(p.deadline).toDateString()) return { k: "last", t: "Last day to register" };
-      return { k: "open", t: "Register by " + shortDate(p.deadline) };
+      if (now > end) return { k: "closed", t: t("pg.regClosed") };
+      if (now.toDateString() === day(p.deadline).toDateString()) return { k: "last", t: t("pg.lastDay") };
+      return { k: "open", t: (currentLang === "hi" ? "पंजीकरण अंतिम तिथि: " : "Register by ") + shortDate(p.deadline) };
     }
 
     function mapApiEvent(ev, idx) {
@@ -603,7 +1160,7 @@
           renderBadge();
           draw();
           var note = document.getElementById("catalog-note");
-          if (note) note.textContent = "Live programs loaded from the PICS backend API (/api/events/).";
+          if (note) note.textContent = t("pg.noteLive");
         })
         .catch(function () {
           // Keep fallback sample PROGRAMS quietly if API is unavailable
@@ -661,35 +1218,40 @@
     }
 
     function addBtn(p, s) {
-      if (s.k === "closed") return '<button type="button" class="add" disabled>Registration closed</button>';
-      if (cart[p.id]) return '<button type="button" class="add in" data-opencart>&#10003; In cart &middot; View cart</button>';
-      return '<button type="button" class="add" data-add="' + p.id + '">Add to cart</button>';
+      if (s.k === "closed") return '<button type="button" class="add" disabled>' + esc(t("pg.regClosed")) + '</button>';
+      if (cart[p.id]) return '<button type="button" class="add in" data-opencart>&#10003; ' + esc(t("pg.inCart")) + '</button>';
+      return '<button type="button" class="add" data-add="' + p.id + '">' + esc(t("pg.add")) + '</button>';
     }
 
     function cardHTML(p) {
       var s = regState(p);
       var f = finalPrice(p);
-      var badge = s.k === "closed" ? '<span class="badge b-closed">Closed</span>'
-        : (p.seatsLeft != null && p.seatsLeft <= 10) ? '<span class="badge b-few">Few seats left</span>'
-        : p.bestseller ? '<span class="badge b-best">Bestseller</span>' : "";
+      var badge = s.k === "closed" ? '<span class="badge b-closed">' + esc(t("pg.closed")) + '</span>'
+        : (p.seatsLeft != null && p.seatsLeft <= 10) ? '<span class="badge b-few">' + esc(t("pg.fewSeats")) + '</span>'
+        : p.bestseller ? '<span class="badge b-best">' + esc(t("pg.best")) + '</span>' : "";
       var rating = p.rating
         ? '<span class="pill">' + p.rating.toFixed(1) + ' &#9733;</span><span>(' + p.ratingCount + ')</span>'
-        : '<span>New</span>';
+        : '<span>' + esc(t("pg.new")) + '</span>';
       var price = f === 0
-        ? '<span class="fin free">Free</span>'
+        ? '<span class="fin free">' + esc(t("pg.free")) + '</span>'
         : '<span class="fin">' + rupee(f) + '</span>' + (p.off
-          ? '<span class="mrp">' + rupee(p.mrp) + '</span><span class="off">' + p.off + '% off</span>'
-          : '<span class="nodisc">No discount</span>');
-      var grp = p.group ? '<span class="grp">Group of ' + p.group.n + ': extra ' + rupee(p.group.extra) + ' off</span>' : "";
+          ? '<span class="mrp">' + rupee(p.mrp) + '</span><span class="off">' + p.off + '% ' + esc(t("pg.off")) + '</span>'
+          : '<span class="nodisc">' + esc(t("pg.noDisc")) + '</span>');
+      var grp = p.group
+        ? '<span class="grp">' + (currentLang === "hi"
+          ? p.group.n + ' के समूह पर अतिरिक्त ' + rupee(p.group.extra) + ' छूट'
+          : 'Group of ' + p.group.n + ': extra ' + rupee(p.group.extra) + ' off') + '</span>'
+        : "";
       var saved = wish.has(p.id);
+      var title = pTitle(p);
 
       return '<div class="card" data-card="' + p.id + '">' +
-        '<button type="button" class="heart" data-wish="' + p.id + '" aria-pressed="' + saved + '" aria-label="Save ' + p.title + '">' + (saved ? "&#9829;" : "&#9825;") + '</button>' +
+        '<button type="button" class="heart" data-wish="' + p.id + '" aria-pressed="' + saved + '" aria-label="Save ' + esc(title) + '">' + (saved ? "&#9829;" : "&#9825;") + '</button>' +
         '<a href="' + p.url + '">' +
-        '<div class="ph"><img src="' + p.img + '" alt="' + p.title + '" loading="lazy">' + badge + (p.partner ? '<span class="partner">' + p.partner + '</span>' : "") + '</div>' +
-        '<h3>' + p.title + '</h3>' +
-        '<div class="meta">' + shortDate(p.date) + ', ' + p.time + ' &middot; ' + p.mode + '</div>' +
-        '<div class="meta ' + (s.k === "closed" ? "shut" : s.k === "last" ? "warn" : "") + '">' + s.t + '</div>' +
+        '<div class="ph"><img src="' + p.img + '" alt="' + esc(title) + '" loading="lazy">' + badge + (p.partner ? '<span class="partner">' + esc(p.partner) + '</span>' : "") + '</div>' +
+        '<h3>' + esc(title) + '</h3>' +
+        '<div class="meta">' + shortDate(p.date) + ', ' + p.time + ' &middot; ' + esc(pMode(p.mode)) + '</div>' +
+        '<div class="meta ' + (s.k === "closed" ? "shut" : s.k === "last" ? "warn" : "") + '">' + esc(s.t) + '</div>' +
         '<div class="rate">' + rating + '</div>' +
         '<div class="price">' + price + '</div>' + grp +
         '</a>' + addBtn(p, s) +
@@ -697,37 +1259,48 @@
     }
 
     function draw() {
-      var typeBtns = [["", "All"]].concat(TYPES.map(function (t) { return [t, TAB_LABEL[t]]; }), [["Offer", "Offer Zone"]]);
+      var typeBtns = [["", t("pg.all")]].concat(TYPES.map(function (tp) { return [tp, pType(tp)]; }), [["Offer", t("pg.offerZone")]]);
       $("#tabs").innerHTML = typeBtns.map(function (pair) {
-        return '<button type="button" data-type="' + pair[0] + '" class="' + (pair[0] === "Offer" ? "offer" : "") + '" aria-pressed="' + (st.type === pair[0]) + '">' + pair[1] + '</button>';
+        return '<button type="button" data-type="' + pair[0] + '" class="' + (pair[0] === "Offer" ? "offer" : "") + '" aria-pressed="' + (st.type === pair[0]) + '">' + esc(pair[1]) + '</button>';
       }).join("");
 
       var levels = Array.from(new Set(PROGRAMS.filter(function (p) { return p.type === st.type; }).map(function (p) { return p.level; })));
-      $("#tree").innerHTML = '<button type="button" data-type="" aria-pressed="' + (!st.type) + '">' + (st.type ? "&#8249; " : "") + 'All programs</button>' +
+      $("#tree").innerHTML = '<button type="button" data-type="" aria-pressed="' + (!st.type) + '">' + (st.type ? "&#8249; " : "") + esc(t("pg.allPrograms")) + '</button>' +
         ((st.type && st.type !== "Offer")
-          ? '<button type="button" data-type="' + st.type + '" data-level="" aria-pressed="' + (!st.level) + '">&#8964; ' + TAB_LABEL[st.type] + '</button>' +
-            levels.map(function (l) { return '<button type="button" class="sub" data-type="' + st.type + '" data-level="' + l + '" aria-pressed="' + (st.level === l) + '">' + l + '</button>'; }).join("")
-          : TYPES.map(function (t) { return '<button type="button" class="sub" data-type="' + t + '" data-level="">' + TAB_LABEL[t] + '</button>'; }).join(""));
+          ? '<button type="button" data-type="' + st.type + '" data-level="" aria-pressed="' + (!st.level) + '">&#8964; ' + esc(pType(st.type)) + '</button>' +
+            levels.map(function (l) { return '<button type="button" class="sub" data-type="' + st.type + '" data-level="' + l + '" aria-pressed="' + (st.level === l) + '">' + esc(pLevel(l)) + '</button>'; }).join("")
+          : TYPES.map(function (tp) { return '<button type="button" class="sub" data-type="' + tp + '" data-level="">' + esc(pType(tp)) + '</button>'; }).join(""));
 
-      $("#sort").innerHTML = '<b>Sort By</b>' + SORTS.map(function (pair) {
-        return '<button type="button" data-sort="' + pair[0] + '" aria-pressed="' + (st.sort === pair[0]) + '">' + pair[1] + '</button>';
+      $("#sort").innerHTML = '<b>' + esc(t("pg.sortBy")) + '</b>' + SORTS.map(function (pair) {
+        var lbl = currentLang === "hi" ? (HI_SORTS[pair[0]] || pair[1]) : pair[1];
+        return '<button type="button" data-sort="' + pair[0] + '" aria-pressed="' + (st.sort === pair[0]) + '">' + esc(lbl) + '</button>';
       }).join("");
 
-      $("#crumb").innerHTML = '<a href="#/" data-route="home">Home</a> &rsaquo; Programs' +
-        ((st.type && st.type !== "Offer") ? " &rsaquo; " + TAB_LABEL[st.type] : st.type ? " &rsaquo; Offer Zone" : "");
+      $("#crumb").innerHTML = '<a href="#/" data-route="home">' + esc(t("nav.home")) + '</a> &rsaquo; ' + esc(t("pg.programs")) +
+        ((st.type && st.type !== "Offer") ? " &rsaquo; " + esc(pType(st.type)) : st.type ? " &rsaquo; " + esc(t("pg.offerZone")) : "");
 
       var r = results();
       var shown = r.slice(0, st.shown);
-      $("#count").textContent = r.length ? "Showing 1 – " + shown.length + " of " + r.length + " programs" : "No programs found";
+      $("#count").textContent = r.length
+        ? (currentLang === "hi"
+          ? r.length + " में से 1 – " + shown.length + " कार्यक्रम दिख रहे हैं"
+          : "Showing 1 – " + shown.length + " of " + r.length + " programs")
+        : t("pg.noPrograms");
       $("#grid").innerHTML = r.length
         ? shown.map(cardHTML).join("")
-        : '<div class="empty">No programs match these filters.<br><button type="button" class="link" data-reset>Clear all filters</button></div>';
+        : '<div class="empty">' + esc(t("pg.noMatch")) + '<br><button type="button" class="link" data-reset>' + esc(t("pg.clear")) + '</button></div>';
       $("#more").hidden = r.length <= shown.length;
+      var fbtn = $("#fbtn");
+      if (fbtn) fbtn.textContent = $("#side").classList.contains("open") ? t("pg.hideFilters") : t("pg.showFilters");
     }
 
     function setupPrices() {
-      $("#pmin").innerHTML = PRICES.map(function (v) { return '<option value="' + v + '">' + (v ? rupee(v) : "Min") + '</option>'; }).join("");
-      $("#pmax").innerHTML = PRICES.slice(1).map(function (v) { return '<option value="' + v + '">' + rupee(v) + '</option>'; }).join("") + '<option value="Infinity" selected>' + rupee(600) + '+</option>';
+      var prevMin = $("#pmin").value || "0";
+      var prevMax = $("#pmax").value || "Infinity";
+      $("#pmin").innerHTML = PRICES.map(function (v) { return '<option value="' + v + '">' + (v ? rupee(v) : t("pg.min")) + '</option>'; }).join("");
+      $("#pmax").innerHTML = PRICES.slice(1).map(function (v) { return '<option value="' + v + '">' + rupee(v) + '</option>'; }).join("") + '<option value="Infinity">' + rupee(600) + '+</option>';
+      $("#pmin").value = prevMin;
+      $("#pmax").value = prevMax;
     }
 
     function syncFilters() {
@@ -782,39 +1355,42 @@
     function renderCart() {
       var L = lines();
       var T = totals();
-      $("#dn").textContent = T.count ? "(" + T.count + " " + (T.count === 1 ? "seat" : "seats") + ")" : "";
+      var seatWord = T.count === 1 ? t("cart.seat") : t("cart.seats");
+      $("#dn").textContent = T.count ? "(" + T.count + " " + seatWord + ")" : "";
       if (!L.length) {
         $("#dbody").innerHTML = '<div class="cempty">' +
           '<svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#6B7896" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>' +
-          'Your cart is empty.<br><button type="button" class="link" data-close>Browse programs</button></div>';
+          esc(t("cart.empty")) + '<br><button type="button" class="link" data-close>' + esc(t("cart.browse")) + '</button></div>';
         $("#dfoot").innerHTML = "";
         return;
       }
 
       $("#dbody").innerHTML = '<ul class="cl">' + L.map(function (l) {
         var p = l.p, q = l.q, u = l.u, g = l.g;
+        var title = pTitle(p);
+        var sw = q === 1 ? t("cart.seat") : t("cart.seats");
         return '<li class="ci"><img src="' + p.img + '" alt="">' +
-          '<div class="cinfo"><b class="t">' + p.title + '</b>' +
-          '<span class="meta">' + shortDate(p.date) + ', ' + p.time + ' &middot; ' + p.mode + '</span>' +
-          '<span class="cp"><b>' + (u ? rupee(u) : "Free") + '</b>' + (p.off ? '<s>' + rupee(p.mrp) + '</s><i>' + p.off + '% off</i>' : "") + '</span>' +
+          '<div class="cinfo"><b class="t">' + esc(title) + '</b>' +
+          '<span class="meta">' + shortDate(p.date) + ', ' + p.time + ' &middot; ' + esc(pMode(p.mode)) + '</span>' +
+          '<span class="cp"><b>' + (u ? rupee(u) : esc(t("pg.free"))) + '</b>' + (p.off ? '<s>' + rupee(p.mrp) + '</s><i>' + p.off + '% ' + esc(t("pg.off")) + '</i>' : "") + '</span>' +
           '<div class="qty">' +
           '<button type="button" data-dec="' + p.id + '" aria-label="Fewer seats" ' + (q <= 1 ? "disabled" : "") + '>&minus;</button>' +
           '<span aria-live="polite">' + q + '</span>' +
           '<button type="button" data-inc="' + p.id + '" aria-label="More seats" ' + (q >= maxSeats(p) ? "disabled" : "") + '>+</button>' +
-          '<span class="meta">' + (q === 1 ? "seat" : "seats") + '</span></div>' +
-          (g ? '<span class="grp">Group offer applied: &minus;' + rupee(g) + '</span>'
-            : p.group ? '<span class="meta">Book ' + p.group.n + ' seats to save ' + rupee(p.group.extra) + ' each</span>' : "") +
+          '<span class="meta">' + esc(sw) + '</span></div>' +
+          (g ? '<span class="grp">' + (currentLang === "hi" ? 'समूह ऑफ़र लागू: &minus;' + rupee(g) : 'Group offer applied: &minus;' + rupee(g)) + '</span>'
+            : p.group ? '<span class="meta">' + (currentLang === "hi" ? p.group.n + ' सीटें बुक कर प्रत्येक पर ' + rupee(p.group.extra) + ' बचाएँ' : 'Book ' + p.group.n + ' seats to save ' + rupee(p.group.extra) + ' each') + '</span>' : "") +
           '</div>' +
-          '<button type="button" class="rm" data-rm="' + p.id + '" aria-label="Remove ' + p.title + '">&#10005;</button></li>';
+          '<button type="button" class="rm" data-rm="' + p.id + '" aria-label="Remove ' + esc(title) + '">&#10005;</button></li>';
       }).join("") + '</ul>';
 
       var save = T.disc + T.grp;
-      $("#dfoot").innerHTML = '<div class="row"><span>Price (' + T.count + ' ' + (T.count === 1 ? "seat" : "seats") + ')</span><span>' + rupee(T.mrp) + '</span></div>' +
-        '<div class="row g"><span>Discount</span><span>&minus;' + rupee(T.disc) + '</span></div>' +
-        (T.grp ? '<div class="row g"><span>Group offer</span><span>&minus;' + rupee(T.grp) + '</span></div>' : "") +
-        '<div class="row tot"><span>Total amount</span><span>' + (T.total ? rupee(T.total) : "Free") + '</span></div>' +
-        (save ? '<div class="sv">You will save ' + rupee(save) + ' on this order</div>' : '<div style="height:12px"></div>') +
-        '<button type="button" class="go" data-checkout>Proceed to checkout</button>';
+      $("#dfoot").innerHTML = '<div class="row"><span>' + esc(t("cart.price")) + ' (' + T.count + ' ' + esc(seatWord) + ')</span><span>' + rupee(T.mrp) + '</span></div>' +
+        '<div class="row g"><span>' + esc(t("cart.discount")) + '</span><span>&minus;' + rupee(T.disc) + '</span></div>' +
+        (T.grp ? '<div class="row g"><span>' + esc(t("cart.groupOffer")) + '</span><span>&minus;' + rupee(T.grp) + '</span></div>' : "") +
+        '<div class="row tot"><span>' + esc(t("cart.total")) + '</span><span>' + (T.total ? rupee(T.total) : esc(t("pg.free"))) + '</span></div>' +
+        (save ? '<div class="sv">' + (currentLang === "hi" ? 'इस ऑर्डर पर आप ' + rupee(save) + ' बचाएँगे' : 'You will save ' + rupee(save) + ' on this order') + '</div>' : '<div style="height:12px"></div>') +
+        '<button type="button" class="go" data-checkout>' + esc(t("cart.checkout")) + '</button>';
     }
 
     function cartChanged() {
@@ -851,7 +1427,7 @@
       draw();
       if (reduceMotion || !r || !img.animate) {
         renderBadge();
-        toast("Added to cart");
+        toast(t("cart.added"));
         return;
       }
       flyToBag(p, r).then(function () {
@@ -870,8 +1446,8 @@
       w.innerHTML = '<svg class="bb" width="140" height="170" viewBox="0 0 140 170" aria-hidden="true">' +
         '<path d="M46 62C46 12 94 12 94 62" fill="none" stroke="#0B1F4D" stroke-width="7" stroke-linecap="round"/>' +
         '<rect x="10" y="52" width="120" height="112" rx="14" fill="#06122E"/></svg>' +
-        '<img class="bt" src="' + p.img + '" alt=""><div class="bf">PICS</div><div class="bl">Added to cart<small></small></div>';
-      w.querySelector("small").textContent = p.title;
+        '<img class="bt" src="' + p.img + '" alt=""><div class="bf">PICS</div><div class="bl">' + esc(t("cart.added")) + '<small></small></div>';
+      w.querySelector("small").textContent = pTitle(p);
       document.body.appendChild(w);
 
       var wr = w.getBoundingClientRect();
@@ -927,12 +1503,14 @@
       coForm.hidden = false;
       coSummary.hidden = false;
       coSubmit.disabled = false;
-      coSubmit.textContent = T.total ? "Confirm (" + rupee(T.total) + ")" : "Confirm free registration";
+      coSubmit.textContent = T.total
+        ? (currentLang === "hi" ? "पुष्टि करें (" + rupee(T.total) + ")" : "Confirm (" + rupee(T.total) + ")")
+        : (currentLang === "hi" ? "निःशुल्क पंजीकरण की पुष्टि करें" : "Confirm free registration");
 
       coSummary.innerHTML = L.map(function (l) {
-        return '<div class="co-sum-row"><span>' + esc(l.p.title) + ' &times; ' + l.q + '</span><strong>' + (l.total ? rupee(l.total) : "Free") + '</strong></div>';
+        return '<div class="co-sum-row"><span>' + esc(pTitle(l.p)) + ' &times; ' + l.q + '</span><strong>' + (l.total ? rupee(l.total) : esc(t("pg.free"))) + '</strong></div>';
       }).join("") +
-        '<div class="co-sum-row co-sum-tot"><span>Total (' + T.count + ' ' + (T.count === 1 ? "seat" : "seats") + ')</span><span>' + (T.total ? rupee(T.total) : "Free") + '</span></div>';
+        '<div class="co-sum-row co-sum-tot"><span>' + esc(t("cart.total")) + ' (' + T.count + ' ' + esc(T.count === 1 ? t("cart.seat") : t("cart.seats")) + ')</span><span>' + (T.total ? rupee(T.total) : esc(t("pg.free"))) + '</span></div>';
 
       coOv.hidden = false;
       coModal.hidden = false;
@@ -1005,7 +1583,7 @@
         }
 
         coSubmit.disabled = true;
-        coSubmit.textContent = "Submitting…";
+        coSubmit.textContent = t("co.submitting");
 
         fetch(API_BASE + "/api/registrations/checkout/", {
           method: "POST",
@@ -1038,22 +1616,27 @@
             coDone.hidden = false;
             coDone.innerHTML =
               '<div class="co-done-box">' +
-              '<h3>&#10003; Registration submitted</h3>' +
-              '<div class="co-ref">Order Ref: ' + esc(data.order_ref) + '</div>' +
-              '<p>Thank you, <strong>' + esc(data.participant_name) + '</strong> (' + esc(data.participant_email) + ').</p>' +
+              '<h3>&#10003; ' + esc(t("co.doneTitle")) + '</h3>' +
+              '<div class="co-ref">' + esc(t("co.orderRef")) + ': ' + esc(data.order_ref) + '</div>' +
+              '<p>' + (currentLang === "hi" ? 'धन्यवाद, ' : 'Thank you, ') + '<strong>' + esc(data.participant_name) + '</strong> (' + esc(data.participant_email) + ').</p>' +
               '<ul class="co-done-list">' +
               (data.registrations || []).map(function (r) {
-                return '<li>' + esc(r.event_title) + ' &mdash; ' + r.seats + ' ' + (r.seats === 1 ? "seat" : "seats") + ' (' + (r.line_total ? rupee(r.line_total) : "Free") + ', ' + esc(r.status) + ')</li>';
+                var sw = r.seats === 1 ? t("cart.seat") : t("cart.seats");
+                return '<li>' + esc(r.event_title) + ' &mdash; ' + r.seats + ' ' + esc(sw) + ' (' + (r.line_total ? rupee(r.line_total) : esc(t("pg.free"))) + ', ' + esc(r.status) + ')</li>';
               }).join("") +
               '</ul>' +
-              '<p><strong>Total: ' + (data.total_amount ? rupee(data.total_amount) : "Free") + '</strong>' +
-              (data.total_savings ? ' &middot; You saved ' + rupee(data.total_savings) : '') + '</p>' +
+              '<p><strong>' + esc(t("cart.total")) + ': ' + (data.total_amount ? rupee(data.total_amount) : esc(t("pg.free"))) + '</strong>' +
+              (data.total_savings ? ' &middot; ' + (currentLang === "hi" ? 'बचत ' : 'You saved ') + rupee(data.total_savings) : '') + '</p>' +
               '<p class="co-done-note">' +
               (data.payment_required
-                ? 'Payment gateway integration is pending — your seat request is saved as pending payment.'
-                : 'No payment required — your registration is confirmed.') +
+                ? (currentLang === "hi"
+                  ? 'भुगतान गेटवे एकीकरण लंबित है — आपका सीट अनुरोध लंबित भुगतान के रूप में सहेजा गया है।'
+                  : 'Payment gateway integration is pending — your seat request is saved as pending payment.')
+                : (currentLang === "hi"
+                  ? 'कोई भुगतान आवश्यक नहीं — आपका पंजीकरण पक्का हो गया है।'
+                  : 'No payment required — your registration is confirmed.')) +
               '</p>' +
-              '<button type="button" class="go" id="co-finish">Done</button>' +
+              '<button type="button" class="go" id="co-finish">' + esc(t("co.doneBtn")) + '</button>' +
               '</div>';
 
             document.getElementById("co-finish").addEventListener("click", function () {
@@ -1106,7 +1689,7 @@
       if (b.id === "fbtn") {
         var isOpen = $("#side").classList.toggle("open");
         b.setAttribute("aria-expanded", String(isOpen));
-        b.textContent = isOpen ? "Hide filters" : "Show filters";
+        b.textContent = isOpen ? t("pg.hideFilters") : t("pg.showFilters");
         return;
       }
       if (d.inc && cart[d.inc] < maxSeats(byId(d.inc))) { cart[d.inc]++; cartChanged(); return; }
@@ -1139,10 +1722,17 @@
       }
     });
 
+    window.__picsRefreshPrograms = function () {
+      setupPrices();
+      draw();
+      renderCart();
+    };
+
     loadCart();
     renderBadge();
     setupPrices();
     draw();
+    applyLanguage(currentLang, false);
     loadLiveEvents();
   })();
 })();
