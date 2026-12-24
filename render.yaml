@@ -1,0 +1,29 @@
+databases:
+  - name: pics-db
+    plan: free
+    databaseName: pics_database
+    user: pics_user
+
+services:
+  - type: web
+    name: pics-official-website
+    runtime: python
+    plan: free
+    rootDir: Integration
+    buildCommand: bash build.sh
+    startCommand: gunicorn config.wsgi:application --bind 0.0.0.0:$PORT --workers 2
+    healthCheckPath: /api/health/
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.7"
+      - key: DEBUG
+        value: "False"
+      - key: SECURE_SSL_REDIRECT
+        value: "True"
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: pics-db
+          property: connectionString
