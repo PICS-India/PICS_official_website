@@ -1851,6 +1851,10 @@ body.is-programs {
   justify-content: center;
 }
 
+:is(#view-programs, #view-cohorts) .cc[hidden] {
+  display: none !important;
+}
+
 /* Program Type Tabs */
 :is(#view-programs, #view-cohorts) .tabs {
   background: #fff;
@@ -1886,6 +1890,11 @@ body.is-programs {
 
 :is(#view-programs, #view-cohorts) .tabs .offer {
   color: var(--red);
+}
+
+:is(#view-programs, #view-cohorts) .tabs .offer[aria-pressed="true"] {
+  color: var(--red);
+  border-color: var(--red);
 }
 
 /* Catalog Layout */
@@ -3127,9 +3136,55 @@ body.is-programs {
   margin-left: 0;
 }
 
+#view-programs #grid[hidden],
+#view-programs #sort[hidden],
+#view-programs #count[hidden],
+#view-programs #more[hidden] {
+  display: none !important;
+}
+
+/* Inline Cohorts section inside Programmes page */
+#view-programs .pg-cohorts-sec {
+  margin-top: 36px;
+  padding-top: 28px;
+  border-top: 1px solid var(--line);
+}
+#view-programs .pg-cohorts-sec.solo {
+  margin-top: 12px;
+  padding-top: 0;
+  border-top: 0;
+}
+#view-programs .pg-cohorts-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+#view-programs .pg-cohorts-head h2 {
+  font-size: 20px;
+  color: #0B1F4D;
+  margin: 0 0 4px;
+}
+#view-programs .pg-cohorts-sub {
+  margin: 0;
+  font-size: 13px;
+  color: #3A4A6B;
+}
+#view-programs .pg-cohorts-link {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--blue);
+  white-space: nowrap;
+}
+#view-programs .pg-cohorts-link:hover {
+  text-decoration: underline;
+}
+
 /* Cohorts Catalog Banners (PICS I – IV) */
-#view-cohorts .ch-grid {
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+:is(#view-programs, #view-cohorts) .ch-grid {
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
 }
 .ch-banner {
   position: relative;
@@ -3193,11 +3248,11 @@ body.is-programs {
 }
 .b-tba { background: #8A5A00; }
 .b-soon { background: #0B1F4D; }
-#view-cohorts .add.notify {
+:is(#view-programs, #view-cohorts) .add.notify {
   border-color: #8A5A00;
   color: #8A5A00;
 }
-#view-cohorts .add.notify:hover {
+:is(#view-programs, #view-cohorts) .add.notify:hover {
   background: #8A5A00;
   color: #fff;
 }
@@ -3206,11 +3261,11 @@ body.is-programs {
     padding: 6px 10px;
     font-size: 12px;
   }
-  #view-cohorts .ch-grid {
+  :is(#view-programs, #view-cohorts) .ch-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 @media (max-width: 480px) {
   .ch-banner .ch-roman { font-size: 32px; }
-  #view-cohorts .ch-grid { grid-template-columns: minmax(0, 1fr); }
+  :is(#view-programs, #view-cohorts) .ch-grid { grid-template-columns: minmax(0, 1fr); }
 }

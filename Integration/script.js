@@ -163,6 +163,7 @@
       "ch.dur14": "14 days",
       "ch.dur21": "21+ days",
       "ch.note": "Explore the complete PICS learning track from PICS I – Insight through PICS IV – Innovation. Live seat availability syncs from the backend API.",
+      "ch.inlineSub": "PICS I – IV structured learning track. Add an open cohort straight to your cart.",
       "ch.openNow": "Open now",
       "ch.allCohorts": "All cohorts",
       "ch.noCohorts": "No cohorts found",
@@ -434,6 +435,7 @@
       "ch.dur14": "14 दिन",
       "ch.dur21": "21+ दिन",
       "ch.note": "PICS I – इनसाइट से PICS IV – इनोवेशन तक संपूर्ण PICS सीखने की श्रृंखला देखें। सीट उपलब्धता बैकएंड API से सिंक होती है।",
+      "ch.inlineSub": "PICS I – IV संरचित सीखने की श्रृंखला। खुले कोहोर्ट को सीधे अपने कार्ट में जोड़ें।",
       "ch.openNow": "अभी खुले हैं",
       "ch.allCohorts": "सभी कोहोर्ट",
       "ch.noCohorts": "कोई कोहोर्ट नहीं मिला",
@@ -752,15 +754,24 @@
     }, { passive: true });
 
     function setActiveView(view, scrollTargetId) {
-      var isProg = (view === "programs");
-      var isCoh = (view === "cohorts");
-      var isHome = !isProg && !isCoh;
+      var isCohTab = (view === "cohorts");
+      var isProg = (view === "programs") || isCohTab;
+      var isHome = !isProg;
       homeEl.hidden = !isHome;
       progEl.hidden = !isProg;
-      if (cohEl) cohEl.hidden = !isCoh;
-      document.body.classList.toggle("is-programs", isProg || isCoh);
-      document.body.classList.toggle("is-cohorts", isCoh);
-      document.title = t(isCoh ? "doc.cohorts" : isProg ? "doc.programs" : "doc.home");
+      if (cohEl) cohEl.hidden = true;
+      document.body.classList.toggle("is-programs", isProg);
+      document.body.classList.toggle("is-cohorts", isCohTab);
+      document.title = t(isCohTab ? "doc.cohorts" : isProg ? "doc.programs" : "doc.home");
+
+      if (isProg) {
+        var desiredTab = isCohTab ? "Cohort" : "";
+        if (typeof window.__picsSetProgramsTab === "function") {
+          window.__picsSetProgramsTab(desiredTab);
+        } else {
+          window.__picsPendingTab = desiredTab;
+        }
+      }
 
       closeMobileMenu();
       if (isHome) closeCartIfOpen();
@@ -1537,14 +1548,15 @@
     }
 
     function draw() {
-      var typeBtns = [["", t("pg.all")]].concat(TYPES.map(function (tp) { return [tp, pType(tp)]; }), [["Offer", t("pg.offerZone")]]);
+      var typeBtns = [["", t("pg.all")]].concat(TYPES.map(function (tp) { return [tp, pType(tp)]; }), [["Cohort", t("nav.cohorts")]]);
       $("#tabs").innerHTML = typeBtns.map(function (pair) {
-        return '<button type="button" data-type="' + pair[0] + '" class="' + (pair[0] === "Offer" ? "offer" : "") + '" aria-pressed="' + (st.type === pair[0]) + '">' + esc(pair[1]) + '</button>';
+        return '<button type="button" data-type="' + pair[0] + '" class="' + (pair[0] === "Cohort" ? "offer" : "") + '" aria-pressed="' + (st.type === pair[0]) + '">' + esc(pair[1]) + '</button>';
       }).join("");
 
+      var isCohortTab = (st.type === "Cohort");
       var levels = Array.from(new Set(PROGRAMS.filter(function (p) { return p.type === st.type; }).map(function (p) { return p.level; })));
       $("#tree").innerHTML = '<button type="button" data-type="" aria-pressed="' + (!st.type) + '">' + (st.type ? "&#8249; " : "") + esc(t("pg.allPrograms")) + '</button>' +
-        ((st.type && st.type !== "Offer")
+        ((st.type && !isCohortTab)
           ? '<button type="button" data-type="' + st.type + '" data-level="" aria-pressed="' + (!st.level) + '">&#8964; ' + esc(pType(st.type)) + '</button>' +
             levels.map(function (l) { return '<button type="button" class="sub" data-type="' + st.type + '" data-level="' + l + '" aria-pressed="' + (st.level === l) + '">' + esc(pLevel(l)) + '</button>'; }).join("")
           : TYPES.map(function (tp) { return '<button type="button" class="sub" data-type="' + tp + '" data-level="">' + esc(pType(tp)) + '</button>'; }).join(""));
@@ -1555,19 +1567,45 @@
       }).join("");
 
       $("#crumb").innerHTML = '<a href="#/" data-route="home">' + esc(t("nav.home")) + '</a> &rsaquo; ' + esc(t("pg.programs")) +
-        ((st.type && st.type !== "Offer") ? " &rsaquo; " + esc(pType(st.type)) : st.type ? " &rsaquo; " + esc(t("pg.offerZone")) : "");
+        ((st.type && !isCohortTab) ? " &rsaquo; " + esc(pType(st.type)) : isCohortTab ? " &rsaquo; " + esc(t("nav.cohorts")) : "");
 
-      var r = results();
-      var shown = r.slice(0, st.shown);
-      $("#count").textContent = r.length
-        ? (currentLang === "hi"
-          ? r.length + " में से 1 – " + shown.length + " कार्यक्रम दिख रहे हैं"
-          : "Showing 1 – " + shown.length + " of " + r.length + " programs")
-        : t("pg.noPrograms");
-      $("#grid").innerHTML = r.length
-        ? shown.map(cardHTML).join("")
-        : '<div class="empty">' + esc(t("pg.noMatch")) + '<br><button type="button" class="link" data-reset>' + esc(t("pg.clear")) + '</button></div>';
-      $("#more").hidden = r.length <= shown.length;
+      var cohSec = document.getElementById("pg-cohorts-sec");
+      if (cohSec) {
+        cohSec.classList.toggle("solo", isCohortTab);
+        var cohLink = cohSec.querySelector(".pg-cohorts-link");
+        if (cohLink) {
+          if (isCohortTab) {
+            cohLink.setAttribute("href", "#/programs");
+            cohLink.setAttribute("data-route", "programs");
+            cohLink.textContent = currentLang === "hi" ? "← सभी कार्यक्रम देखें" : "← All programmes";
+          } else {
+            cohLink.setAttribute("href", "#/cohorts");
+            cohLink.setAttribute("data-route", "cohorts");
+            cohLink.textContent = t("ev.c2cta");
+          }
+        }
+      }
+      if (isCohortTab) {
+        $("#count").hidden = true;
+        $("#sort").hidden = true;
+        $("#grid").hidden = true;
+        $("#more").hidden = true;
+      } else {
+        $("#count").hidden = false;
+        $("#sort").hidden = false;
+        $("#grid").hidden = false;
+        var r = results();
+        var shown = r.slice(0, st.shown);
+        $("#count").textContent = r.length
+          ? (currentLang === "hi"
+            ? r.length + " में से 1 – " + shown.length + " कार्यक्रम दिख रहे हैं"
+            : "Showing 1 – " + shown.length + " of " + r.length + " programs")
+          : t("pg.noPrograms");
+        $("#grid").innerHTML = r.length
+          ? shown.map(cardHTML).join("")
+          : '<div class="empty">' + esc(t("pg.noMatch")) + '<br><button type="button" class="link" data-reset>' + esc(t("pg.clear")) + '</button></div>';
+        $("#more").hidden = r.length <= shown.length;
+      }
       var fbtn = $("#fbtn");
       if (fbtn) fbtn.textContent = $("#side").classList.contains("open") ? t("pg.hideFilters") : t("pg.showFilters");
     }
@@ -1607,11 +1645,12 @@
     function lines() {
       return Object.keys(cart).map(function (id) {
         var p = byId(id);
+        if (!p) return null;
         var q = cart[id];
         var u = finalPrice(p);
         var g = (p.group && q >= p.group.n) ? p.group.extra * q : 0;
         return { p: p, q: q, u: u, g: g, mrp: p.mrp * q, total: u * q - g };
-      });
+      }).filter(Boolean);
     }
 
     function totals() {
@@ -1772,6 +1811,11 @@
     }
 
     function drawCohorts() {
+      var pgCohGrid = document.getElementById("pg-cohorts-grid");
+      if (pgCohGrid) {
+        var ordered = COHORTS.slice().sort(function (a, b) { return a.order - b.order; });
+        pgCohGrid.innerHTML = ordered.map(cohortCardHTML).join("");
+      }
       if (!cv) return;
       var tabs = [["", t("pg.all")]].concat(CH_LEVELS.map(function (lv) { return [lv, lv]; }), [["open", t("ch.openNow")]]);
       document.getElementById("ch-tabs").innerHTML = tabs.map(function (pair) {
@@ -1832,15 +1876,15 @@
       cart[id] = 1;
       saveCart();
       renderCart();
+      renderBadge();
       draw();
+      drawCohorts();
       if (reduceMotion || !r || !img.animate) {
-        renderBadge();
         toast(t("cart.added"));
         return;
       }
       flyToBag(p, r).then(function () {
-        renderBadge();
-        var b = $("#cc");
+        var b = document.getElementById("cc");
         if (b && b.animate) {
           b.animate([{ transform: "scale(1)" }, { transform: "scale(1.7)" }, { transform: "scale(1)" }], { duration: 320 });
         }
@@ -1859,19 +1903,19 @@
       document.body.appendChild(w);
 
       var wr = w.getBoundingClientRect();
-      var t = w.querySelector(".bt");
+      var thumb = w.querySelector(".bt");
       var lab = w.querySelector(".bl");
       var sx = r.left - wr.left;
       var sy = r.top - wr.top;
       var s = 64 / r.width;
       var tx = W / 2 - r.width * s / 2;
-      t.style.cssText = "width:" + r.width + "px;height:" + r.height + "px;opacity:0";
+      thumb.style.cssText = "width:" + r.width + "px;height:" + r.height + "px;opacity:0";
       var K = function (x, y, sc, o) {
         return { transform: "translate(" + x + "px," + y + "px) scale(" + sc + ")", opacity: 1, offset: o };
       };
 
       w.animate([{ transform: "scale(.4) translateY(30px)", opacity: 0 }, { transform: "scale(1)", opacity: 1 }], { duration: 320, easing: "cubic-bezier(.34,1.56,.64,1)", fill: "both" });
-      return t.animate([K(sx, sy, 1, 0), K(tx, -4, s, 0.62), K(tx, 66, s * 0.92, 1)], { duration: 900, delay: 320, easing: "cubic-bezier(.5,0,.3,1)", fill: "forwards" })
+      return thumb.animate([K(sx, sy, 1, 0), K(tx, -4, s, 0.62), K(tx, 66, s * 0.92, 1)], { duration: 900, delay: 320, easing: "cubic-bezier(.5,0,.3,1)", fill: "forwards" })
         .finished
         .then(function () {
           w.animate([{ transform: "scale(1)" }, { transform: "scale(1.06,.9)" }, { transform: "scale(.97,1.05)" }, { transform: "scale(1)" }], { duration: 380 });
@@ -2017,6 +2061,7 @@
             saveCart();
             renderBadge();
             draw();
+            drawCohorts();
             loadLiveEvents();
 
             coForm.hidden = true;
@@ -2137,6 +2182,22 @@
       var d = b.dataset;
 
       if (d.add) { addToCart(d.add); return; }
+      if ("chAdd" in d) {
+        var chId = d.chAdd;
+        if (!cart[chId]) {
+          cart[chId] = 1;
+          cartChanged();
+          toast(t("cart.added"));
+          var bdg = document.getElementById("cc");
+          if (bdg && !reduceMotion && bdg.animate) {
+            bdg.animate([{ transform: "scale(1)" }, { transform: "scale(1.7)" }, { transform: "scale(1)" }], { duration: 320 });
+          }
+        } else {
+          openCart();
+        }
+        return;
+      }
+      if ("chNotify" in d) { toast(t("ch.notifyToast")); return; }
       if ("opencart" in d) { openCart(); return; }
       if (d.wish) {
         var wid = d.wish;
@@ -2172,6 +2233,12 @@
       }
     });
 
+    window.__picsSetProgramsTab = function (type) {
+      st.type = type || "";
+      st.level = "";
+      st.shown = PAGE;
+      draw();
+    };
     window.__picsRefreshPrograms = function () {
       setupPrices();
       draw();
@@ -2181,6 +2248,10 @@
       drawCohorts();
     };
 
+    if (window.__picsPendingTab != null) {
+      st.type = window.__picsPendingTab;
+      window.__picsPendingTab = null;
+    }
     loadCart();
     renderBadge();
     setupPrices();
